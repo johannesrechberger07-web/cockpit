@@ -65,6 +65,14 @@ def test_real_headlines_from_first_run():
     assert s("Issuer defaults on bond payments")[1] == 3
 
 
+def test_small_signals_do_not_add_up_to_strong():
+    per = {"SNEX": [{"title": "SNEX Q4 Earnings Miss Estimates Despite Revenue Growth, Stock Dips", "link": "x",
+                     "published": "Mon, 30 Nov 2026 14:00:00 GMT"}]}
+    out = news.keyword_analyze([], per, now=NOW)
+    assert out["markt"][0]["aktien"][0]["staerke"] == 2
+    assert out["ticker"]["SNEX"]["stimmung"] == "neutral"
+
+
 def test_price_drop_alone_does_not_block():
     per = {"XYZ": [{"title": "XYZ stock tumbles 8%", "link": "b", "published": "Mon, 30 Nov 2026 14:00:00 GMT"}]}
     assert news.keyword_analyze([], per, now=NOW)["ticker"]["XYZ"]["stimmung"] == "neutral"

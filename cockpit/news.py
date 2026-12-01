@@ -174,12 +174,14 @@ def keyword_analyze(market: list[dict], per_ticker: dict[str, list[dict]], now: 
         if total == 0 or not _recent(item, now):
             return
         richtung = "positiv" if total > 0 else "negativ"
+        # "stark negativ" (3) blockiert in main.py Kaufsignale: nur bei echtem Ereignis, nie durch Aufaddieren
+        staerke = min(3, abs(total)) if total > 0 or worst >= 3 else min(2, abs(total))
         grund = ", ".join(dict.fromkeys(found))
         entry = hits.setdefault(item["title"], {
             "titel": item["title"], "link": item.get("link", ""), "aktien": [], "_score": 0,
             "zusammenfassung": f"Erkannt: {grund}."})
         if all(a["ticker"] != ticker for a in entry["aktien"]):
-            entry["aktien"].append({"ticker": ticker, "richtung": richtung, "staerke": min(3, abs(total)), "grund": grund})
+            entry["aktien"].append({"ticker": ticker, "richtung": richtung, "staerke": staerke, "grund": grund})
         entry["_score"] = max(entry["_score"], abs(total))
         m = mood.setdefault(ticker, {"sum": 0, "worst": 0, "best": 0, "grund": ""})
         m["sum"] += total
