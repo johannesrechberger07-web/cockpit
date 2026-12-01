@@ -63,3 +63,12 @@ def test_run_survives_broken_positions_and_source(tmp_path):
     data = json.loads((tmp_path / "site" / "data.json").read_text())
     assert data["kauf"] == [] and data["depot"] == []
     assert len(data["warnungen"]) == 2
+
+
+def test_strong_negative_market_news_blocks_buy(tmp_path):
+    src = fake_src([])
+    src.analyze = lambda m, p, k: {"markt": [{"titel": "x", "aktien": [{"ticker": "ABC", "richtung": "negativ", "staerke": 3}]}]}
+    main.run(src=src, today=T, root=tmp_path, env={"ANTHROPIC_API_KEY": "k"})
+    data = json.loads((tmp_path / "site" / "data.json").read_text())
+    assert data["kauf"] == []
+    assert "Nachrichten negativ" in data["beobachten"][0]["fails"]

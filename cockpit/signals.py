@@ -79,7 +79,7 @@ def sell_signals(position: dict, history: list, news_sentiment: str | None,
     if gain <= STOP:
         out.append({"kind": "STOP", "text": f"Stop-Loss erreicht ({_fmt(gain)}). Verkaufen, um den Verlust zu begrenzen."})
     if high >= entry * (1 + PARTIAL / 100) and price <= high * (1 - TRAIL / 100):
-        out.append({"kind": "NACHLAUF", "text": f"Kurs {TRAIL:.0f} % unter dem Hoch ({high:.2f} $). Rest verkaufen, Gewinn sichern ({_fmt(gain)})."})
+        out.append({"kind": "NACHLAUF", "text": f"Kurs {TRAIL:.0f} % unter dem Hoch ({high:.2f} $)".replace(".", ",") + f". Rest verkaufen, Gewinn sichern ({_fmt(gain)})."})
     if gain >= PARTIAL and not position.get("teilverkauft"):
         out.append({"kind": "TEILVERKAUF", "text": f"{_fmt(gain)} erreicht. Hälfte verkaufen, Rest laufen lassen."})
     if (today - edate).days >= TIME_DAYS and gain < TIME_MIN_GAIN:

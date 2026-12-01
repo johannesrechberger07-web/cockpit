@@ -94,6 +94,11 @@ def run(src=None, today: date | None = None, root: Path | str = ".", env=None):
         elif fresh.get("fehler"):
             warnings.append(fresh["fehler"])
     sent_map = {k.upper(): (v or {}).get("stimmung") for k, v in (analysis.get("ticker") or {}).items()}
+    for item in analysis.get("markt") or []:
+        for a in item.get("aktien") or []:
+            t = str(a.get("ticker", "")).upper()
+            if a.get("richtung") == "negativ" and int(a.get("staerke") or 0) >= 3 and sent_map.get(t) != "positiv":
+                sent_map[t] = "negativ"
 
     # Kaufsignale
     buys, radar, watch, alerts = [], [], [], []

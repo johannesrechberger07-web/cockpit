@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cockpit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #E9EDF2;
+    --sheet: #F7F9FB;
+    --ink: #13202E;
+    --muted: #5B6B7C;
+    --rule: #C9D2DC;
+    --buy: #0E7C5A;
+    --sell: #C2362B;
+    --warn: #A86A12;
+    --font: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 400 16px/1.5 var(--font); font-variant-numeric: tabular-nums;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 20px 16px 64px; }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; color: var(--muted); font-size: 14px; }
+  .top b { color: var(--ink); font-stretch: 125%; font-weight: 800; letter-spacing: -.01em; font-size: 15px; }
+
+  .today { margin: 28px 0 8px; }
+  .today h1 { font-size: 20px; font-weight: 600; margin: 0 0 12px; }
+  .tape { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 0; list-style: none; }
+  .tape li { font-stretch: 62%; font-weight: 900; font-size: clamp(56px, 16vw, 104px); line-height: .9; letter-spacing: -.01em; }
+  .tape .b { color: var(--buy); }
+  .tape .s { color: var(--sell); }
+  .tape a { text-decoration: none; }
+  .quiet { color: var(--muted); font-size: 17px; margin: 0; max-width: 60ch; }
+
+  .warn { background: #FBF1DF; border-left: 4px solid var(--warn); padding: 10px 14px; margin: 16px 0; font-size: 14px; }
+
+  section { margin-top: 44px; }
+  h2 { font-stretch: 125%; font-weight: 800; font-size: 22px; letter-spacing: -.015em; margin: 0 0 4px; }
+  .lead { color: var(--muted); margin: 0 0 14px; font-size: 15px; max-width: 62ch; }
+
+  .row { background: var(--sheet); border-left: 6px solid var(--rule); padding: 14px 16px 12px; margin-bottom: 10px; }
+  .row.buy { border-left-color: var(--buy); }
+  .row.sell { border-left-color: var(--sell); }
+  .head { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "tk num" "co num"; gap: 2px 14px; align-items: end; }
+  .head .tk { grid-area: tk; } .head .co { grid-area: co; } .head .num { grid-area: num; }
+  .tk { font-stretch: 62%; font-weight: 900; font-size: 40px; line-height: .9; }
+  .co { color: var(--muted); font-size: 14px; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; }
+  .num { text-align: right; font-size: 15px; line-height: 1.3; }
+  .num strong { display: block; font-size: 20px; font-weight: 700; }
+  .up { color: var(--buy); } .down { color: var(--sell); }
+  .spark { display: block; width: 100%; height: 40px; margin: 10px 0 6px; }
+  ul.why { margin: 6px 0 0; padding-left: 18px; font-size: 15px; }
+  ul.why li { margin: 2px 0; }
+  .meter { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); margin-top: 8px; }
+  .meter span { flex: 0 0 120px; height: 6px; background: var(--rule); position: relative; }
+  .meter i { position: absolute; inset: 0 auto 0 0; background: var(--ink); }
+  .act { margin-top: 10px; font-weight: 600; }
+  details { margin-top: 8px; font-size: 14px; }
+  summary { cursor: pointer; color: var(--muted); }
+  details a { display: block; margin: 4px 0; }
+
+  .news { border-top: 1px solid var(--rule); padding: 14px 0; }
+  .news h3 { font-size: 17px; margin: 0 0 4px; font-weight: 700; }
+  .news p { margin: 0 0 6px; font-size: 15px; max-width: 65ch; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font-size: 13px; font-weight: 700; padding: 2px 8px; border: 1.5px solid currentColor; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--sheet); }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); }
+  th { font-weight: 600; color: var(--muted); }
+  td.r, th.r { text-align: right; white-space: nowrap; }
+
+  .rules { font-size: 15px; columns: 2 280px; column-gap: 28px; }
+  .rules h3 { font-size: 15px; margin: 0 0 4px; }
+  .rules ul { margin: 0 0 14px; padding-left: 18px; break-inside: avoid; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 13px; max-width: 62ch; }
+  .empty { color: var(--muted); background: var(--sheet); padding: 14px 16px; }
+</style>
+</head>
+<body>
+<main id="app"><p class="quiet">Lade Daten …</p></main>
+<script>
+const $ = (h) => { const t = document.createElement("template"); t.innerHTML = h.trim(); return t.content; };
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const de = (n, d = 2) => n == null ? "–" : Number(n).toLocaleString("de-AT", { minimumFractionDigits: d, maximumFractionDigits: d });
+const pct = (n) => n == null ? "–" : (n > 0 ? "+" : "") + de(n, 1) + " %";
+const cls = (n) => n == null ? "" : n >= 0 ? "up" : "down";
+const usd = (n) => "$ " + de(n);
+const big = (n) => n >= 1e6 ? de(n / 1e6, 1) + " Mio. $" : de(n / 1e3, 0) + " Tsd. $";
+const safe = (u) => /^https?:\/\//i.test(u || "") ? esc(u) : "#";
+const yahoo = (t) => `https://finance.yahoo.com/quote/${encodeURIComponent(t)}`;
+const insiderLink = (t) => `http://openinsider.com/${encodeURIComponent(t)}`;
+
+function spark(vals, color) {
+  if (!vals || vals.length < 2) return "";
+  const w = 300, h = 40, lo = Math.min(...vals), hi = Math.max(...vals), span = hi - lo || 1;
+  const pts = vals.map((v, i) => `${(i / (vals.length - 1) * w).toFixed(1)},${(h - 3 - (v - lo) / span * (h - 6)).toFixed(1)}`).join(" ");
+  const last = pts.split(" ").pop().split(",");
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-label="Kursverlauf der letzten ${vals.length} Handelstage">
+    <polyline points="${pts}" fill="none" stroke="${color}" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+    <circle cx="${last[0]}" cy="${last[1]}" r="2.5" fill="${color}"/></svg>`;
+}
+
+function newsList(items) {
+  if (!items || !items.length) return "";
+  return `<details><summary>${items.length} Meldungen zur Firma</summary>${items.map(n => `<a href="${safe(n.link)}" target="_blank" rel="noopener">${esc(n.title)}</a>`).join("")}</details>`;
+}
+
+function buyRow(r, betrag) {
+  return `<article class="row buy" id="k-${esc(r.ticker)}">
+    <div class="head">
+      <div class="tk">${esc(r.ticker)}</div>
+      <div class="co">${esc(r.company)}</div>
+      <div class="num"><strong>${usd(r.price)}</strong><span class="${cls(r.change_since)}">${pct(r.change_since)} seit Insider-Kauf</span></div>
+    </div>
+    ${spark(r.verlauf, "var(--buy)")}
+    <ul class="why">${r.reasons.map(x => `<li>${esc(x)}</li>`).join("")}${r.news_grund ? `<li>Nachrichten: ${esc(r.news_grund)}</li>` : ""}</ul>
+    <div class="meter">Signalstärke <span><i style="width:${Math.min(100, r.score)}%"></i></span> ${r.score} von 100</div>
+    ${betrag > 0 ? `<p class="act">Einsatz laut Geldregel: bis ${de(betrag, 0)} €</p>` : `<p class="act">Depot voll (3 Positionen). Erst verkaufen, dann neu kaufen.</p>`}
+    <details><summary>Wer hat gekauft?</summary>${r.insiders.map(i => `<div>${esc(i.name)} – ${esc(i.title)}</div>`).join("")}
+      <a href="${insiderLink(r.ticker)}" target="_blank" rel="noopener">Alle Meldungen bei OpenInsider</a>
+      <a href="${yahoo(r.ticker)}" target="_blank" rel="noopener">Kurs bei Yahoo Finance</a></details>
+    ${newsList(r.news)}
+  </article>`;
+}
+
+function depotRow(p) {
+  const s = p.signale || [];
+  return `<article class="row ${s.length ? "sell" : ""}" id="d-${esc(p.ticker)}">
+    <div class="head">
+      <div class="tk">${esc(p.ticker)}</div>
+      <div class="co">gekauft ${esc(new Date(p.kaufdatum).toLocaleDateString("de-AT"))} zu ${usd(p.kaufkurs)}${p.stueck ? `, ${p.stueck} Stück` : ""}</div>
+      <div class="num"><strong>${usd(p.kurs)}</strong><span class="${cls(p.gewinn_pct)}">${pct(p.gewinn_pct)}</span></div>
+    </div>
+    ${spark(p.verlauf, s.length ? "var(--sell)" : "var(--ink)")}
+    ${s.length ? `<ul class="why">${s.map(x => `<li><strong>${esc(x.text)}</strong></li>`).join("")}</ul>` : `<p class="quiet" style="font-size:15px">Kein Handlungsbedarf. Laufen lassen.</p>`}
+  </article>`;
+}
+
+function render(d) {
+  const sells = d.depot.filter(p => p.signale && p.signale.length);
+  const buys = d.kauf.filter(r => r.score >= 60);
+  const tape = [...sells.map(p => `<li class="s"><a href="#d-${esc(p.ticker)}">${esc(p.ticker)}</a></li>`),
+                ...buys.map(r => `<li class="b"><a href="#k-${esc(r.ticker)}">${esc(r.ticker)}</a></li>`)].join("");
+  let todayText;
+  if (sells.length || buys.length) {
+    const parts = [];
+    if (sells.length) parts.push(`${sells.length} ${sells.length === 1 ? "Verkaufshinweis" : "Verkaufshinweise"}`);
+    if (buys.length) parts.push(`${buys.length} ${buys.length === 1 ? "Kaufsignal" : "Kaufsignale"}`);
+    todayText = `<h1>Heute: ${parts.join(" und ")}</h1><ul class="tape">${tape}</ul>`;
+  } else {
+    todayText = `<h1>Heute nichts zu tun</h1><p class="quiet">Kein Signal erfüllt die Regeln. Abwarten ist auch eine Entscheidung. Die Liste „Beobachten“ zeigt, was knapp dran ist.</p>`;
+  }
+
+  const app = document.getElementById("app");
+  app.innerHTML = "";
+  app.append($(`
+    <div class="top"><b>Cockpit</b><span>Stand ${esc(d.stand)} · Kapital ${de(d.kapital, 0)} €</span></div>
+    <div class="today">${todayText}</div>
+    ${d.warnungen.map(w => `<div class="warn">${esc(w)}</div>`).join("")}
+
+    <section aria-labelledby="h-depot">
+      <h2 id="h-depot">Mein Depot</h2>
+      <p class="lead">Verkaufshinweise nach deinen Regeln. Neue Käufe trägst du in <code>positions.json</code> ein.</p>
+      ${d.depot.length ? d.depot.map(depotRow).join("") : `<p class="empty">Noch keine Positionen eingetragen.</p>`}
+    </section>
+
+    <section aria-labelledby="h-kauf">
+      <h2 id="h-kauf">Kaufsignale</h2>
+      <p class="lead">Mehrere Insider kaufen eigene Aktien, und der Kurs ist noch nicht davongelaufen. Ab Signalstärke 60 kommt eine Push-Nachricht.</p>
+      ${d.kauf.length ? d.kauf.map(r => buyRow(r, d.vorschlag_betrag)).join("") : `<p class="empty">Gerade erfüllt keine Aktie alle Kaufregeln.</p>`}
+    </section>
+
+    <section aria-labelledby="h-radar">
+      <h2 id="h-radar">Radar: kaum beachtet</h2>
+      <p class="lead">Kaufsignale bei kleinen Firmen unter 20 $, über die fast nichts berichtet wird. Mehr Chance, mehr Risiko.</p>
+      ${d.radar.length ? `<table><thead><tr><th>Aktie</th><th>Firma</th><th class="r">Kurs</th><th class="r">Insider</th><th class="r">Stärke</th></tr></thead><tbody>
+        ${d.radar.map(r => `<tr><td><a href="#k-${esc(r.ticker)}"><strong>${esc(r.ticker)}</strong></a></td><td>${esc(r.company)}</td><td class="r">${usd(r.price)}</td><td class="r">${r.n_insiders}</td><td class="r">${r.score}</td></tr>`).join("")}
+      </tbody></table>` : `<p class="empty">Aktuell nichts auf dem Radar.</p>`}
+    </section>
+
+    <section aria-labelledby="h-news">
+      <h2 id="h-news">Nachrichten und ihre Wirkung</h2>
+      ${d.nachrichten.length ? `<p class="lead">Von Claude eingeordnet: welche Aktien eine Meldung betrifft und in welche Richtung.</p>` + d.nachrichten.map(n => `
+        <div class="news"><h3>${n.link ? `<a href="${safe(n.link)}" target="_blank" rel="noopener">${esc(n.titel)}</a>` : esc(n.titel)}</h3>
+        <p>${esc(n.zusammenfassung)}</p>
+        <div class="chips">${(n.aktien || []).map(a => `<span class="chip ${a.richtung === "negativ" ? "down" : "up"}" title="${esc(a.grund)}">${esc(a.ticker)} ${a.richtung === "negativ" ? "▼" : "▲"}${a.staerke >= 3 ? " stark" : a.staerke == 2 ? "" : " leicht"}</span>`).join("")}</div></div>`).join("")
+      : `<p class="lead">${d.analyse_aktiv ? "Noch keine Analyse vorhanden." : "Die Analyse startet, sobald der Anthropic-Schlüssel eingetragen ist. Bis dahin die Schlagzeilen:"}</p>
+         ${d.schlagzeilen.map(n => `<div class="news"><a href="${safe(n.link)}" target="_blank" rel="noopener">${esc(n.title)}</a></div>`).join("")}`}
+    </section>
+
+    <section aria-labelledby="h-watch">
+      <h2 id="h-watch">Beobachten</h2>
+      <p class="lead">Insider kaufen, aber eine Regel fehlt noch. Steht dabei, welche.</p>
+      ${d.beobachten.length ? `<table><thead><tr><th>Aktie</th><th>Insider</th><th class="r">Volumen</th><th>Fehlt</th></tr></thead><tbody>
+        ${d.beobachten.map(r => `<tr><td><a href="${yahoo(r.ticker)}" target="_blank" rel="noopener"><strong>${esc(r.ticker)}</strong></a></td><td>${r.n_insiders}</td><td class="r">${big(r.total_value)}</td><td>${esc((r.fails || []).join(", "))}</td></tr>`).join("")}
+      </tbody></table>` : `<p class="empty">Nichts zu beobachten.</p>`}
+    </section>
+
+    <section aria-labelledby="h-rules">
+      <h2 id="h-rules">Deine Regeln</h2>
+      <div class="rules">
+        <div><h3>Kaufen, wenn alles zutrifft</h3><ul>
+          <li>3 Insider in 14 Tagen, oder 2 mit Chef dabei</li><li>zusammen mindestens 100.000 $</li>
+          <li>Kurs seit Insider-Kauf höchstens +10 %</li><li>Kurs mindestens 1 $</li><li>Nachrichten nicht klar negativ</li></ul></div>
+        <div><h3>Verkaufen</h3><ul>
+          <li>−12 % vom Einstieg: raus</li><li>ab +25 %: Hälfte verkaufen</li>
+          <li>danach 15 % unter dem Hoch: Rest verkaufen</li><li>12 Wochen unter +5 %: Geld neu einsetzen</li></ul></div>
+        <div><h3>Geld</h3><ul><li>höchstens 3 Aktien gleichzeitig</li><li>höchstens 35 % des Kapitals pro Aktie</li></ul></div>
+      </div>
+    </section>
+
+    <footer>Private Informationsseite. Signale folgen festen Regeln und sind keine Anlageberatung. Daten: SEC-Meldungen über OpenInsider, Kurse von Yahoo Finance oder Stooq, mit Verzögerung. Kurse in US-Dollar.</footer>
+  `));
+}
+
+fetch("data.json?t=" + Date.now()).then(r => {
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+}).then(render).catch(() => {
+  document.getElementById("app").innerHTML = `<div class="warn">Daten konnten nicht geladen werden. Der erste Lauf auf GitHub erzeugt sie. Prüfe unter „Actions“, ob der letzte Lauf grün ist.</div>`;
+});
+</script>
+</body>
+</html>
