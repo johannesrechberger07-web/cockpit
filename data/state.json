@@ -12,7 +12,8 @@
   "BUY:PAM:2026-11-18": "2026-12-01",
   "BUY:RMIX:2026-11-20": "2026-12-01",
   "BUY:HBCP:2026-11-23": "2026-12-01",
-  "BUY:DTI:2026-11-19": "2026-12-01"
+  "BUY:DTI:2026-11-19": "2026-12-01",
+  "BUY:TMS:2026-11-30": "2026-12-01"
  },
  "analyse": {
   "markt": [
@@ -28,6 +29,19 @@
      }
     ],
     "zusammenfassung": "Erkannt: Prognose gesenkt, Rückruf, Rückgang."
+   },
+   {
+    "titel": "Braemar Hotels stock jumps on 2027 dividend plan, $20M buyback",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/braemar-hotels-stock-jumps-2027-222719026.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "BHR",
+      "richtung": "positiv",
+      "staerke": 3,
+      "grund": "Aktienrückkauf oder höhere Dividende, starker Anstieg"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Aktienrückkauf oder höhere Dividende, starker Anstieg."
    },
    {
     "titel": "Ecovyst stock falls as CEO Kurt Bitting steps down",
@@ -82,6 +96,19 @@
     "zusammenfassung": "Erkannt: starker Anstieg."
    },
    {
+    "titel": "Braemar Hotels & Resorts Announces 2027 Common Stock Dividend Policy and $20 Million Share Repurchase Program",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/braemar-hotels-resorts-announces-2027-213000134.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "BHR",
+      "richtung": "positiv",
+      "staerke": 2,
+      "grund": "Aktienrückkauf oder höhere Dividende"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Aktienrückkauf oder höhere Dividende."
+   },
+   {
     "titel": "CytoSorbents Announces Closing of $6.25 Million Common Stock Financing and Concurrent Restructuring of Avenue Credit Facility",
     "link": "https://finance.yahoo.com/healthcare/articles/cytosorbents-announces-closing-6-25-120000408.html?.tsrc=rss",
     "aktien": [
@@ -93,38 +120,16 @@
      }
     ],
     "zusammenfassung": "Erkannt: Neue Aktien (Verwässerung)."
-   },
-   {
-    "titel": "CytoSorbents Announces $6.25 Million Common Stock Financing Priced At-the-Market under Nasdaq Rules and Concurrent Restructuring of Avenue Capital Credit Facility",
-    "link": "https://finance.yahoo.com/healthcare/articles/cytosorbents-announces-6-25-million-130000811.html?.tsrc=rss",
-    "aktien": [
-     {
-      "ticker": "CTSO",
-      "richtung": "negativ",
-      "staerke": 2,
-      "grund": "Neue Aktien (Verwässerung)"
-     }
-    ],
-    "zusammenfassung": "Erkannt: Neue Aktien (Verwässerung)."
-   },
-   {
-    "titel": "Once Upon a Farm PBC (OFRM) Q2 2026 Earnings Call Highlights: Net Sales Surge 42% as Baby and ...",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/once-upon-farm-pbc-ofrm-202431574.html?.tsrc=rss",
-    "aktien": [
-     {
-      "ticker": "OFRM",
-      "richtung": "positiv",
-      "staerke": 2,
-      "grund": "starker Anstieg"
-     }
-    ],
-    "zusammenfassung": "Erkannt: starker Anstieg."
    }
   ],
   "ticker": {
    "AVX": {
     "stimmung": "positiv",
     "grund": "starker Anstieg: „AVAX One Technology Ltd (AVX) (Q3 2026) Earnings Call Highlights: Revenue Surges Fourfold as ...“"
+   },
+   "BHR": {
+    "stimmung": "positiv",
+    "grund": "Aktienrückkauf oder höhere Dividende, starker Anstieg: „Braemar Hotels stock jumps on 2027 dividend plan, $20M buyback“"
    },
    "CGON": {
     "stimmung": "positiv",
@@ -173,5 +178,5 @@
   },
   "quelle": "stichwort"
  },
- "analyse_hash": "29e729c1bfa8bb76b0e60787c5478a8a35acce9a"
+ "analyse_hash": "65722a4c5c7e1ba80da4dac6da6e34f8fdf00fdb"
 }
