@@ -36,7 +36,7 @@
      {
       "ticker": "ECVT",
       "richtung": "negativ",
-      "staerke": 3,
+      "staerke": 2,
       "grund": "Chef geht, Rückgang"
      }
     ],
@@ -49,7 +49,7 @@
      {
       "ticker": "SNEX",
       "richtung": "negativ",
-      "staerke": 3,
+      "staerke": 2,
       "grund": "Erwartungen verfehlt, Rückgang"
      }
     ],
@@ -173,5 +173,5 @@
   },
   "quelle": "stichwort"
  },
- "analyse_hash": "2d8c6c5d83c80976326c1c7191e1d5caf4662297"
+ "analyse_hash": "9a979313bfd7920e880f32a3e26ec389bceda87b"
 }
