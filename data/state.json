@@ -24,10 +24,10 @@
       "ticker": "OFRM",
       "richtung": "negativ",
       "staerke": 3,
-      "grund": "Rückruf, Kurs fällt"
+      "grund": "Prognose gesenkt, Rückruf, Rückgang"
      }
     ],
-    "zusammenfassung": "Erkannt: Rückruf, Kurs fällt."
+    "zusammenfassung": "Erkannt: Prognose gesenkt, Rückruf, Rückgang."
    },
    {
     "titel": "Ecovyst stock falls as CEO Kurt Bitting steps down",
@@ -37,23 +37,36 @@
       "ticker": "ECVT",
       "richtung": "negativ",
       "staerke": 3,
-      "grund": "Chef geht, Kurs fällt"
+      "grund": "Chef geht, Rückgang"
      }
     ],
-    "zusammenfassung": "Erkannt: Chef geht, Kurs fällt."
+    "zusammenfassung": "Erkannt: Chef geht, Rückgang."
    },
    {
-    "titel": "CoreWeave’s Swaps Price a 68% Default Chance. That’s Bad News for Galaxy Digital",
-    "link": "https://www.tikr.com/blog/coreweaves-swaps-price-a-68-default-chance-thats-bad-news-for-galaxy-digital?ref=yahoofinance&tlnk=yf-261126-pvg7vpfj&.tsrc=rss",
+    "titel": "SNEX Q4 Earnings Miss Estimates Despite Revenue Growth, Stock Dips",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/snex-q4-earnings-miss-estimates-140800573.html?.tsrc=rss",
     "aktien": [
      {
-      "ticker": "GLXY",
+      "ticker": "SNEX",
       "richtung": "negativ",
       "staerke": 3,
-      "grund": "Zahlungsausfall"
+      "grund": "Erwartungen verfehlt, Rückgang"
      }
     ],
-    "zusammenfassung": "Erkannt: Zahlungsausfall."
+    "zusammenfassung": "Erkannt: Erwartungen verfehlt, Rückgang."
+   },
+   {
+    "titel": "Upstart Is the Real Loser in Intuit’s Credit Karma Guidance Cut",
+    "link": "https://www.tikr.com/blog/upstart-is-the-real-loser-in-intuits-credit-karma-guidance-cut?ref=yahoofinance&tlnk=yf-261123-v6cccm77&.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "UPST",
+      "richtung": "negativ",
+      "staerke": 3,
+      "grund": "Prognose gesenkt"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Prognose gesenkt."
    },
    {
     "titel": "AVAX One Technology Ltd (AVX) (Q3 2026) Earnings Call Highlights: Revenue Surges Fourfold as ...",
@@ -63,10 +76,36 @@
       "ticker": "AVX",
       "richtung": "positiv",
       "staerke": 2,
-      "grund": "Kurs steigt stark"
+      "grund": "starker Anstieg"
      }
     ],
-    "zusammenfassung": "Erkannt: Kurs steigt stark."
+    "zusammenfassung": "Erkannt: starker Anstieg."
+   },
+   {
+    "titel": "CytoSorbents Announces Closing of $6.25 Million Common Stock Financing and Concurrent Restructuring of Avenue Credit Facility",
+    "link": "https://finance.yahoo.com/healthcare/articles/cytosorbents-announces-closing-6-25-120000408.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "CTSO",
+      "richtung": "negativ",
+      "staerke": 2,
+      "grund": "Neue Aktien (Verwässerung)"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Neue Aktien (Verwässerung)."
+   },
+   {
+    "titel": "CytoSorbents Announces $6.25 Million Common Stock Financing Priced At-the-Market under Nasdaq Rules and Concurrent Restructuring of Avenue Capital Credit Facility",
+    "link": "https://finance.yahoo.com/healthcare/articles/cytosorbents-announces-6-25-million-130000811.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "CTSO",
+      "richtung": "negativ",
+      "staerke": 2,
+      "grund": "Neue Aktien (Verwässerung)"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Neue Aktien (Verwässerung)."
    },
    {
     "titel": "Once Upon a Farm PBC (OFRM) Q2 2026 Earnings Call Highlights: Net Sales Surge 42% as Baby and ...",
@@ -76,79 +115,36 @@
       "ticker": "OFRM",
       "richtung": "positiv",
       "staerke": 2,
-      "grund": "Kurs steigt stark"
+      "grund": "starker Anstieg"
      }
     ],
-    "zusammenfassung": "Erkannt: Kurs steigt stark."
-   },
-   {
-    "titel": "PicS NV (PICS) Q3 2026 Earnings Call Highlights: Beats All Nine Guidance Metrics as Credit ...",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/pics-nv-pics-q3-2026-170053908.html?.tsrc=rss",
-    "aktien": [
-     {
-      "ticker": "PICS",
-      "richtung": "positiv",
-      "staerke": 2,
-      "grund": "Erwartungen übertroffen"
-     }
-    ],
-    "zusammenfassung": "Erkannt: Erwartungen übertroffen."
-   },
-   {
-    "titel": "Suncrete Stock Jumps 13.8% With No Company News on Nov. 23",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/suncrete-stock-jumps-13-8-170354869.html?.tsrc=rss",
-    "aktien": [
-     {
-      "ticker": "RMIX",
-      "richtung": "positiv",
-      "staerke": 2,
-      "grund": "Kurs steigt stark"
-     }
-    ],
-    "zusammenfassung": "Erkannt: Kurs steigt stark."
-   },
-   {
-    "titel": "SNEX Q4 Earnings Miss Estimates Despite Revenue Growth, Stock Dips",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/snex-q4-earnings-miss-estimates-140800573.html?.tsrc=rss",
-    "aktien": [
-     {
-      "ticker": "SNEX",
-      "richtung": "negativ",
-      "staerke": 2,
-      "grund": "Erwartungen verfehlt"
-     }
-    ],
-    "zusammenfassung": "Erkannt: Erwartungen verfehlt."
+    "zusammenfassung": "Erkannt: starker Anstieg."
    }
   ],
   "ticker": {
    "AVX": {
     "stimmung": "positiv",
-    "grund": "Kurs steigt stark: „AVAX One Technology Ltd (AVX) (Q3 2026) Earnings Call Highlights: Revenue Surges Fourfold as ...“"
+    "grund": "starker Anstieg: „AVAX One Technology Ltd (AVX) (Q3 2026) Earnings Call Highlights: Revenue Surges Fourfold as ...“"
    },
    "CGON": {
     "stimmung": "positiv",
-    "grund": "Kurs steigt: „CGON Stock Rallies 44% in a Month: Here Is What You Need to Know“"
+    "grund": "Anstieg: „CGON Stock Rallies 44% in a Month: Here Is What You Need to Know“"
    },
-   "CTGO": {
+   "CTSO": {
     "stimmung": "neutral",
-    "grund": "Kurs steigt: „Contango Silver & Gold Intersects 62.97 g/t Gold over 3.92 Meters and Advances Underground Exploration at Lucky Shot“"
+    "grund": "Neue Aktien (Verwässerung): „CytoSorbents Announces Closing of $6.25 Million Common Stock Financing and Concurrent Restructuring of Avenue Credit Facility“"
    },
    "ECVT": {
     "stimmung": "neutral",
-    "grund": "Chef geht, Kurs fällt: „Ecovyst stock falls as CEO Kurt Bitting steps down“"
+    "grund": "Chef geht, Rückgang: „Ecovyst stock falls as CEO Kurt Bitting steps down“"
    },
    "EFC": {
     "stimmung": "neutral",
     "grund": "Insider kaufen: „Ellington Financial (EFC) Stock May Be 15% Undervalued On Insider Buying“"
    },
-   "GLXY": {
-    "stimmung": "negativ",
-    "grund": "Zahlungsausfall: „CoreWeave’s Swaps Price a 68% Default Chance. That’s Bad News for Galaxy Digital“"
-   },
    "OFRM": {
     "stimmung": "negativ",
-    "grund": "Rückruf, Kurs fällt: „Once Upon A Farm (OFAF) Stock Sees Fair Value Falls After Recall And Guidance Cut“"
+    "grund": "Prognose gesenkt, Rückruf, Rückgang: „Once Upon A Farm (OFAF) Stock Sees Fair Value Falls After Recall And Guidance Cut“"
    },
    "PICS": {
     "stimmung": "positiv",
@@ -156,18 +152,26 @@
    },
    "RMIX": {
     "stimmung": "positiv",
-    "grund": "Kurs steigt stark: „Suncrete Stock Jumps 13.8% With No Company News on Nov. 23“"
+    "grund": "starker Anstieg: „Suncrete Stock Jumps 13.8% With No Company News on Nov. 23“"
    },
    "SNEX": {
     "stimmung": "neutral",
-    "grund": "Erwartungen verfehlt: „SNEX Q4 Earnings Miss Estimates Despite Revenue Growth, Stock Dips“"
+    "grund": "Erwartungen verfehlt, Rückgang: „SNEX Q4 Earnings Miss Estimates Despite Revenue Growth, Stock Dips“"
    },
    "TMC": {
     "stimmung": "neutral",
-    "grund": "Kurs fällt: „TMC The Metals (TMC) Stock Sees Fair Value Falls After Q3 Sparks Analyst Target Cuts“"
+    "grund": "Rückgang: „Down 34.7% in 4 Weeks, Here's Why You Should You Buy the Dip in The Metals Company (TMC)“"
+   },
+   "TSM": {
+    "stimmung": "neutral",
+    "grund": "Rückgang: „TSMC Is Over 24% Off Its High. I'd Buy the Dip.“"
+   },
+   "UPST": {
+    "stimmung": "negativ",
+    "grund": "Prognose gesenkt: „Upstart Is the Real Loser in Intuit’s Credit Karma Guidance Cut“"
    }
   },
   "quelle": "stichwort"
  },
- "analyse_hash": "0de71091af37a5f11814a08bb7b6ab8ffa54cdd7"
+ "analyse_hash": "2d8c6c5d83c80976326c1c7191e1d5caf4662297"
 }
