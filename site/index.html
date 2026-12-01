@@ -448,7 +448,10 @@ function render(d) {
       </section>
 
       <section class="panel" aria-labelledby="h-news">
-        <div class="pad"><h2 id="h-news">Nachrichten</h2><p class="lead">${d.nachrichten.length ? "Von Claude eingeordnet: welche Aktien eine Meldung betrifft und in welche Richtung." : d.analyse_aktiv ? "Noch keine Analyse vorhanden. Die neuesten Schlagzeilen:" : "Die Einordnung startet, sobald der Anthropic-Schlüssel eingetragen ist. Bis dahin die Schlagzeilen:"}</p></div>
+        <div class="pad"><h2 id="h-news">Nachrichten</h2><p class="lead">${d.analyse_art === "stichwort"
+          ? (d.nachrichten.length ? "Automatisch nach Stichwörtern eingeordnet (ohne KI): welche Aktie eine Meldung betrifft und ob sie eher hilft ▲ oder schadet ▼." : "Gerade keine Firmenmeldung mit klarer Richtung. Die neuesten Schlagzeilen:")
+          : d.nachrichten.length ? "Von Claude eingeordnet: welche Aktien eine Meldung betrifft und in welche Richtung."
+          : "Noch keine Einordnung vorhanden. Die neuesten Schlagzeilen:"}</p></div>
         ${newsBlock}
       </section>
     </aside>

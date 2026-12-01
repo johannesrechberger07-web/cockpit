@@ -1,3 +1,5 @@
+from datetime import datetime, timezone
+
 from cockpit import news
 from cockpit.news import parse_rss, analyze, extract_json
 
@@ -17,8 +19,45 @@ def test_parse_rss_garbage():
     assert parse_rss("not xml") == []
 
 
-def test_analyze_without_key():
-    assert analyze([{"title": "a", "link": "l"}], {}, "") == {}
+def test_analyze_without_key_uses_keywords():
+    out = analyze([{"title": "a", "link": "l"}], {"ABC": [{"title": "ABC recalls 1 million cars", "link": "x"}]}, "")
+    assert out["quelle"] == "stichwort"
+    assert out["ticker"]["ABC"]["stimmung"] == "negativ"
+
+
+NOW = datetime(2026, 12, 1, 12, tzinfo=timezone.utc)
+
+
+def test_score_headline_directions():
+    assert news.score_headline("Acme beats estimates, raises full-year guidance")[0] >= 5
+    assert news.score_headline("Acme files for Chapter 11 bankruptcy")[0] <= -3
+    assert news.score_headline("Fed holds rates steady")[0] == 0
+    assert news.score_headline("Missile maker expands plant")[0] == 0  # "miss" nicht in "Missile"
+
+
+def test_keyword_analyze_format_and_rules():
+    per = {
+        "ABC": [{"title": "ABC beats estimates", "link": "a", "published": "Mon, 30 Nov 2026 14:00:00 GMT"}],
+        "XYZ": [{"title": "XYZ shares plunge after weak quarter", "link": "b", "published": "Mon, 30 Nov 2026 14:00:00 GMT"},
+                {"title": "XYZ faces SEC probe over accounting", "link": "c", "published": "Mon, 30 Nov 2026 15:00:00 GMT"}],
+        "OLD": [{"title": "OLD announces class action settlement", "link": "d", "published": "Mon, 01 Jun 2026 14:00:00 GMT"}],
+    }
+    market = [{"title": "Retailers rally; Acme (NASDAQ: ABC) jumps", "link": "m"}, {"title": "Stocks fall", "link": "n"}]
+    out = news.keyword_analyze(market, per, now=NOW)
+    assert out["ticker"]["ABC"]["stimmung"] == "positiv"
+    assert out["ticker"]["XYZ"]["stimmung"] == "negativ"      # SEC-Ermittlung = klares Ereignis
+    assert "OLD" not in out["ticker"]                          # zu alt
+    titles = [m["titel"] for m in out["markt"]]
+    assert "Retailers rally; Acme (NASDAQ: ABC) jumps" in titles
+    assert "Stocks fall" not in titles                          # kein Ticker genannt
+    item = out["markt"][0]
+    assert set(item) >= {"titel", "link", "zusammenfassung", "aktien"}
+    assert item["aktien"][0]["richtung"] in ("positiv", "negativ") and 1 <= item["aktien"][0]["staerke"] <= 3
+
+
+def test_price_drop_alone_does_not_block():
+    per = {"XYZ": [{"title": "XYZ stock tumbles 8%", "link": "b", "published": "Mon, 30 Nov 2026 14:00:00 GMT"}]}
+    assert news.keyword_analyze([], per, now=NOW)["ticker"]["XYZ"]["stimmung"] == "neutral"
 
 
 def test_extract_json_from_fenced_text():

@@ -17,11 +17,15 @@ MAX_CANDIDATES = 40
 RADAR_MAX_PRICE = 20.0
 RADAR_MAX_DOLLAR_VOLUME = 3_000_000  # $ Handelsumsatz pro Tag: darunter ist eine Aktie kaum beachtet
 MAX_PUSH = 6
+# Allerweltswörter am Anfang von Firmennamen ("Global Net Lease") würden fremde Meldungen mitzählen
+COMMON = {"global", "first", "american", "united", "general", "national", "international", "energy",
+          "capital", "financial", "group", "holdings", "pacific", "western", "eastern", "southern",
+          "northern", "world", "digital", "health", "power", "community", "citizens", "bank"}
 
 
 def relevant(items: list[dict], ticker: str, company: str) -> list[dict]:
     """Nur Meldungen, die Ticker oder Firmennamen nennen (Yahoo liefert sonst viel Allgemeines)."""
-    words = [w for w in re.split(r"[^A-Za-z0-9]+", company or "") if len(w) > 3][:1]
+    words = [w for w in re.split(r"[^A-Za-z0-9]+", company or "") if len(w) > 3 and w.lower() not in COMMON][:1]
     keys = [ticker.upper()] + [w.lower() for w in words]
     return [i for i in items if ticker.upper() in i["title"] or any(k in i["title"].lower() for k in keys[1:])]
 
@@ -95,10 +99,12 @@ def run(src=None, today: date | None = None, root: Path | str = ".", env=None):
         market = src.market_news()
     except Exception:
         market = []
-    digest = hashlib.sha1(json.dumps([market, tnews], sort_keys=True).encode()).hexdigest()
+    names = {c["ticker"]: c.get("company", "") for c in cands}
+    tnews_rel = {t: relevant(v, t, names.get(t, "")) for t, v in tnews.items()}
+    digest = hashlib.sha1(json.dumps([market, tnews_rel, bool(env.get("ANTHROPIC_API_KEY"))], sort_keys=True).encode()).hexdigest()
     analysis = state.get("analyse") or {}
     if digest != state.get("analyse_hash"):
-        fresh = src.analyze(market, tnews, env.get("ANTHROPIC_API_KEY", ""))
+        fresh = src.analyze(market, tnews_rel, env.get("ANTHROPIC_API_KEY", ""))
         if fresh and "fehler" not in fresh:
             analysis, state["analyse"], state["analyse_hash"] = fresh, fresh, digest
         elif fresh.get("fehler"):
@@ -169,6 +175,7 @@ def run(src=None, today: date | None = None, root: Path | str = ".", env=None):
         "nachrichten": analysis.get("markt") or [],
         "schlagzeilen": market[:15],
         "analyse_aktiv": bool(env.get("ANTHROPIC_API_KEY")),
+        "analyse_art": analysis.get("quelle") or ("claude" if analysis else ""),
     }
     (root / "site").mkdir(parents=True, exist_ok=True)
     (root / "site" / "data.json").write_text(json.dumps(data, default=_iso, ensure_ascii=False, indent=1), encoding="utf-8")
