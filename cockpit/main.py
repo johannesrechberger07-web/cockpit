@@ -118,7 +118,7 @@ def run(src=None, today: date | None = None, root: Path | str = ".", env=None):
                 alerts.append({"key": f"BUY:{c['ticker']}:{c['last_trade_date']}",
                                "title": f"KAUFEN-Signal: {c['ticker']} (Score {s['score']})",
                                "message": f"{c['company']}\n" + "\n".join(s["reasons"]) + f"\nKurs: {s['price']:.2f} $",
-                               "tags": ["chart_with_upwards_trend"]})
+                               "tags": ["chart_with_upwards_trend"], "prio": 100 - s["score"]})
     buys.sort(key=lambda r: -r["score"])
     radar.sort(key=lambda r: -r["score"])
 
@@ -139,11 +139,11 @@ def run(src=None, today: date | None = None, root: Path | str = ".", env=None):
         for s in sig:
             alerts.append({"key": f"SELL:{t}:{s['kind']}:{p['kaufdatum']}",
                            "title": f"VERKAUFEN-Hinweis: {t} ({s['kind']})", "message": s["text"],
-                           "tags": ["chart_with_downwards_trend"]})
+                           "tags": ["chart_with_downwards_trend"], "prio": -1})
 
     topic = env.get("NTFY_TOPIC", "")
     if topic:  # ohne Thema nichts als gemeldet markieren, sonst gehen Signale verloren
-        for a in notify.new_alerts(alerts, state, today)[:MAX_PUSH]:
+        for a in notify.new_alerts(sorted(alerts, key=lambda a: a["prio"]), state, today, MAX_PUSH):
             src.send(topic, a["title"], a["message"], tags=a["tags"], click=pages_url)
 
     data = {

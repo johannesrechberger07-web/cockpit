@@ -79,3 +79,11 @@ def test_no_topic_marks_nothing(tmp_path):
     main.run(src=fake_src(sent), today=T, root=tmp_path, env={})
     state = json.loads((tmp_path / "data" / "state.json").read_text())
     assert state.get("gemeldet", {}) == {} and sent == []
+
+
+def test_limit_marks_only_sent():
+    state = {}
+    a = [{"key": str(i)} for i in range(10)]
+    assert len(new_alerts(a, state, T, 6)) == 6
+    assert len(state["gemeldet"]) == 6
+    assert [x["key"] for x in new_alerts(a, state, T, 6)] == ["6", "7", "8", "9"]
