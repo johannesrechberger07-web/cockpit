@@ -4,231 +4,489 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
 <title>Cockpit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <style>
   :root {
-    --paper: #E9EDF2;
-    --sheet: #F7F9FB;
-    --ink: #13202E;
-    --muted: #5B6B7C;
-    --rule: #C9D2DC;
-    --buy: #0E7C5A;
-    --sell: #C2362B;
-    --warn: #A86A12;
+    --bg: #EEF2F6;
+    --card: #FFFFFF;
+    --ink: #102033;
+    --muted: #5A6B7E;
+    --line: #DCE3EA;
+    --band: #0F2A44;
+    --band-2: #163754;
+    --band-ink: #EAF1F8;
+    --band-muted: #9EB3C8;
+    --buy: #0B8A5F;
+    --buy-soft: #DDF3EA;
+    --sell: #C93A32;
+    --sell-soft: #FBE4E2;
+    --warn: #A8680F;
+    --warn-soft: #FCF0DA;
+    --track: #E3E9EF;
     --font: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
   }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0; background: var(--paper); color: var(--ink);
-    font: 400 16px/1.5 var(--font); font-variant-numeric: tabular-nums;
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0C141D;
+      --card: #142130;
+      --ink: #E4ECF4;
+      --muted: #93A5B8;
+      --line: #24364A;
+      --band: #0A1D31;
+      --band-2: #12304D;
+      --buy: #3CC28F;
+      --buy-soft: #12352A;
+      --sell: #F0736B;
+      --sell-soft: #3A1B1A;
+      --warn: #E7A94B;
+      --warn-soft: #3A2B12;
+      --track: #22344A;
+    }
   }
-  main { max-width: 760px; margin: 0 auto; padding: 20px 16px 64px; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 400 15px/1.5 var(--font); font-variant-numeric: tabular-nums;
+  }
   a { color: inherit; }
-  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
-
-  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; color: var(--muted); font-size: 14px; }
-  .top b { color: var(--ink); font-stretch: 125%; font-weight: 800; letter-spacing: -.01em; font-size: 15px; }
-
-  .today { margin: 28px 0 8px; }
-  .today h1 { font-size: 20px; font-weight: 600; margin: 0 0 12px; }
-  .tape { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 0; list-style: none; }
-  .tape li { font-stretch: 62%; font-weight: 900; font-size: clamp(56px, 16vw, 104px); line-height: .9; letter-spacing: -.01em; }
-  .tape .b { color: var(--buy); }
-  .tape .s { color: var(--sell); }
-  .tape a { text-decoration: none; }
-  .quiet { color: var(--muted); font-size: 17px; margin: 0; max-width: 60ch; }
-
-  .warn { background: #FBF1DF; border-left: 4px solid var(--warn); padding: 10px 14px; margin: 16px 0; font-size: 14px; }
-
-  section { margin-top: 44px; }
-  h2 { font-stretch: 125%; font-weight: 800; font-size: 22px; letter-spacing: -.015em; margin: 0 0 4px; }
-  .lead { color: var(--muted); margin: 0 0 14px; font-size: 15px; max-width: 62ch; }
-
-  .row { background: var(--sheet); border-left: 6px solid var(--rule); padding: 14px 16px 12px; margin-bottom: 10px; }
-  .row.buy { border-left-color: var(--buy); }
-  .row.sell { border-left-color: var(--sell); }
-  .head { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "tk num" "co num"; gap: 2px 14px; align-items: end; }
-  .head .tk { grid-area: tk; } .head .co { grid-area: co; } .head .num { grid-area: num; }
-  .tk { font-stretch: 62%; font-weight: 900; font-size: 40px; line-height: .9; }
-  .co { color: var(--muted); font-size: 14px; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; }
-  .num { text-align: right; font-size: 15px; line-height: 1.3; }
-  .num strong { display: block; font-size: 20px; font-weight: 700; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--buy); outline-offset: 2px; border-radius: 4px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
   .up { color: var(--buy); } .down { color: var(--sell); }
-  .spark { display: block; width: 100%; height: 40px; margin: 10px 0 6px; }
-  ul.why { margin: 6px 0 0; padding-left: 18px; font-size: 15px; }
-  ul.why li { margin: 2px 0; }
-  .meter { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); margin-top: 8px; }
-  .meter span { flex: 0 0 120px; height: 6px; background: var(--rule); position: relative; }
-  .meter i { position: absolute; inset: 0 auto 0 0; background: var(--ink); }
-  .act { margin-top: 10px; font-weight: 600; }
-  details { margin-top: 8px; font-size: 14px; }
-  summary { cursor: pointer; color: var(--muted); }
-  details a { display: block; margin: 4px 0; }
+  .tk { font-stretch: 62%; font-weight: 900; letter-spacing: -.005em; line-height: .95; }
 
-  .news { border-top: 1px solid var(--rule); padding: 14px 0; }
-  .news h3 { font-size: 17px; margin: 0 0 4px; font-weight: 700; }
-  .news p { margin: 0 0 6px; font-size: 15px; max-width: 65ch; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .chip { font-size: 13px; font-weight: 700; padding: 2px 8px; border: 1.5px solid currentColor; }
+  /* ---------- Instrumentenbrett ---------- */
+  .band { background: var(--band); color: var(--band-ink); padding: 18px 0 0; }
+  .bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .brand { font-stretch: 125%; font-weight: 800; font-size: 17px; letter-spacing: -.01em; display: flex; align-items: center; gap: 10px; }
+  .brand svg { width: 22px; height: 22px; }
+  .stamp { color: var(--band-muted); font-size: 13px; display: flex; align-items: center; gap: 8px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--buy); box-shadow: 0 0 0 3px rgba(60,194,143,.25); }
+  .dot.old { background: var(--warn); box-shadow: 0 0 0 3px rgba(231,169,75,.25); }
 
-  table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--sheet); }
-  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); }
-  th { font-weight: 600; color: var(--muted); }
+  .verdict { margin: 26px 0 14px; font-size: clamp(22px, 3.2vw, 30px); font-weight: 700; letter-spacing: -.015em; line-height: 1.2; max-width: 38ch; }
+  .verdict small { display: block; font-size: 15px; font-weight: 400; color: var(--band-muted); margin-top: 6px; letter-spacing: 0; max-width: 60ch; }
+
+  .tape { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .tape a {
+    display: flex; align-items: baseline; gap: 8px; text-decoration: none;
+    background: var(--band-2); border-radius: 10px; padding: 8px 12px 9px;
+    border-bottom: 3px solid var(--buy);
+  }
+  .tape a:hover { background: #1C4366; }
+  .tape .tk { font-size: clamp(26px, 4vw, 36px); }
+  .tape .sc { font-size: 13px; font-weight: 700; color: var(--band-muted); }
+  .tape .s a { border-bottom-color: var(--sell); }
+  .tape .s .sc { color: #FFB1AB; }
+
+  .gauges { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 26px; border-top: 1px solid rgba(158,179,200,.22); }
+  .gauge { padding: 14px 16px 18px; border-left: 1px solid rgba(158,179,200,.22); }
+  .gauge:first-child { border-left: 0; padding-left: 0; }
+  .gauge dt { font-size: 13px; color: var(--band-muted); }
+  .gauge dd { margin: 2px 0 0; font-size: 22px; font-weight: 700; letter-spacing: -.01em; }
+  .gauge dd span { font-size: 14px; font-weight: 400; color: var(--band-muted); }
+  .gauge .meter { height: 5px; margin-top: 8px; background: rgba(158,179,200,.2); border-radius: 3px; overflow: hidden; }
+  .gauge .meter i { display: block; height: 100%; background: var(--band-ink); border-radius: 3px; }
+  .notice { background: var(--warn-soft); color: var(--ink); border-left: 4px solid var(--warn); padding: 10px 14px; margin: 14px 0 0; border-radius: 6px; font-size: 14px; }
+
+  /* ---------- Inhalt ---------- */
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; padding-top: 28px; padding-bottom: 56px; align-items: start; }
+  .side { display: grid; gap: 20px; }
+  section { min-width: 0; }
+  .shead { display: flex; justify-content: space-between; align-items: end; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+  h2 { font-stretch: 112%; font-weight: 800; font-size: 20px; letter-spacing: -.015em; margin: 0; }
+  .lead { color: var(--muted); margin: 2px 0 0; font-size: 14px; max-width: 64ch; }
+  .panel { background: var(--card); border-radius: 14px; border: 1px solid var(--line); overflow: hidden; }
+  .panel .pad { padding: 16px 18px; }
+  .side .panel h2 { font-size: 17px; }
+  .empty { color: var(--muted); padding: 16px 18px; margin: 0; }
+
+  .filters { display: flex; gap: 6px; }
+  .filters button {
+    font: inherit; font-size: 13px; font-weight: 600; color: var(--muted); background: transparent;
+    border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; cursor: pointer;
+  }
+  .filters button[aria-pressed="true"] { background: var(--ink); color: var(--card); border-color: var(--ink); }
+
+  /* Signalzeilen */
+  .sig { border-top: 1px solid var(--line); }
+  .sig:first-child { border-top: 0; }
+  .sig > summary {
+    list-style: none; cursor: pointer; display: grid; align-items: center; gap: 4px 18px; padding: 14px 18px;
+    grid-template-columns: minmax(0, 1fr) 96px 92px 120px 110px 14px;
+    grid-template-areas: "name spark price who score chev";
+  }
+  .sig > summary::-webkit-details-marker { display: none; }
+  .sig > summary:hover { background: color-mix(in srgb, var(--bg) 60%, transparent); }
+  .sig[open] > summary { background: color-mix(in srgb, var(--bg) 70%, transparent); }
+  .name { grid-area: name; min-width: 0; display: flex; align-items: center; gap: 12px; }
+  .name .tk { font-size: 30px; }
+  .name .co { color: var(--muted); font-size: 13px; line-height: 1.3; min-width: 0; }
+  .name .co b { display: block; color: var(--ink); font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tag { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px; margin-right: 4px; white-space: nowrap; }
+  .tag.radar { background: var(--warn-soft); color: var(--warn); }
+  .tag.boss { background: var(--buy-soft); color: var(--buy); }
+  .tag.low { background: var(--track); color: var(--muted); }
+  .spark { grid-area: spark; display: block; width: 96px; height: 30px; }
+  .price { grid-area: price; text-align: right; line-height: 1.25; }
+  .price b { display: block; font-size: 16px; }
+  .price span { font-size: 13px; }
+  .who { grid-area: who; font-size: 13px; color: var(--muted); line-height: 1.3; }
+  .who b { color: var(--ink); font-weight: 600; }
+  .score { grid-area: score; }
+  .score .n { font-weight: 800; font-size: 15px; }
+  .score .n small { font-weight: 400; color: var(--muted); font-size: 12px; }
+  .score .meter { height: 6px; background: var(--track); border-radius: 3px; overflow: hidden; margin-top: 4px; }
+  .score .meter i { display: block; height: 100%; border-radius: 3px; background: var(--buy); }
+  .score.weak .meter i { background: var(--muted); }
+  .chev { grid-area: chev; width: 14px; height: 14px; color: var(--muted); transition: transform .15s; }
+  .sig[open] .chev { transform: rotate(180deg); }
+
+  .more { padding: 4px 18px 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+  .more h3 { font-size: 13px; font-weight: 600; color: var(--muted); margin: 0 0 6px; }
+  .more ul { margin: 0; padding-left: 18px; }
+  .more li { margin: 2px 0; }
+  .more .plan { grid-column: 1 / -1; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; background: var(--buy-soft); border-radius: 10px; padding: 10px 14px; font-weight: 600; }
+  .more .plan.full { background: var(--warn-soft); }
+  .links { display: flex; gap: 14px; flex-wrap: wrap; font-size: 14px; }
+  .links a { color: var(--buy); font-weight: 600; text-decoration: none; }
+  .links a:hover { text-decoration: underline; }
+  .newsmini a { display: block; font-size: 14px; margin: 3px 0; text-decoration: none; }
+  .newsmini a:hover { text-decoration: underline; }
+  .bigspark { grid-column: 1 / -1; }
+  .bigspark svg { width: 100%; height: 70px; display: block; }
+  .bigspark .axis { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+
+  /* Depot */
+  .pos { display: grid; grid-template-columns: auto 1fr auto; gap: 2px 12px; align-items: center; padding: 12px 18px; border-top: 1px solid var(--line); }
+  .pos .tk { font-size: 26px; }
+  .pos .meta { font-size: 13px; color: var(--muted); line-height: 1.3; }
+  .pos .gain { text-align: right; font-weight: 800; font-size: 17px; }
+  .pos .gain span { display: block; font-size: 13px; font-weight: 400; color: var(--muted); }
+  .pos .alert { grid-column: 1 / -1; background: var(--sell-soft); color: var(--sell); font-weight: 700; font-size: 14px; border-radius: 8px; padding: 6px 10px; margin-top: 6px; }
+  .pos .ok { grid-column: 1 / -1; color: var(--muted); font-size: 13px; }
+  .howto { font-size: 13px; color: var(--muted); }
+  .howto code { background: var(--track); padding: 1px 5px; border-radius: 4px; font-size: 12.5px; color: var(--ink); }
+
+  /* kleine Listen */
+  .mini { list-style: none; margin: 0; padding: 0; }
+  .mini li { border-top: 1px solid var(--line); }
+  .mini a, .mini .row { display: grid; grid-template-columns: 64px 1fr auto; gap: 10px; align-items: center; padding: 10px 18px; text-decoration: none; }
+  .mini a:hover { background: color-mix(in srgb, var(--bg) 60%, transparent); }
+  .mini .tk { font-size: 22px; }
+  .mini .sub { font-size: 13px; color: var(--muted); line-height: 1.3; min-width: 0; }
+  .mini .sub b { display: block; color: var(--ink); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mini .r { text-align: right; font-size: 13px; color: var(--muted); }
+  .mini .r b { display: block; color: var(--ink); font-size: 15px; }
+
+  .news { list-style: none; margin: 0; padding: 0; }
+  .news li { border-top: 1px solid var(--line); padding: 10px 18px; }
+  .news a { text-decoration: none; font-weight: 600; font-size: 14px; line-height: 1.35; display: block; }
+  .news a:hover { text-decoration: underline; }
+  .news .when { font-size: 12px; color: var(--muted); }
+  .news p { margin: 4px 0; font-size: 13.5px; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+  .chip { font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 999px; }
+  .chip.up { background: var(--buy-soft); } .chip.down { background: var(--sell-soft); }
+
+  /* Beobachten */
+  .lower { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; padding-bottom: 56px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 14px; border-top: 1px solid var(--line); vertical-align: top; }
+  thead th { border-top: 0; font-weight: 600; color: var(--muted); font-size: 13px; }
   td.r, th.r { text-align: right; white-space: nowrap; }
+  td .tk { font-size: 20px; }
+  td a { text-decoration: none; }
+  td .miss { color: var(--warn); font-weight: 600; }
+  .tbl { overflow-x: auto; }
+  details.rest > summary { cursor: pointer; padding: 12px 18px; border-top: 1px solid var(--line); color: var(--buy); font-weight: 600; font-size: 14px; list-style: none; }
+  details.rest > summary::-webkit-details-marker { display: none; }
 
-  .rules { font-size: 15px; columns: 2 280px; column-gap: 28px; }
-  .rules h3 { font-size: 15px; margin: 0 0 4px; }
-  .rules ul { margin: 0 0 14px; padding-left: 18px; break-inside: avoid; }
-  footer { margin-top: 48px; color: var(--muted); font-size: 13px; max-width: 62ch; }
-  .empty { color: var(--muted); background: var(--sheet); padding: 14px 16px; }
+  .rules h3 { font-size: 14px; margin: 14px 0 4px; }
+  .rules h3:first-child { margin-top: 0; }
+  .rules ul { margin: 0; padding-left: 18px; font-size: 14px; }
+  .rules li { margin: 2px 0; }
+
+  footer { color: var(--muted); font-size: 12.5px; max-width: 70ch; padding-bottom: 40px; }
+  .loading { color: var(--band-muted); padding: 40px 0; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 980px) {
+    .layout, .lower { grid-template-columns: 1fr; }
+    .side { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  }
+  @media (max-width: 720px) {
+    .wrap { padding: 0 16px; }
+    .gauges { grid-template-columns: 1fr 1fr; }
+    .gauge:nth-child(3) { border-left: 0; padding-left: 0; }
+    .gauge:nth-child(n+3) { border-top: 1px solid rgba(158,179,200,.22); }
+    .sig > summary {
+      grid-template-columns: minmax(0, 1fr) auto 14px;
+      grid-template-areas: "name price chev" "who score score" ;
+      padding: 12px 16px; gap: 8px 12px;
+    }
+    .spark { display: none; }
+    .score { width: 110px; justify-self: end; }
+    .name .tk { font-size: 26px; }
+    .more { grid-template-columns: 1fr; padding: 4px 16px 16px; }
+  }
 </style>
 </head>
 <body>
-<main id="app"><p class="quiet">Lade Daten …</p></main>
+<header class="band">
+  <div class="wrap" id="top"><p class="loading">Lade Daten …</p></div>
+</header>
+<div class="wrap" id="app"></div>
 <script>
-const $ = (h) => { const t = document.createElement("template"); t.innerHTML = h.trim(); return t.content; };
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const de = (n, d = 2) => n == null ? "–" : Number(n).toLocaleString("de-AT", { minimumFractionDigits: d, maximumFractionDigits: d });
 const pct = (n) => n == null ? "–" : (n > 0 ? "+" : "") + de(n, 1) + " %";
 const cls = (n) => n == null ? "" : n >= 0 ? "up" : "down";
-const usd = (n) => "$ " + de(n);
-const big = (n) => n >= 1e6 ? de(n / 1e6, 1) + " Mio. $" : de(n / 1e3, 0) + " Tsd. $";
+const usd = (n) => n == null ? "–" : "$ " + de(n);
+const eur = (n) => de(n, 0) + " €";
+const big = (n) => n == null ? "–" : n >= 1e6 ? de(n / 1e6, 1) + " Mio. $" : de(n / 1e3, 0) + " Tsd. $";
 const safe = (u) => /^https?:\/\//i.test(u || "") ? esc(u) : "#";
 const yahoo = (t) => `https://finance.yahoo.com/quote/${encodeURIComponent(t)}`;
 const insiderLink = (t) => `http://openinsider.com/${encodeURIComponent(t)}`;
+const dateDE = (s) => s ? new Date(s).toLocaleDateString("de-AT", { day: "2-digit", month: "2-digit" }) : "–";
+const PUSH = 60, MAX_POS = 3;
+const chev = `<svg class="chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
-function spark(vals, color) {
-  if (!vals || vals.length < 2) return "";
-  const w = 300, h = 40, lo = Math.min(...vals), hi = Math.max(...vals), span = hi - lo || 1;
-  const pts = vals.map((v, i) => `${(i / (vals.length - 1) * w).toFixed(1)},${(h - 3 - (v - lo) / span * (h - 6)).toFixed(1)}`).join(" ");
-  const last = pts.split(" ").pop().split(",");
-  return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-label="Kursverlauf der letzten ${vals.length} Handelstage">
-    <polyline points="${pts}" fill="none" stroke="${color}" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
-    <circle cx="${last[0]}" cy="${last[1]}" r="2.5" fill="${color}"/></svg>`;
+function ago(ms) {
+  const m = Math.round(ms / 60000);
+  if (m < 1) return "gerade eben";
+  if (m < 60) return `vor ${m} Min.`;
+  const h = Math.round(m / 60);
+  if (h < 48) return `vor ${h} Std.`;
+  return `vor ${Math.round(h / 24)} Tagen`;
+}
+function parseStand(s) {
+  const m = /(\d+)\.(\d+)\.(\d+)\s+(\d+):(\d+)/.exec(s || "");
+  return m ? new Date(+m[3], m[2] - 1, +m[1], +m[4], +m[5]) : null;
 }
 
-function newsList(items) {
-  if (!items || !items.length) return "";
-  return `<details><summary>${items.length} Meldungen zur Firma</summary>${items.map(n => `<a href="${safe(n.link)}" target="_blank" rel="noopener">${esc(n.title)}</a>`).join("")}</details>`;
+function spark(vals, color, cl = "spark", h = 30) {
+  if (!vals || vals.length < 2) return `<span class="${cl}"></span>`;
+  const w = 300, lo = Math.min(...vals), hi = Math.max(...vals), span = hi - lo || 1;
+  const xy = vals.map((v, i) => [(i / (vals.length - 1) * w).toFixed(1), (h - 3 - (v - lo) / span * (h - 6)).toFixed(1)]);
+  const pts = xy.map(p => p.join(",")).join(" ");
+  const [lx, ly] = xy[xy.length - 1];
+  return `<svg class="${cl}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="Kursverlauf der letzten ${vals.length} Handelstage">
+    <polygon points="0,${h} ${pts} ${w},${h}" fill="${color}" opacity=".10"/>
+    <polyline points="${pts}" fill="none" stroke="${color}" stroke-width="1.8" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
+    <circle cx="${lx}" cy="${ly}" r="3" fill="${color}" vector-effect="non-scaling-stroke"/></svg>`;
 }
 
-function buyRow(r, betrag) {
-  return `<article class="row buy" id="k-${esc(r.ticker)}">
-    <div class="head">
-      <div class="tk">${esc(r.ticker)}</div>
-      <div class="co">${esc(r.company)}</div>
-      <div class="num"><strong>${usd(r.price)}</strong><span class="${cls(r.change_since)}">${pct(r.change_since)} seit Insider-Kauf</span></div>
+/* ---------- Instrumentenbrett ---------- */
+function renderTop(d) {
+  const sells = d.depot.filter(p => p.signale && p.signale.length);
+  const buys = d.kauf.filter(r => r.score >= PUSH);
+  const invest = d.depot.reduce((s, p) => s + (Number(p.einsatz_eur) || 0), 0);
+  const stand = parseStand(d.stand);
+  const age = stand ? Date.now() - stand : 0;
+  const old = age > 26 * 3600e3;
+
+  let verdict;
+  if (sells.length) {
+    verdict = `Zuerst ${sells.length === 1 ? "eine Position prüfen" : sells.length + " Positionen prüfen"}, dann ${buys.length ? buys.length + " Kaufsignale ansehen" : "abwarten"}.`;
+  } else if (buys.length) {
+    verdict = `${buys.length === 1 ? "Ein Kaufsignal" : buys.length + " Kaufsignale"} heute, nichts zu verkaufen.`;
+  } else {
+    verdict = `Heute nichts zu tun.`;
+  }
+  const sub = sells.length || buys.length
+    ? `Sortiert nach Signalstärke. Tippe auf einen Ticker, um zu sehen, wer gekauft hat und warum.`
+    : `Kein Signal erfüllt gerade alle Regeln. Abwarten ist auch eine Entscheidung. Unten steht, was knapp dran ist.`;
+
+  const tape = [
+    ...sells.map(p => `<li class="s"><a href="#d-${esc(p.ticker)}"><span class="tk">${esc(p.ticker)}</span><span class="sc">${esc(p.signale[0].kind === "TEILVERKAUF" ? "Hälfte verkaufen" : "verkaufen?")}</span></a></li>`),
+    ...buys.map(r => `<li><a href="#k-${esc(r.ticker)}"><span class="tk">${esc(r.ticker)}</span><span class="sc">${r.score}</span></a></li>`)
+  ].join("");
+
+  const nPos = d.depot.length;
+  document.getElementById("top").innerHTML = `
+    <div class="bar">
+      <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12l5-5" stroke="#3CC28F" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>Cockpit</div>
+      <div class="stamp"><span class="dot ${old ? "old" : ""}"></span>Stand ${esc(d.stand)}${stand ? ` (${ago(age)})` : ""}</div>
     </div>
-    ${spark(r.verlauf, "var(--buy)")}
-    <ul class="why">${r.reasons.map(x => `<li>${esc(x)}</li>`).join("")}${r.news_grund ? `<li>Nachrichten: ${esc(r.news_grund)}</li>` : ""}</ul>
-    <div class="meter">Signalstärke <span><i style="width:${Math.min(100, r.score)}%"></i></span> ${r.score} von 100</div>
-    ${betrag > 0 ? `<p class="act">Einsatz laut Geldregel: bis ${de(betrag, 0)} €</p>` : `<p class="act">Depot voll (3 Positionen). Erst verkaufen, dann neu kaufen.</p>`}
-    <details><summary>Wer hat gekauft?</summary>${r.insiders.map(i => `<div>${esc(i.name)} – ${esc(i.title)}</div>`).join("")}
-      <a href="${insiderLink(r.ticker)}" target="_blank" rel="noopener">Alle Meldungen bei OpenInsider</a>
-      <a href="${yahoo(r.ticker)}" target="_blank" rel="noopener">Kurs bei Yahoo Finance</a></details>
-    ${newsList(r.news)}
-  </article>`;
+    <h1 class="verdict">${verdict}<small>${sub}</small></h1>
+    ${tape ? `<ul class="tape">${tape}</ul>` : ""}
+    ${(d.warnungen || []).map(w => `<div class="notice">${esc(w)}</div>`).join("")}
+    ${old ? `<div class="notice">Die Daten sind älter als einen Tag. Prüfe auf GitHub unter „Actions“, ob die letzten Läufe grün sind.</div>` : ""}
+    <dl class="gauges">
+      <div class="gauge"><dt>Depot</dt><dd>${nPos} <span>von ${MAX_POS} Plätzen</span></dd><div class="meter"><i style="width:${Math.min(100, nPos / MAX_POS * 100)}%"></i></div></div>
+      <div class="gauge"><dt>Investiert</dt><dd>${eur(invest)} <span>von ${eur(d.kapital)}</span></dd><div class="meter"><i style="width:${d.kapital ? Math.min(100, invest / d.kapital * 100) : 0}%"></i></div></div>
+      <div class="gauge"><dt>Einsatz pro Kauf</dt><dd>${d.vorschlag_betrag > 0 ? "bis " + eur(d.vorschlag_betrag) : "Depot voll"}</dd></div>
+      <div class="gauge"><dt>Verkaufshinweise</dt><dd style="${sells.length ? "color:#FFB1AB" : ""}">${sells.length || "keine"}</dd></div>
+    </dl>`;
 }
 
-function depotRow(p) {
+/* ---------- Kaufsignale ---------- */
+function sigRow(r, d, radarSet) {
+  const strong = r.score >= PUSH;
+  const color = strong ? "var(--buy)" : "var(--muted)";
+  const tags = [
+    r.has_exec ? `<span class="tag boss">Chef kauft</span>` : "",
+    radarSet.has(r.ticker) ? `<span class="tag radar">Radar</span>` : "",
+    strong ? "" : `<span class="tag low">ohne Push</span>`,
+  ].join("");
+  const v = r.verlauf || [];
+  const plan = d.vorschlag_betrag > 0
+    ? `<div class="plan">Einsatz laut Geldregel: bis ${eur(d.vorschlag_betrag)}</div>`
+    : `<div class="plan full">Depot voll (${MAX_POS} Positionen). Erst verkaufen, dann neu kaufen.</div>`;
+  return `<details class="sig" id="k-${esc(r.ticker)}" data-push="${strong ? 1 : 0}" data-radar="${radarSet.has(r.ticker) ? 1 : 0}">
+    <summary>
+      <div class="name"><span class="tk">${esc(r.ticker)}</span><span class="co"><b>${esc(r.company)}</b>${tags}</span></div>
+      ${spark(v, color)}
+      <div class="price"><b>${usd(r.price)}</b><span class="${cls(r.change_since)}">${pct(r.change_since)}</span></div>
+      <div class="who"><b>${r.n_insiders} Insider</b><br>${big(r.total_value)}</div>
+      <div class="score ${strong ? "" : "weak"}"><span class="n">${r.score} <small>/ 100</small></span><div class="meter"><i style="width:${Math.min(100, r.score)}%"></i></div></div>
+      ${chev}
+    </summary>
+    <div class="more">
+      ${plan}
+      <div><h3>Warum ein Signal</h3><ul>${(r.reasons || []).map(x => `<li>${esc(x)}</li>`).join("")}${r.news_grund ? `<li>Nachrichten: ${esc(r.news_grund)}</li>` : ""}</ul></div>
+      <div><h3>Wer hat gekauft (zuletzt am ${dateDE(r.last_trade_date)})</h3><ul>${(r.insiders || []).map(i => `<li>${esc(i.name)} <span style="color:var(--muted)">${esc(i.title)}</span></li>`).join("")}</ul></div>
+      ${v.length > 1 ? `<div class="bigspark"><h3>Kurs der letzten ${v.length} Handelstage</h3>${spark(v, color, "", 70)}<div class="axis"><span>Tief ${usd(Math.min(...v))}</span><span>Insider zahlten ${usd(r.last_trade_price)}</span><span>Hoch ${usd(Math.max(...v))}</span></div></div>` : ""}
+      ${(r.news || []).length ? `<div class="newsmini"><h3>Meldungen zur Firma</h3>${r.news.slice(0, 4).map(n => `<a href="${safe(n.link)}" target="_blank" rel="noopener">${esc(n.title)}</a>`).join("")}</div>` : ""}
+      <div><h3>Nachschauen</h3><div class="links"><a href="${yahoo(r.ticker)}" target="_blank" rel="noopener">Kurs bei Yahoo Finance</a><a href="${insiderLink(r.ticker)}" target="_blank" rel="noopener">Meldungen bei OpenInsider</a></div></div>
+    </div>
+  </details>`;
+}
+
+/* ---------- Depot ---------- */
+function posRow(p) {
   const s = p.signale || [];
-  return `<article class="row ${s.length ? "sell" : ""}" id="d-${esc(p.ticker)}">
-    <div class="head">
-      <div class="tk">${esc(p.ticker)}</div>
-      <div class="co">gekauft ${esc(new Date(p.kaufdatum).toLocaleDateString("de-AT"))} zu ${usd(p.kaufkurs)}${p.stueck ? `, ${p.stueck} Stück` : ""}</div>
-      <div class="num"><strong>${usd(p.kurs)}</strong><span class="${cls(p.gewinn_pct)}">${pct(p.gewinn_pct)}</span></div>
-    </div>
-    ${spark(p.verlauf, s.length ? "var(--sell)" : "var(--ink)")}
-    ${s.length ? `<ul class="why">${s.map(x => `<li><strong>${esc(x.text)}</strong></li>`).join("")}</ul>` : `<p class="quiet" style="font-size:15px">Kein Handlungsbedarf. Laufen lassen.</p>`}
-  </article>`;
+  return `<div class="pos" id="d-${esc(p.ticker)}">
+    <span class="tk">${esc(p.ticker)}</span>
+    <div class="meta">${p.stueck ? `${p.stueck} Stück, ` : ""}gekauft ${esc(new Date(p.kaufdatum).toLocaleDateString("de-AT"))}<br>zu ${usd(p.kaufkurs)}, jetzt ${usd(p.kurs)}</div>
+    <div class="gain ${cls(p.gewinn_pct)}">${pct(p.gewinn_pct)}${p.einsatz_eur ? `<span>${eur(p.einsatz_eur)} Einsatz</span>` : ""}</div>
+    ${s.length ? s.map(x => `<div class="alert">${esc(x.text)}</div>`).join("") : `<div class="ok">Kein Handlungsbedarf. Laufen lassen.</div>`}
+  </div>`;
 }
 
 function render(d) {
-  const sells = d.depot.filter(p => p.signale && p.signale.length);
-  const buys = d.kauf.filter(r => r.score >= 60);
-  const tape = [...sells.map(p => `<li class="s"><a href="#d-${esc(p.ticker)}">${esc(p.ticker)}</a></li>`),
-                ...buys.map(r => `<li class="b"><a href="#k-${esc(r.ticker)}">${esc(r.ticker)}</a></li>`)].join("");
-  let todayText;
-  if (sells.length || buys.length) {
-    const parts = [];
-    if (sells.length) parts.push(`${sells.length} ${sells.length === 1 ? "Verkaufshinweis" : "Verkaufshinweise"}`);
-    if (buys.length) parts.push(`${buys.length} ${buys.length === 1 ? "Kaufsignal" : "Kaufsignale"}`);
-    todayText = `<h1>Heute: ${parts.join(" und ")}</h1><ul class="tape">${tape}</ul>`;
-  } else {
-    todayText = `<h1>Heute nichts zu tun</h1><p class="quiet">Kein Signal erfüllt die Regeln. Abwarten ist auch eine Entscheidung. Die Liste „Beobachten“ zeigt, was knapp dran ist.</p>`;
-  }
+  d.depot = d.depot || []; d.kauf = d.kauf || []; d.radar = d.radar || []; d.beobachten = d.beobachten || [];
+  d.nachrichten = d.nachrichten || []; d.schlagzeilen = d.schlagzeilen || [];
+  renderTop(d);
+  const radarSet = new Set(d.radar.map(r => r.ticker));
+  const nPush = d.kauf.filter(r => r.score >= PUSH).length;
 
-  const app = document.getElementById("app");
-  app.innerHTML = "";
-  app.append($(`
-    <div class="top"><b>Cockpit</b><span>Stand ${esc(d.stand)} · Kapital ${de(d.kapital, 0)} €</span></div>
-    <div class="today">${todayText}</div>
-    ${d.warnungen.map(w => `<div class="warn">${esc(w)}</div>`).join("")}
-
-    <section aria-labelledby="h-depot">
-      <h2 id="h-depot">Mein Depot</h2>
-      <p class="lead">Verkaufshinweise nach deinen Regeln. Neue Käufe trägst du in <code>positions.json</code> ein.</p>
-      ${d.depot.length ? d.depot.map(depotRow).join("") : `<p class="empty">Noch keine Positionen eingetragen.</p>`}
-    </section>
-
-    <section aria-labelledby="h-kauf">
-      <h2 id="h-kauf">Kaufsignale</h2>
-      <p class="lead">Mehrere Insider kaufen eigene Aktien, und der Kurs ist noch nicht davongelaufen. Ab Signalstärke 60 kommt eine Push-Nachricht.</p>
-      ${d.kauf.length ? d.kauf.map(r => buyRow(r, d.vorschlag_betrag)).join("") : `<p class="empty">Gerade erfüllt keine Aktie alle Kaufregeln.</p>`}
-    </section>
-
-    <section aria-labelledby="h-radar">
-      <h2 id="h-radar">Radar: kaum beachtet</h2>
-      <p class="lead">Kaufsignale bei kleinen Aktien unter 20 $, mit denen täglich weniger als 3 Mio. $ gehandelt werden. Kaum jemand schaut hin. Mehr Chance, mehr Risiko.</p>
-      ${d.radar.length ? `<table><thead><tr><th>Aktie</th><th>Firma</th><th class="r">Kurs</th><th class="r">Handel/Tag</th><th class="r">Stärke</th></tr></thead><tbody>
-        ${d.radar.map(r => `<tr><td><a href="#k-${esc(r.ticker)}"><strong>${esc(r.ticker)}</strong></a></td><td>${esc(r.company)}</td><td class="r">${usd(r.price)}</td><td class="r">${big(r.umsatz_tag)}</td><td class="r">${r.score}</td></tr>`).join("")}
-      </tbody></table>` : `<p class="empty">Aktuell nichts auf dem Radar.</p>`}
-    </section>
-
-    <section aria-labelledby="h-news">
-      <h2 id="h-news">Nachrichten und ihre Wirkung</h2>
-      ${d.nachrichten.length ? `<p class="lead">Von Claude eingeordnet: welche Aktien eine Meldung betrifft und in welche Richtung.</p>` + d.nachrichten.map(n => `
-        <div class="news"><h3>${n.link ? `<a href="${safe(n.link)}" target="_blank" rel="noopener">${esc(n.titel)}</a>` : esc(n.titel)}</h3>
+  const newsBlock = d.nachrichten.length
+    ? `<ul class="news">${d.nachrichten.slice(0, 8).map(n => `<li>
+        ${n.link ? `<a href="${safe(n.link)}" target="_blank" rel="noopener">${esc(n.titel)}</a>` : `<b>${esc(n.titel)}</b>`}
         <p>${esc(n.zusammenfassung)}</p>
-        <div class="chips">${(n.aktien || []).map(a => `<span class="chip ${a.richtung === "negativ" ? "down" : "up"}" title="${esc(a.grund)}">${esc(a.ticker)} ${a.richtung === "negativ" ? "▼" : "▲"}${a.staerke >= 3 ? " stark" : a.staerke == 2 ? "" : " leicht"}</span>`).join("")}</div></div>`).join("")
-      : `<p class="lead">${d.analyse_aktiv ? "Noch keine Analyse vorhanden." : "Die Analyse startet, sobald der Anthropic-Schlüssel eingetragen ist. Bis dahin die Schlagzeilen:"}</p>
-         ${d.schlagzeilen.map(n => `<div class="news"><a href="${safe(n.link)}" target="_blank" rel="noopener">${esc(n.title)}</a></div>`).join("")}`}
-    </section>
+        <div class="chips">${(n.aktien || []).map(a => `<span class="chip ${a.richtung === "negativ" ? "down" : "up"}" title="${esc(a.grund)}">${esc(a.ticker)} ${a.richtung === "negativ" ? "▼" : "▲"}${a.staerke >= 3 ? " stark" : a.staerke == 2 ? "" : " leicht"}</span>`).join("")}</div></li>`).join("")}</ul>`
+    : d.schlagzeilen.length
+      ? `<ul class="news">${d.schlagzeilen.slice(0, 7).map(n => `<li><a href="${safe(n.link)}" target="_blank" rel="noopener">${esc(n.title)}</a>${n.published ? `<span class="when">${ago(Date.now() - new Date(n.published))}</span>` : ""}</li>`).join("")}</ul>`
+      : `<p class="empty">Keine Schlagzeilen geladen.</p>`;
 
-    <section aria-labelledby="h-watch">
-      <h2 id="h-watch">Beobachten</h2>
-      <p class="lead">Insider kaufen, aber eine Regel fehlt noch. Steht dabei, welche.</p>
-      ${d.beobachten.length ? `<table><thead><tr><th>Aktie</th><th>Insider</th><th class="r">Volumen</th><th>Fehlt</th></tr></thead><tbody>
-        ${d.beobachten.map(r => `<tr><td><a href="${yahoo(r.ticker)}" target="_blank" rel="noopener"><strong>${esc(r.ticker)}</strong></a></td><td>${r.n_insiders}</td><td class="r">${big(r.total_value)}</td><td>${esc((r.fails || []).join(", "))}</td></tr>`).join("")}
-      </tbody></table>` : `<p class="empty">Nichts zu beobachten.</p>`}
-    </section>
+  const watch = d.beobachten;
+  const watchRow = (r) => `<tr><td><a href="${yahoo(r.ticker)}" target="_blank" rel="noopener"><span class="tk">${esc(r.ticker)}</span></a></td><td>${esc(r.company)}</td><td class="r">${r.n_insiders}</td><td class="r">${big(r.total_value)}</td><td class="miss">${esc((r.fails || []).join(", "))}</td></tr>`;
+  const watchHead = `<thead><tr><th>Aktie</th><th>Firma</th><th class="r">Insider</th><th class="r">Volumen</th><th>Was fehlt</th></tr></thead>`;
 
-    <section aria-labelledby="h-rules">
-      <h2 id="h-rules">Deine Regeln</h2>
-      <div class="rules">
-        <div><h3>Kaufen, wenn alles zutrifft</h3><ul>
-          <li>3 Insider in 14 Tagen, oder 2 mit Chef dabei</li><li>zusammen mindestens 100.000 $</li>
-          <li>Kurs seit Insider-Kauf höchstens +10 %</li><li>Kurs mindestens 1 $</li><li>Nachrichten nicht klar negativ</li></ul></div>
-        <div><h3>Verkaufen</h3><ul>
-          <li>−12 % vom Einstieg: raus</li><li>ab +25 %: Hälfte verkaufen</li>
-          <li>danach 15 % unter dem Hoch: Rest verkaufen</li><li>12 Wochen unter +5 %: Geld neu einsetzen</li></ul></div>
-        <div><h3>Geld</h3><ul><li>höchstens 3 Aktien gleichzeitig</li><li>höchstens 35 % des Kapitals pro Aktie</li></ul></div>
+  document.getElementById("app").innerHTML = `
+  <div class="layout">
+    <section aria-labelledby="h-kauf">
+      <div class="shead">
+        <div><h2 id="h-kauf">Kaufsignale</h2><p class="lead">Mehrere Insider kaufen eigene Aktien, und der Kurs ist noch nicht davongelaufen. Ab Stärke ${PUSH} kommt eine Push-Nachricht.</p></div>
+        ${d.kauf.length ? `<div class="filters" role="group" aria-label="Kaufsignale filtern">
+          <button type="button" data-f="all" aria-pressed="false">Alle ${d.kauf.length}</button>
+          <button type="button" data-f="push" aria-pressed="true">Ab ${PUSH}: ${nPush}</button>
+          <button type="button" data-f="radar" aria-pressed="false">Radar ${d.radar.length}</button>
+        </div>` : ""}
+      </div>
+      <div class="panel" id="sigs">
+        ${d.kauf.length ? d.kauf.map(r => sigRow(r, d, radarSet)).join("") + `<p class="empty" id="nomatch" hidden>Kein Signal in dieser Auswahl.</p>` : `<p class="empty">Gerade erfüllt keine Aktie alle Kaufregeln. Unter „Beobachten“ steht, was knapp dran ist.</p>`}
       </div>
     </section>
 
-    <footer>Private Informationsseite. Signale folgen festen Regeln und sind keine Anlageberatung. Daten: SEC-Meldungen über OpenInsider, Kurse von Yahoo Finance oder Stooq, mit Verzögerung. Kurse in US-Dollar.</footer>
-  `));
+    <aside class="side">
+      <section class="panel" aria-labelledby="h-depot">
+        <div class="pad"><h2 id="h-depot">Mein Depot</h2>
+        ${d.depot.length ? "" : `<p class="howto" style="margin:6px 0 0">Noch keine Positionen. Nach einem Kauf trägst du ihn auf GitHub in <code>positions.json</code> ein, dann bekommst du hier Verkaufshinweise.</p>`}</div>
+        ${d.depot.map(posRow).join("")}
+      </section>
+
+      <section class="panel" aria-labelledby="h-radar">
+        <div class="pad"><h2 id="h-radar">Radar: kaum beachtet</h2><p class="lead">Kaufsignale unter 20 $ mit weniger als 3 Mio. $ Handel pro Tag. Mehr Chance, mehr Risiko.</p></div>
+        ${d.radar.length ? `<ul class="mini">${d.radar.map(r => `<li><a href="#k-${esc(r.ticker)}"><span class="tk">${esc(r.ticker)}</span><span class="sub"><b>${esc(r.company)}</b>${big(r.umsatz_tag)} Handel pro Tag</span><span class="r"><b>${usd(r.price)}</b>Stärke ${r.score}</span></a></li>`).join("")}</ul>` : `<p class="empty">Aktuell nichts auf dem Radar.</p>`}
+      </section>
+
+      <section class="panel" aria-labelledby="h-news">
+        <div class="pad"><h2 id="h-news">Nachrichten</h2><p class="lead">${d.nachrichten.length ? "Von Claude eingeordnet: welche Aktien eine Meldung betrifft und in welche Richtung." : d.analyse_aktiv ? "Noch keine Analyse vorhanden. Die neuesten Schlagzeilen:" : "Die Einordnung startet, sobald der Anthropic-Schlüssel eingetragen ist. Bis dahin die Schlagzeilen:"}</p></div>
+        ${newsBlock}
+      </section>
+    </aside>
+  </div>
+
+  <div class="lower">
+    <section aria-labelledby="h-watch">
+      <div class="shead"><div><h2 id="h-watch">Beobachten</h2><p class="lead">Insider kaufen, aber eine Regel fehlt noch. Rechts steht, welche.</p></div></div>
+      <div class="panel">
+        ${watch.length ? `<div class="tbl"><table>${watchHead}<tbody>${watch.slice(0, 6).map(watchRow).join("")}</tbody></table></div>
+          ${watch.length > 6 ? `<details class="rest"><summary>Weitere ${watch.length - 6} anzeigen</summary><div class="tbl"><table>${watchHead}<tbody>${watch.slice(6).map(watchRow).join("")}</tbody></table></div></details>` : ""}`
+        : `<p class="empty">Nichts zu beobachten.</p>`}
+      </div>
+    </section>
+
+    <section class="panel rules" aria-labelledby="h-rules">
+      <div class="pad">
+        <h2 id="h-rules" style="font-size:17px;margin-bottom:10px">Deine Regeln</h2>
+        <h3>Kaufen, wenn alles zutrifft</h3><ul>
+          <li>3 Insider in 14 Tagen, oder 2 mit Chef dabei</li><li>zusammen mindestens 100.000 $</li>
+          <li>Kurs seit Insider-Kauf höchstens +10 %</li><li>Kurs mindestens 1 $</li><li>Nachrichten nicht klar negativ</li></ul>
+        <h3>Verkaufen</h3><ul>
+          <li>−12 % vom Einstieg: raus</li><li>ab +25 %: Hälfte verkaufen</li>
+          <li>danach 15 % unter dem Hoch: Rest verkaufen</li><li>12 Wochen unter +5 %: Geld neu einsetzen</li></ul>
+        <h3>Geld</h3><ul><li>höchstens 3 Aktien gleichzeitig</li><li>höchstens 35 % des Kapitals pro Aktie</li></ul>
+      </div>
+    </section>
+  </div>
+
+  <footer>Private Informationsseite. Signale folgen festen Regeln und sind keine Anlageberatung. Daten: SEC-Meldungen über OpenInsider, Kurse von Yahoo Finance oder Stooq, mit Verzögerung. Kurse in US-Dollar.</footer>`;
+
+  setupFilters(nPush);
+  openFromHash();
 }
+
+/* ---------- Verhalten ---------- */
+function setupFilters(nPush) {
+  const btns = [...document.querySelectorAll(".filters button")];
+  const apply = (f) => {
+    let shown = 0;
+    document.querySelectorAll("#sigs .sig").forEach(el => {
+      const ok = f === "all" || (f === "push" && el.dataset.push === "1") || (f === "radar" && el.dataset.radar === "1");
+      el.hidden = !ok; if (ok) shown++;
+    });
+    btns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.f === f)));
+    const nm = document.getElementById("nomatch"); if (nm) nm.hidden = shown > 0;
+  };
+  btns.forEach(b => b.addEventListener("click", () => apply(b.dataset.f)));
+  apply(nPush ? "push" : "all");
+}
+
+function openFromHash() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (!id) return;
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (el.hidden) { const all = document.querySelector('.filters [data-f="all"]'); if (all) all.click(); }
+  if (el.tagName === "DETAILS") el.open = true;
+  el.scrollIntoView({ block: "start" });
+}
+addEventListener("hashchange", openFromHash);
 
 fetch("data.json?t=" + Date.now()).then(r => {
   if (!r.ok) throw new Error(r.status);
   return r.json();
 }).then(render).catch(() => {
-  document.getElementById("app").innerHTML = `<div class="warn">Daten konnten nicht geladen werden. Der erste Lauf auf GitHub erzeugt sie. Prüfe unter „Actions“, ob der letzte Lauf grün ist.</div>`;
+  document.getElementById("top").innerHTML = `<div class="notice" style="margin:20px 0">Daten konnten nicht geladen werden. Der erste Lauf auf GitHub erzeugt sie. Prüfe unter „Actions“, ob der letzte Lauf grün ist.</div>`;
 });
 </script>
 </body>
