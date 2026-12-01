@@ -41,3 +41,9 @@ def test_get_history_all_fail(monkeypatch):
     monkeypatch.setattr(prices, "get_json", boom)
     monkeypatch.setattr(prices, "get_text", boom)
     assert prices.get_history("abc") == []
+
+
+def test_avg_dollar_volume():
+    from cockpit.prices import avg_dollar_volume
+    assert avg_dollar_volume([(10, 100), (None, 5), (20, 100)]) == 1500
+    assert avg_dollar_volume([]) is None

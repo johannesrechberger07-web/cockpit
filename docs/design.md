@@ -37,7 +37,7 @@ KAUFEN, wenn alle zutreffen:
 - Kurs ≥ 1 $
 - Nachrichtenlage nicht klar negativ
 Score (0–100) aus: Anzahl Insider, Volumen, Chef dabei, Abstand zum 52-Wochen-Tief, Kurs seit Kauf.
-Push nur ab Score ≥ 60. „Radar“ = Kandidaten mit Kurs < 20 $ und wenig Nachrichten.
+Push nur ab Score ≥ 60. „Radar“ = Kaufsignale mit Kurs < 20 $ und Handelsumsatz < 3 Mio. $ pro Tag (wenig beachtet).
 
 VERKAUFEN (eigene Positionen):
 - Stop: −12 % vom Einstieg

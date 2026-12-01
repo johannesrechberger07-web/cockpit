@@ -15,7 +15,7 @@ from cockpit.signals import PUSH_SCORE, buy_signal, position_size, sell_signals
 
 MAX_CANDIDATES = 40
 RADAR_MAX_PRICE = 20.0
-RADAR_MAX_NEWS = 2
+RADAR_MAX_DOLLAR_VOLUME = 3_000_000  # $ Handelsumsatz pro Tag: darunter ist eine Aktie kaum beachtet
 MAX_PUSH = 6
 
 
@@ -34,6 +34,7 @@ def default_src():
         ticker_news=news.fetch_ticker_news,
         market_news=news.fetch_market_news,
         analyze=news.analyze,
+        dollar_volume=lambda t: prices.DOLLAR_VOLUME.get(t.upper()),
         send=notify.send,
     )
 
@@ -115,12 +116,14 @@ def run(src=None, today: date | None = None, root: Path | str = ".", env=None):
         s = buy_signal(c, hist.get(c["ticker"], []), sent_map.get(c["ticker"]))
         row = {**c, **s, "news": relevant(tnews.get(c["ticker"], []), c["ticker"], c.get("company", "")),
                "verlauf": [round(p, 2) for _, p in hist.get(c["ticker"], [])[-90:]],
+"umsatz_tag": getattr(src, "dollar_volume", lambda t: None)(c["ticker"]),
                "news_grund": ((analysis.get("ticker") or {}).get(c["ticker"]) or {}).get("grund")}
         if not s["eligible"]:
             watch.append(row)
         else:
             buys.append(row)
-            if s["price"] and s["price"] < RADAR_MAX_PRICE and len(row["news"]) <= RADAR_MAX_NEWS:
+            if s["price"] and s["price"] < RADAR_MAX_PRICE and row["umsatz_tag"] is not None \
+                    and row["umsatz_tag"] < RADAR_MAX_DOLLAR_VOLUME:
                 radar.append(row)
             if s["score"] >= PUSH_SCORE:
                 alerts.append({"key": f"BUY:{c['ticker']}:{c['last_trade_date']}",

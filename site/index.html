@@ -183,9 +183,9 @@ function render(d) {
 
     <section aria-labelledby="h-radar">
       <h2 id="h-radar">Radar: kaum beachtet</h2>
-      <p class="lead">Kaufsignale bei kleinen Firmen unter 20 $, über die fast nichts berichtet wird. Mehr Chance, mehr Risiko.</p>
-      ${d.radar.length ? `<table><thead><tr><th>Aktie</th><th>Firma</th><th class="r">Kurs</th><th class="r">Insider</th><th class="r">Stärke</th></tr></thead><tbody>
-        ${d.radar.map(r => `<tr><td><a href="#k-${esc(r.ticker)}"><strong>${esc(r.ticker)}</strong></a></td><td>${esc(r.company)}</td><td class="r">${usd(r.price)}</td><td class="r">${r.n_insiders}</td><td class="r">${r.score}</td></tr>`).join("")}
+      <p class="lead">Kaufsignale bei kleinen Aktien unter 20 $, mit denen täglich weniger als 3 Mio. $ gehandelt werden. Kaum jemand schaut hin. Mehr Chance, mehr Risiko.</p>
+      ${d.radar.length ? `<table><thead><tr><th>Aktie</th><th>Firma</th><th class="r">Kurs</th><th class="r">Handel/Tag</th><th class="r">Stärke</th></tr></thead><tbody>
+        ${d.radar.map(r => `<tr><td><a href="#k-${esc(r.ticker)}"><strong>${esc(r.ticker)}</strong></a></td><td>${esc(r.company)}</td><td class="r">${usd(r.price)}</td><td class="r">${big(r.umsatz_tag)}</td><td class="r">${r.score}</td></tr>`).join("")}
       </tbody></table>` : `<p class="empty">Aktuell nichts auf dem Radar.</p>`}
     </section>
 

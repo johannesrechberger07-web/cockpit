@@ -10,6 +10,14 @@ from cockpit.http import get_json, get_text
 YAHOO = "https://query1.finance.yahoo.com/v8/finance/chart/{t}?range=1y&interval=1d"
 STOOQ = "https://stooq.com/q/d/l/?s={t}.us&i=d"
 
+# durchschnittlicher Handelsumsatz in $ pro Tag (letzte 20 Tage), wird von get_history befüllt
+DOLLAR_VOLUME: dict[str, float] = {}
+
+
+def avg_dollar_volume(rows: list[tuple[float, float]], days: int = 20) -> float | None:
+    vals = [c * v for c, v in rows if c and v][-days:]
+    return round(sum(vals) / len(vals), 0) if vals else None
+
 
 def parse_yahoo(js: dict) -> list[tuple[date, float]]:
     try:
@@ -40,12 +48,25 @@ def parse_stooq(text: str) -> list[tuple[date, float]]:
 
 def get_history(ticker: str) -> list[tuple[date, float]]:
     try:
-        h = parse_yahoo(get_json(YAHOO.format(t=ticker.upper())))
+        js = get_json(YAHOO.format(t=ticker.upper()))
+        h = parse_yahoo(js)
         if h:
+            try:
+                q = js["chart"]["result"][0]["indicators"]["quote"][0]
+                dv = avg_dollar_volume(list(zip(q["close"], q["volume"])))
+                if dv is not None:
+                    DOLLAR_VOLUME[ticker.upper()] = dv
+            except (KeyError, IndexError, TypeError):
+                pass
             return h
     except Exception:
         pass
     try:
-        return parse_stooq(get_text(STOOQ.format(t=ticker.lower())))
+        text = get_text(STOOQ.format(t=ticker.lower()))
+        rows = [(float(r.get("Close") or 0), float(r.get("Volume") or 0)) for r in csv.DictReader(io.StringIO(text)) if r.get("Close")]
+        dv = avg_dollar_volume(rows)
+        if dv is not None:
+            DOLLAR_VOLUME[ticker.upper()] = dv
+        return parse_stooq(text)
     except Exception:
         return []

@@ -31,6 +31,7 @@ def fake_src(sent):
         market_news=lambda: [{"title": "Fed", "link": "l"}],
         analyze=lambda m, p, k: {},
         send=lambda *a, **k: sent.append(a) or True,
+        dollar_volume=lambda t: 800_000,
     )
 
 
