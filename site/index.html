@@ -153,6 +153,22 @@
   .more li { margin: 2px 0; }
   .more .plan { grid-column: 1 / -1; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; background: var(--buy-soft); border-radius: 10px; padding: 10px 14px; font-weight: 600; }
   .more .plan.full { background: var(--warn-soft); }
+  .calc { grid-column: 1 / -1; display: grid; grid-template-columns: 230px 1fr; gap: 6px 24px; background: var(--buy-soft); border-radius: 12px; padding: 14px 16px; }
+  .calc label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+  .field { display: flex; align-items: center; gap: 8px; }
+  .field input {
+    width: 130px; font: inherit; font-size: 22px; font-weight: 800; color: var(--ink); background: var(--card);
+    border: 1.5px solid var(--line); border-radius: 8px; padding: 4px 10px;
+  }
+  .field input:focus-visible { outline: 3px solid var(--buy); outline-offset: 1px; }
+  .field span { font-size: 20px; font-weight: 700; }
+  .hint { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+  .hint.over { color: var(--sell); font-weight: 600; }
+  .calc-out { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; align-content: start; }
+  .calc-out dt { font-size: 13px; color: var(--muted); }
+  .calc-out dd { margin: 2px 0 0; font-size: 20px; font-weight: 800; line-height: 1.15; }
+  .calc-out dd small { display: block; font-size: 12.5px; font-weight: 400; color: var(--muted); margin-top: 2px; }
+  .calc-note { grid-column: 1 / -1; margin: 4px 0 0; font-size: 12px; color: var(--muted); }
   .links { display: flex; gap: 14px; flex-wrap: wrap; font-size: 14px; }
   .links a { color: var(--buy); font-weight: 600; text-decoration: none; }
   .links a:hover { text-decoration: underline; }
@@ -234,6 +250,9 @@
     .score { width: 110px; justify-self: end; }
     .name .tk { font-size: 26px; }
     .more { grid-template-columns: 1fr; padding: 4px 16px 16px; }
+    .calc { grid-template-columns: 1fr; }
+    .calc-out { grid-template-columns: 1fr 1fr; }
+    .calc-out div:first-child { grid-column: 1 / -1; }
   }
 </style>
 </head>
@@ -336,8 +355,18 @@ function sigRow(r, d, radarSet) {
     strong ? "" : `<span class="tag low">ohne Push</span>`,
   ].join("");
   const v = r.verlauf || [];
-  const plan = d.vorschlag_betrag > 0
-    ? `<div class="plan">Einsatz laut Geldregel: bis ${eur(d.vorschlag_betrag)}</div>`
+  const max = Math.floor(d.vorschlag_betrag || 0);
+  const plan = max > 0 && r.price
+    ? `<div class="calc" data-price="${r.price}" data-max="${max}">
+        <div class="calc-in">
+          <label for="e-${esc(r.ticker)}">Wie viel willst du einsetzen?</label>
+          <div class="field"><input id="e-${esc(r.ticker)}" type="number" inputmode="numeric" min="0" max="${max}" step="10" value="${max}"><span>€</span></div>
+          <div class="hint">Höchstens ${eur(max)} laut deiner Geldregel (35 % des Kapitals).</div>
+        </div>
+        <dl class="calc-out"></dl>
+        <p class="calc-note"></p>
+      </div>`
+    : max > 0 ? `<div class="plan">Einsatz laut Geldregel: bis ${eur(max)}</div>`
     : `<div class="plan full">Depot voll (${MAX_POS} Positionen). Erst verkaufen, dann neu kaufen.</div>`;
   return `<details class="sig" id="k-${esc(r.ticker)}" data-push="${strong ? 1 : 0}" data-radar="${radarSet.has(r.ticker) ? 1 : 0}">
     <summary>
@@ -452,8 +481,47 @@ function render(d) {
   <footer>Private Informationsseite. Signale folgen festen Regeln und sind keine Anlageberatung. Daten: SEC-Meldungen über OpenInsider, Kurse von Yahoo Finance oder Stooq, mit Verzögerung. Kurse in US-Dollar.</footer>`;
 
   setupFilters(nPush);
+  document.querySelectorAll(".calc").forEach(updateCalc);
   openFromHash();
 }
+
+/* ---------- Kaufrechner ---------- */
+const STOP = 12, PARTIAL = 25;          // wie in cockpit/signals.py
+let fx = null;                          // { rate: USD je EUR, date }
+function updateCalc(box) {
+  const price = Number(box.dataset.price), max = Number(box.dataset.max);
+  const input = box.querySelector("input"), hint = box.querySelector(".hint");
+  const want = Math.max(0, Number(input.value) || 0);
+  hint.classList.toggle("over", want > max);
+  hint.textContent = want > max
+    ? `Mehr als ${eur(max)} verletzt deine Geldregel (35 % des Kapitals).`
+    : `Höchstens ${eur(max)} laut deiner Geldregel (35 % des Kapitals).`;
+  const out = box.querySelector(".calc-out"), note = box.querySelector(".calc-note");
+  const stopPx = price * (1 - STOP / 100), goalPx = price * (1 + PARTIAL / 100);
+  if (!fx) {
+    out.innerHTML = `<div><dt>Stop-Kurs (−${STOP} %)</dt><dd>${usd(stopPx)}<small>darunter verkaufen</small></dd></div>
+      <div><dt>Verlust beim Stop</dt><dd>ca. ${eur(want * STOP / 100)}</dd></div>
+      <div><dt>Hälfte verkaufen ab</dt><dd>${usd(goalPx)}<small>+${PARTIAL} %</small></dd></div>`;
+    note.textContent = "Wechselkurs gerade nicht abrufbar, deshalb ohne Stückzahl.";
+    return;
+  }
+  const shares = Math.floor(want * fx.rate / price);
+  const cost = shares * price / fx.rate;
+  out.innerHTML = shares < 1
+    ? `<div><dt>Stückzahl</dt><dd>0 Stück<small>Der Betrag reicht nicht für eine Aktie zu ${usd(price)}.</small></dd></div>`
+    : `<div><dt>Du kaufst</dt><dd>${shares} Stück<small>für ca. ${eur(cost)} (je ${usd(price)})</small></dd></div>
+      <div><dt>Stop-Kurs (−${STOP} %)</dt><dd>${usd(stopPx)}<small>Verlust dann ca. ${eur(cost * STOP / 100)}</small></dd></div>
+      <div><dt>Hälfte verkaufen ab</dt><dd>${usd(goalPx)}<small>Gewinn dann ca. ${eur(cost * PARTIAL / 100)}</small></dd></div>`;
+  note.textContent = `Umgerechnet mit 1 € = ${de(fx.rate, 4)} $ (EZB, ${new Date(fx.date).toLocaleDateString("de-AT")}). Ohne Ordergebühren; der Kurs beim Kauf weicht meist etwas ab.`;
+}
+document.addEventListener("input", (e) => {
+  const box = e.target.closest && e.target.closest(".calc");
+  if (box) updateCalc(box);
+});
+fetch("https://api.frankfurter.dev/v2/rate/EUR/USD")
+  .then(r => r.ok ? r.json() : Promise.reject(r.status))
+  .then(j => { if (j && j.rate > 0) { fx = { rate: j.rate, date: j.date }; document.querySelectorAll(".calc").forEach(updateCalc); } })
+  .catch(() => {});
 
 /* ---------- Verhalten ---------- */
 function setupFilters(nPush) {
