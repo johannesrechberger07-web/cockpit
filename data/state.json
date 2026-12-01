@@ -10,5 +10,11 @@
   "BUY:SNEX:2026-11-24": "2026-12-01",
   "BUY:PED:2026-11-23": "2026-12-01",
   "BUY:PAM:2026-11-18": "2026-12-01"
- }
+ },
+ "analyse": {
+  "markt": [],
+  "ticker": {},
+  "quelle": "stichwort"
+ },
+ "analyse_hash": "95bbaff658526d1759c6cbf43800e0e086711c02"
 }
