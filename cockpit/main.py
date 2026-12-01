@@ -4,6 +4,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 from datetime import date, datetime
 from pathlib import Path
 from types import SimpleNamespace
@@ -16,6 +17,13 @@ MAX_CANDIDATES = 40
 RADAR_MAX_PRICE = 20.0
 RADAR_MAX_NEWS = 2
 MAX_PUSH = 6
+
+
+def relevant(items: list[dict], ticker: str, company: str) -> list[dict]:
+    """Nur Meldungen, die Ticker oder Firmennamen nennen (Yahoo liefert sonst viel Allgemeines)."""
+    words = [w for w in re.split(r"[^A-Za-z0-9]+", company or "") if len(w) > 3][:1]
+    keys = [ticker.upper()] + [w.lower() for w in words]
+    return [i for i in items if ticker.upper() in i["title"] or any(k in i["title"].lower() for k in keys[1:])]
 
 
 def default_src():
@@ -105,7 +113,7 @@ def run(src=None, today: date | None = None, root: Path | str = ".", env=None):
     buys, radar, watch, alerts = [], [], [], []
     for c in cands:
         s = buy_signal(c, hist.get(c["ticker"], []), sent_map.get(c["ticker"]))
-        row = {**c, **s, "news": tnews.get(c["ticker"], []),
+        row = {**c, **s, "news": relevant(tnews.get(c["ticker"], []), c["ticker"], c.get("company", "")),
                "verlauf": [round(p, 2) for _, p in hist.get(c["ticker"], [])[-90:]],
                "news_grund": ((analysis.get("ticker") or {}).get(c["ticker"]) or {}).get("grund")}
         if not s["eligible"]:

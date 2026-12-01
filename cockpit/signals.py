@@ -5,6 +5,7 @@ from datetime import date
 
 MIN_VALUE = 100_000
 MAX_RISE = 10.0
+MAX_DROP = -25.0
 MIN_PRICE = 1.0
 PUSH_SCORE = 60
 STOP = -12.0
@@ -41,6 +42,8 @@ def buy_signal(cluster: dict, history: list, news_sentiment: str | None) -> dict
             fails.append("Kurs unter 1 $")
         if change is not None and change > MAX_RISE:
             fails.append(f"schon {_fmt(change)} seit Insider-Kauf")
+        if change is not None and change < MAX_DROP:
+            fails.append(f"Kurs seit Insider-Kauf {_fmt(change)} eingebrochen – Ursache prüfen")
     if news_sentiment == "negativ":
         fails.append("Nachrichten negativ")
 

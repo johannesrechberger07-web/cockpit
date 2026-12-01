@@ -93,3 +93,9 @@ def test_position_size():
     assert position_size(1000, []) == 350
     assert position_size(1000, [pos(einsatz_eur=350), pos(einsatz_eur=350)]) == 300
     assert position_size(1000, [pos(), pos(), pos()]) == 0
+
+
+def test_crash_since_insider_buy_excluded():
+    assert buy_signal(cluster(), hist([7.5]), None)["eligible"] is True
+    s = buy_signal(cluster(), hist([7.49]), None)
+    assert s["eligible"] is False and "eingebrochen" in s["fails"][0]

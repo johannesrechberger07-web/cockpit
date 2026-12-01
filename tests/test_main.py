@@ -87,3 +87,8 @@ def test_limit_marks_only_sent():
     assert len(new_alerts(a, state, T, 6)) == 6
     assert len(state["gemeldet"]) == 6
     assert [x["key"] for x in new_alerts(a, state, T, 6)] == ["6", "7", "8", "9"]
+
+
+def test_relevant_news_filter():
+    items = [{"title": "Alpha Bau wins contract"}, {"title": "Stocks rally on Fed"}, {"title": "ABC beats estimates"}]
+    assert [i["title"] for i in main.relevant(items, "ABC", "Alpha Bau Corp")] == ["Alpha Bau wins contract", "ABC beats estimates"]
