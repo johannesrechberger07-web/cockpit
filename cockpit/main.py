@@ -1,0 +1,162 @@
+"""Ein Lauf: Daten holen, Signale berechnen, site/data.json schreiben, Push senden."""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+from datetime import date, datetime
+from pathlib import Path
+from types import SimpleNamespace
+from zoneinfo import ZoneInfo
+
+from cockpit import insiders, news, notify, prices
+from cockpit.signals import PUSH_SCORE, buy_signal, position_size, sell_signals
+
+MAX_CANDIDATES = 40
+RADAR_MAX_PRICE = 20.0
+RADAR_MAX_NEWS = 2
+
+
+def default_src():
+    return SimpleNamespace(
+        purchases=insiders.fetch_purchases,
+        sales=insiders.fetch_sales,
+        history=prices.get_history,
+        ticker_news=news.fetch_ticker_news,
+        market_news=news.fetch_market_news,
+        analyze=news.analyze,
+        send=notify.send,
+    )
+
+
+def _load(path: Path, default):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return default
+
+
+def _iso(o):
+    if isinstance(o, (date, datetime)):
+        return o.isoformat()
+    raise TypeError(type(o))
+
+
+def run(src=None, today: date | None = None, root: Path | str = ".", env=None):
+    src = src or default_src()
+    env = os.environ if env is None else env
+    root = Path(root)
+    now = datetime.now(ZoneInfo("Europe/Vienna"))
+    today = today or now.date()
+    warnings: list[str] = []
+    state = _load(root / "data" / "state.json", {})
+    pages_url = env.get("PAGES_URL") or None
+
+    # Depot
+    pf = _load(root / "positions.json", None)
+    if not isinstance(pf, dict):
+        warnings.append("positions.json konnte nicht gelesen werden – Depot leer.")
+        pf = {"kapital": 1000, "positionen": []}
+    capital = float(pf.get("kapital") or 0)
+    positions = [p for p in pf.get("positionen", []) if p.get("ticker") and p.get("kaufkurs") and p.get("kaufdatum")]
+
+    # Insider-Käufe
+    try:
+        clusters = insiders.build_clusters(src.purchases(), today=today)
+    except Exception as e:
+        warnings.append(f"Insider-Daten nicht abrufbar ({e.__class__.__name__}).")
+        clusters = []
+    cands = [c for c in clusters if c["n_insiders"] >= 2 and c["total_value"] >= 100_000][:MAX_CANDIDATES]
+
+    tickers = {c["ticker"] for c in cands} | {p["ticker"].upper() for p in positions}
+    hist, tnews = {}, {}
+    for t in sorted(tickers):
+        try:
+            hist[t] = src.history(t)
+        except Exception:
+            hist[t] = []
+        try:
+            tnews[t] = src.ticker_news(t)
+        except Exception:
+            tnews[t] = []
+
+    # Nachrichtenanalyse (nur neu, wenn sich Schlagzeilen geändert haben)
+    try:
+        market = src.market_news()
+    except Exception:
+        market = []
+    digest = hashlib.sha1(json.dumps([market, tnews], sort_keys=True).encode()).hexdigest()
+    analysis = state.get("analyse") or {}
+    if digest != state.get("analyse_hash"):
+        fresh = src.analyze(market, tnews, env.get("ANTHROPIC_API_KEY", ""))
+        if fresh and "fehler" not in fresh:
+            analysis, state["analyse"], state["analyse_hash"] = fresh, fresh, digest
+        elif fresh.get("fehler"):
+            warnings.append(fresh["fehler"])
+    sent_map = {k.upper(): (v or {}).get("stimmung") for k, v in (analysis.get("ticker") or {}).items()}
+
+    # Kaufsignale
+    buys, radar, watch, alerts = [], [], [], []
+    for c in cands:
+        s = buy_signal(c, hist.get(c["ticker"], []), sent_map.get(c["ticker"]))
+        row = {**c, **s, "news": tnews.get(c["ticker"], []),
+               "verlauf": [round(p, 2) for _, p in hist.get(c["ticker"], [])[-90:]],
+               "news_grund": ((analysis.get("ticker") or {}).get(c["ticker"]) or {}).get("grund")}
+        if not s["eligible"]:
+            watch.append(row)
+        else:
+            buys.append(row)
+            if s["price"] and s["price"] < RADAR_MAX_PRICE and len(row["news"]) <= RADAR_MAX_NEWS:
+                radar.append(row)
+            if s["score"] >= PUSH_SCORE:
+                alerts.append({"key": f"BUY:{c['ticker']}:{c['last_trade_date']}",
+                               "title": f"KAUFEN-Signal: {c['ticker']} (Score {s['score']})",
+                               "message": f"{c['company']}\n" + "\n".join(s["reasons"]) + f"\nKurs: {s['price']:.2f} $",
+                               "tags": ["chart_with_upwards_trend"]})
+    buys.sort(key=lambda r: -r["score"])
+    radar.sort(key=lambda r: -r["score"])
+
+    # Depot + Verkaufssignale
+    depot = []
+    for p in positions:
+        t = p["ticker"].upper()
+        h = hist.get(t, [])
+        try:
+            sells = len({s["insider"] for s in src.sales(t)})
+        except Exception:
+            sells = 0
+        sig = sell_signals(p, h, sent_map.get(t), sells, today)
+        price = h[-1][1] if h else None
+        depot.append({**p, "ticker": t, "kurs": price,
+                      "gewinn_pct": round((price / float(p["kaufkurs"]) - 1) * 100, 2) if price else None,
+                      "signale": sig, "verlauf": [round(x, 2) for _, x in h[-90:]]})
+        for s in sig:
+            alerts.append({"key": f"SELL:{t}:{s['kind']}:{p['kaufdatum']}",
+                           "title": f"VERKAUFEN-Hinweis: {t} ({s['kind']})", "message": s["text"],
+                           "tags": ["chart_with_downwards_trend"]})
+
+    for a in notify.new_alerts(alerts, state, today):
+        src.send(env.get("NTFY_TOPIC", ""), a["title"], a["message"], tags=a["tags"], click=pages_url)
+
+    data = {
+        "stand": now.strftime("%d.%m.%Y %H:%M"),
+        "warnungen": warnings,
+        "kapital": capital,
+        "vorschlag_betrag": position_size(capital, positions),
+        "kauf": buys,
+        "radar": radar,
+        "beobachten": watch[:20],
+        "depot": depot,
+        "nachrichten": analysis.get("markt") or [],
+        "schlagzeilen": market[:15],
+        "analyse_aktiv": bool(env.get("ANTHROPIC_API_KEY")),
+    }
+    (root / "site").mkdir(parents=True, exist_ok=True)
+    (root / "site" / "data.json").write_text(json.dumps(data, default=_iso, ensure_ascii=False, indent=1), encoding="utf-8")
+    (root / "data").mkdir(parents=True, exist_ok=True)
+    (root / "data" / "state.json").write_text(json.dumps(state, default=_iso, ensure_ascii=False, indent=1), encoding="utf-8")
+    return data
+
+
+if __name__ == "__main__":
+    run()

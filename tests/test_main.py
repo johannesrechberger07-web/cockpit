@@ -1,0 +1,65 @@
+import json
+from datetime import date, timedelta
+from types import SimpleNamespace
+
+from cockpit import main
+from cockpit.notify import new_alerts
+
+T = date(2026, 12, 1)
+
+
+def test_new_alerts_dedup_and_prune():
+    state = {"gemeldet": {"OLD": "2026-08-01", "B": "2026-11-30"}}
+    a = [{"key": "A"}, {"key": "B"}]
+    assert [x["key"] for x in new_alerts(a, state, T)] == ["A"]
+    assert "OLD" not in state["gemeldet"]
+    assert new_alerts(a, state, T) == []
+
+
+def fake_src(sent):
+    hist = [(T - timedelta(days=5 - i), p) for i, p in enumerate([12, 11, 10, 10.2, 10.3])]
+    trades = [
+        {"ticker": "ABC", "company": "Alpha", "insider": n, "title": t, "trade_type": "P - Purchase",
+         "price": 10.0, "qty": 1, "value": 200_000, "trade_date": T - timedelta(days=2), "filing_date": T - timedelta(days=1)}
+        for n, t in [("A", "CEO"), ("B", "Dir"), ("C", "Dir")]
+    ]
+    return SimpleNamespace(
+        purchases=lambda: trades,
+        sales=lambda t: [],
+        history=lambda t: hist if t in ("ABC", "HELD") else [],
+        ticker_news=lambda t: [],
+        market_news=lambda: [{"title": "Fed", "link": "l"}],
+        analyze=lambda m, p, k: {},
+        send=lambda *a, **k: sent.append(a) or True,
+    )
+
+
+def test_run_writes_data_and_notifies_once(tmp_path):
+    (tmp_path / "positions.json").write_text(json.dumps({"kapital": 1000, "positionen": [
+        {"ticker": "HELD", "kaufkurs": 12.0, "kaufdatum": "2026-11-20", "stueck": 20, "einsatz_eur": 220}]}))
+    sent = []
+    kw = dict(src=fake_src(sent), today=T, root=tmp_path, env={"NTFY_TOPIC": "t"})
+    main.run(**kw)
+    data = json.loads((tmp_path / "site" / "data.json").read_text())
+    assert data["kauf"][0]["ticker"] == "ABC"
+    assert data["radar"][0]["ticker"] == "ABC"
+    assert data["depot"][0]["ticker"] == "HELD"
+    assert any(s["kind"] == "STOP" for s in data["depot"][0]["signale"])
+    assert data["vorschlag_betrag"] == 350
+    n_first = len(sent)
+    assert n_first == 2  # 1 Kauf + 1 Stop
+    main.run(**kw)
+    assert len(sent) == n_first
+
+
+def test_run_survives_broken_positions_and_source(tmp_path):
+    (tmp_path / "positions.json").write_text("{kaputt")
+    src = fake_src([])
+
+    def boom():
+        raise OSError("down")
+    src.purchases = boom
+    main.run(src=src, today=T, root=tmp_path, env={})
+    data = json.loads((tmp_path / "site" / "data.json").read_text())
+    assert data["kauf"] == [] and data["depot"] == []
+    assert len(data["warnungen"]) == 2
