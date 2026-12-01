@@ -9,12 +9,165 @@
   "BUY:EFC:2026-11-18": "2026-12-01",
   "BUY:SNEX:2026-11-24": "2026-12-01",
   "BUY:PED:2026-11-23": "2026-12-01",
-  "BUY:PAM:2026-11-18": "2026-12-01"
+  "BUY:PAM:2026-11-18": "2026-12-01",
+  "BUY:RMIX:2026-11-20": "2026-12-01",
+  "BUY:HBCP:2026-11-23": "2026-12-01",
+  "BUY:DTI:2026-11-19": "2026-12-01"
  },
  "analyse": {
-  "markt": [],
-  "ticker": {},
+  "markt": [
+   {
+    "titel": "Once Upon A Farm (OFAF) Stock Sees Fair Value Falls After Recall And Guidance Cut",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/once-upon-farm-ofaf-stock-100829384.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "OFRM",
+      "richtung": "negativ",
+      "staerke": 3,
+      "grund": "Rückruf, Kurs fällt"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Rückruf, Kurs fällt."
+   },
+   {
+    "titel": "Ecovyst stock falls as CEO Kurt Bitting steps down",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/ecovyst-stock-falls-ceo-kurt-170709465.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "ECVT",
+      "richtung": "negativ",
+      "staerke": 3,
+      "grund": "Chef geht, Kurs fällt"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Chef geht, Kurs fällt."
+   },
+   {
+    "titel": "CoreWeave’s Swaps Price a 68% Default Chance. That’s Bad News for Galaxy Digital",
+    "link": "https://www.tikr.com/blog/coreweaves-swaps-price-a-68-default-chance-thats-bad-news-for-galaxy-digital?ref=yahoofinance&tlnk=yf-261126-pvg7vpfj&.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "GLXY",
+      "richtung": "negativ",
+      "staerke": 3,
+      "grund": "Zahlungsausfall"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Zahlungsausfall."
+   },
+   {
+    "titel": "AVAX One Technology Ltd (AVX) (Q3 2026) Earnings Call Highlights: Revenue Surges Fourfold as ...",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/avax-one-technology-ltd-avx-010110975.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "AVX",
+      "richtung": "positiv",
+      "staerke": 2,
+      "grund": "Kurs steigt stark"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Kurs steigt stark."
+   },
+   {
+    "titel": "Once Upon a Farm PBC (OFRM) Q2 2026 Earnings Call Highlights: Net Sales Surge 42% as Baby and ...",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/once-upon-farm-pbc-ofrm-202431574.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "OFRM",
+      "richtung": "positiv",
+      "staerke": 2,
+      "grund": "Kurs steigt stark"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Kurs steigt stark."
+   },
+   {
+    "titel": "PicS NV (PICS) Q3 2026 Earnings Call Highlights: Beats All Nine Guidance Metrics as Credit ...",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/pics-nv-pics-q3-2026-170053908.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "PICS",
+      "richtung": "positiv",
+      "staerke": 2,
+      "grund": "Erwartungen übertroffen"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Erwartungen übertroffen."
+   },
+   {
+    "titel": "Suncrete Stock Jumps 13.8% With No Company News on Nov. 23",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/suncrete-stock-jumps-13-8-170354869.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "RMIX",
+      "richtung": "positiv",
+      "staerke": 2,
+      "grund": "Kurs steigt stark"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Kurs steigt stark."
+   },
+   {
+    "titel": "SNEX Q4 Earnings Miss Estimates Despite Revenue Growth, Stock Dips",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/snex-q4-earnings-miss-estimates-140800573.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "SNEX",
+      "richtung": "negativ",
+      "staerke": 2,
+      "grund": "Erwartungen verfehlt"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Erwartungen verfehlt."
+   }
+  ],
+  "ticker": {
+   "AVX": {
+    "stimmung": "positiv",
+    "grund": "Kurs steigt stark: „AVAX One Technology Ltd (AVX) (Q3 2026) Earnings Call Highlights: Revenue Surges Fourfold as ...“"
+   },
+   "CGON": {
+    "stimmung": "positiv",
+    "grund": "Kurs steigt: „CGON Stock Rallies 44% in a Month: Here Is What You Need to Know“"
+   },
+   "CTGO": {
+    "stimmung": "neutral",
+    "grund": "Kurs steigt: „Contango Silver & Gold Intersects 62.97 g/t Gold over 3.92 Meters and Advances Underground Exploration at Lucky Shot“"
+   },
+   "ECVT": {
+    "stimmung": "neutral",
+    "grund": "Chef geht, Kurs fällt: „Ecovyst stock falls as CEO Kurt Bitting steps down“"
+   },
+   "EFC": {
+    "stimmung": "neutral",
+    "grund": "Insider kaufen: „Ellington Financial (EFC) Stock May Be 15% Undervalued On Insider Buying“"
+   },
+   "GLXY": {
+    "stimmung": "negativ",
+    "grund": "Zahlungsausfall: „CoreWeave’s Swaps Price a 68% Default Chance. That’s Bad News for Galaxy Digital“"
+   },
+   "OFRM": {
+    "stimmung": "negativ",
+    "grund": "Rückruf, Kurs fällt: „Once Upon A Farm (OFAF) Stock Sees Fair Value Falls After Recall And Guidance Cut“"
+   },
+   "PICS": {
+    "stimmung": "positiv",
+    "grund": "Erwartungen übertroffen: „PicS NV (PICS) Q3 2026 Earnings Call Highlights: Beats All Nine Guidance Metrics as Credit ...“"
+   },
+   "RMIX": {
+    "stimmung": "positiv",
+    "grund": "Kurs steigt stark: „Suncrete Stock Jumps 13.8% With No Company News on Nov. 23“"
+   },
+   "SNEX": {
+    "stimmung": "neutral",
+    "grund": "Erwartungen verfehlt: „SNEX Q4 Earnings Miss Estimates Despite Revenue Growth, Stock Dips“"
+   },
+   "TMC": {
+    "stimmung": "neutral",
+    "grund": "Kurs fällt: „TMC The Metals (TMC) Stock Sees Fair Value Falls After Q3 Sparks Analyst Target Cuts“"
+   }
+  },
   "quelle": "stichwort"
  },
- "analyse_hash": "22084a90fdf953b5a8803e03be5cf81085cc8f76"
+ "analyse_hash": "0de71091af37a5f11814a08bb7b6ab8ffa54cdd7"
 }
