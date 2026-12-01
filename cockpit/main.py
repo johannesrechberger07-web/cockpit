@@ -15,6 +15,7 @@ from cockpit.signals import PUSH_SCORE, buy_signal, position_size, sell_signals
 MAX_CANDIDATES = 40
 RADAR_MAX_PRICE = 20.0
 RADAR_MAX_NEWS = 2
+MAX_PUSH = 6
 
 
 def default_src():
@@ -140,8 +141,10 @@ def run(src=None, today: date | None = None, root: Path | str = ".", env=None):
                            "title": f"VERKAUFEN-Hinweis: {t} ({s['kind']})", "message": s["text"],
                            "tags": ["chart_with_downwards_trend"]})
 
-    for a in notify.new_alerts(alerts, state, today):
-        src.send(env.get("NTFY_TOPIC", ""), a["title"], a["message"], tags=a["tags"], click=pages_url)
+    topic = env.get("NTFY_TOPIC", "")
+    if topic:  # ohne Thema nichts als gemeldet markieren, sonst gehen Signale verloren
+        for a in notify.new_alerts(alerts, state, today)[:MAX_PUSH]:
+            src.send(topic, a["title"], a["message"], tags=a["tags"], click=pages_url)
 
     data = {
         "stand": now.strftime("%d.%m.%Y %H:%M"),

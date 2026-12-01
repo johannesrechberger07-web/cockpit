@@ -72,3 +72,10 @@ def test_strong_negative_market_news_blocks_buy(tmp_path):
     data = json.loads((tmp_path / "site" / "data.json").read_text())
     assert data["kauf"] == []
     assert "Nachrichten negativ" in data["beobachten"][0]["fails"]
+
+
+def test_no_topic_marks_nothing(tmp_path):
+    sent = []
+    main.run(src=fake_src(sent), today=T, root=tmp_path, env={})
+    state = json.loads((tmp_path / "data" / "state.json").read_text())
+    assert state.get("gemeldet", {}) == {} and sent == []
