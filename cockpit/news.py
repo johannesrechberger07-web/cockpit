@@ -94,20 +94,21 @@ NEGATIVE = [
     (r"fraud\w*|accounting irregularit\w*|\brestat(e|es|ed|ement)\b", 3, "Betrug oder Bilanzprobleme"),
     (r"\b(sec|doj|ftc|federal) (probe|investigation|charges?)|subpoena\w*|under investigation", 3, "Ermittlungen"),
     (r"class action|securities (lawsuit|suit)", 3, "Sammelklage"),
-    (r"\b(cuts?|lowers?|slashes?|withdraws?|suspends?) (its |full-year |annual )?(guidance|outlook|forecast)|profit warning", 3, "Prognose gesenkt"),
+    (r"\b(cuts?|lowers?|slashes?|withdraws?|suspends?) (its |full-year |annual )?(guidance|outlook|forecast)|(guidance|outlook|forecast) cut|profit warning", 3, "Prognose gesenkt"),
     (r"\brecall(s|ed)?\b", 3, "Rückruf"),
     (r"delist\w*|nasdaq (deficiency|notice)", 3, "Börsenrückzug droht"),
-    (r"\bdefaults?\b|missed (a |its )?(debt|interest) payment", 3, "Zahlungsausfall"),
+    # nur eindeutige Formulierungen: "Default Chance" in einer Meldung über eine andere Firma darf nicht blockieren
+    (r"\bdefaults on\b|\bdefaulted\b|\bin default\b|missed (a |its )?(debt|interest|loan) payment", 3, "Zahlungsausfall"),
     (r"\b(fda|regulators?) (rejects?|declines?)|complete response letter|clinical hold|trial (fails?|failed)", 3, "Rückschlag bei Zulassung"),
     (r"\bdowngrade\w*|\bcut to (sell|underperform|neutral|hold)", 2, "Herabstufung"),
     (r"\bmiss(es|ed)? (estimates|expectations|forecasts?)|falls? short", 2, "Erwartungen verfehlt"),
     (r"lawsuits?\b|\bsue[sd]?\b", 2, "Klage"),
     (r"\blayoffs?\b|job cuts|cuts? [\d,]+ jobs", 2, "Stellenabbau"),
-    (r"\b(public|stock|share|secondary) offering|\bdilut\w*", 2, "Neue Aktien (Verwässerung)"),
+    (r"\b(public|stock|share|secondary|equity) offering|(common )?stock financing|private placement|registered direct|\bdilut\w*", 2, "Neue Aktien (Verwässerung)"),
     (r"\b(ceo|cfo|chief executive|chief financial officer)\b.*\b(resigns?|steps down|ousted|departs?)\b", 2, "Chef geht"),
     (r"short.seller|short report", 2, "Leerverkäufer-Bericht"),
-    (r"\b(plunge|plummet|tumble|collapse|sink|slump|tank)s?\b|\bcrash(es|ed)?\b", 2, "Kurs fällt stark"),
-    (r"\b(falls?|drops?|declines?|slides?)\b", 1, "Kurs fällt"),
+    (r"\b(plunge|plummet|tumble|collapse|sink|slump|tank)s?\b|\bcrash(es|ed)?\b", 2, "starker Rückgang"),
+    (r"\b(falls?|drops?|declines?|slides?|dips?)\b", 1, "Rückgang"),
     (r"\bwarns?\b|weak (demand|guidance|outlook)|\bdelay(s|ed)?\b", 1, "Warnung oder Verzögerung"),
 ]
 POSITIVE = [
@@ -121,8 +122,8 @@ POSITIVE = [
     (r"\bbuyback|share repurchase|\b(raises?|increases?|hikes?) (its |the |quarterly )?dividend|special dividend", 2, "Aktienrückkauf oder höhere Dividende"),
     (r"\b(wins?|awarded|secures?|lands?)\b.*\b(contract|order)\b|partnership with", 2, "Neuer Auftrag oder Partner"),
     (r"\binsiders? (buy|buys|bought|purchase)", 1, "Insider kaufen"),
-    (r"\b(surge|soar|skyrocket|jump|rocket|spike)s?\b|\b(surged|soared|jumped)\b", 2, "Kurs steigt stark"),
-    (r"\b(rises?|gains?|climbs?|rall(y|ies)|advances?)\b", 1, "Kurs steigt"),
+    (r"\b(surge|soar|skyrocket|jump|rocket|spike)s?\b|\b(surged|soared|jumped)\b", 2, "starker Anstieg"),
+    (r"\b(rises?|gains?|climbs?|rall(y|ies))\b", 1, "Anstieg"),
 ]
 _NEG = [(re.compile(p, re.I), w, d) for p, w, d in NEGATIVE]
 _POS = [(re.compile(p, re.I), w, d) for p, w, d in POSITIVE]

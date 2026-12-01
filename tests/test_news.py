@@ -55,6 +55,16 @@ def test_keyword_analyze_format_and_rules():
     assert item["aktien"][0]["richtung"] in ("positiv", "negativ") and 1 <= item["aktien"][0]["staerke"] <= 3
 
 
+def test_real_headlines_from_first_run():
+    s = news.score_headline
+    # "Default" in einer Meldung über eine andere Firma darf kein Zahlungsausfall-Ereignis sein
+    assert s("CoreWeave’s Swaps Price a 68% Default Chance. That’s Bad News for Galaxy Digital")[1] < 3
+    assert s("Contango Silver & Gold Intersects Gold and Advances Underground Exploration")[0] == 0
+    assert s("CytoSorbents Announces Closing of $6.25 Million Common Stock Financing")[0] < 0
+    assert s("Once Upon A Farm Stock Sees Fair Value Falls After Recall And Guidance Cut")[1] == 3
+    assert s("Issuer defaults on bond payments")[1] == 3
+
+
 def test_price_drop_alone_does_not_block():
     per = {"XYZ": [{"title": "XYZ stock tumbles 8%", "link": "b", "published": "Mon, 30 Nov 2026 14:00:00 GMT"}]}
     assert news.keyword_analyze([], per, now=NOW)["ticker"]["XYZ"]["stimmung"] == "neutral"
