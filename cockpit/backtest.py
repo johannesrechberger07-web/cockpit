@@ -284,6 +284,9 @@ FEATURES = {
 }
 
 
+LIVE_SKIP = {"prior_buys"}
+
+
 def _x(r, names):
     out = []
     for n in names:
@@ -416,7 +419,8 @@ def analyze():
                 md.append(f"| {name} | {label} | {s['n']} | {s['win']} % | {s['avg']:+.1f} % | {s['p10']:+.1f} % | {s['p90']:+.1f} % |")
 
     # Modell: Training bis Ende 2024, Prüfung ab 2025 (Daten, die das Modell nie gesehen hat)
-    names = [n for n in FEATURES if sum(_x(r, [n]) is not None for r in elig) >= 0.9 * len(elig)]
+    # prior_buys bringt fast nichts (Gewicht ~0) und bräuchte live 40 Zusatzabrufe pro Lauf
+    names = [n for n in FEATURES if n not in LIVE_SKIP and sum(_x(r, [n]) is not None for r in elig) >= 0.9 * len(elig)]
     data = [(x, r) for r in elig if (x := _x(r, names)) is not None]
     train = [(x, r) for x, r in data if r["date"] < "2025-01-01"]
     test = [(x, r) for x, r in data if r["date"] >= "2025-01-01"]
@@ -445,17 +449,17 @@ def analyze():
         s = _stats([r for _, (_, r) in part])
         md.append(f"| {100 * part[0][0]:.0f}–{100 * part[-1][0]:.0f} % | {s['n']} | {s['win']} % | {s['avg']:+.1f} % | {s['p10']:+.1f} % | {s['p90']:+.1f} % |")
 
-    # Endgültiges Modell auf allen Fällen; Stufen mit echten Ergebnissen für die Anzeige
-    final = fit_logistic([x for x, _ in data], y(data))
-    pa = sorted(((predict(final, x), r) for x, r in data), key=lambda t: t[0])
+    # Live-Modell = das bis 2024 trainierte; Stufen = was in den Prüffällen (ab 2025) wirklich passiert ist.
+    # So zeigt die Seite keine geschönten Trainingswerte.
     bins = []
     for i in range(k):
-        part = pa[i * len(pa) // k:(i + 1) * len(pa) // k]
-        s = _stats([r for _, r in part])
-        bins.append({"bis": round(part[-1][0], 4), **s})
-    model = {"stand": date.today().isoformat(), "features": names, **final, "stufen": bins,
-             "test_auc": round(a_model, 3), "alt_auc": round(a_score, 3), "n": len(data),
-             "basis": _stats([r for _, r in data]), "fehlend": len(missing)}
+        part = order[i * len(order) // k:(i + 1) * len(order) // k]
+        bins.append({"bis": round(part[-1][0], 4) if i < k - 1 else 1.0, **_stats([r for _, (_, r) in part])})
+    idx = [float(r["spy_r40"]) for _, r in test if r.get("spy_r40")]
+    model = {"stand": date.today().isoformat(), "features": names, **m, "stufen": bins,
+             "test_auc": round(a_model, 3), "alt_auc": round(a_score, 3), "n": len(test), "n_training": len(train),
+             "basis": _stats([r for _, r in test]), "fehlend": len(missing),
+             "index": {"win": round(100 * sum(v > 0 for v in idx) / len(idx), 1), "avg": round(statistics.mean(idx), 1)} if idx else None}
     Path("data/model.json").write_text(json.dumps(model, indent=1), encoding="utf-8")
     (Path("docs") / "backtest.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print("\n".join(md))
