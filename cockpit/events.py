@@ -44,7 +44,7 @@ def fetch_earnings_day(d: date) -> list[dict]:
     return parse_earnings_day(json.loads(txt))
 
 
-def upcoming_earnings(today: date, days: int = 30, fetch=fetch_earnings_day) -> dict[str, str]:
+def upcoming_earnings(today: date, days: int = 60, fetch=fetch_earnings_day) -> dict[str, str]:
     """{Ticker: nächster Termin (ISO)} für die kommenden Tage (nur Werktage)."""
     out: dict[str, str] = {}
     for k in range(days + 1):
