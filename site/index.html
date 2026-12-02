@@ -144,6 +144,21 @@
   .score .meter { height: 6px; background: var(--track); border-radius: 3px; overflow: hidden; margin-top: 4px; }
   .score .meter i { display: block; height: 100%; border-radius: 3px; background: var(--buy); }
   .score.weak .meter i { background: var(--muted); }
+  .score.quota .n small { display: block; font-size: 11.5px; line-height: 1.2; }
+  .score.quota .meter { position: relative; overflow: visible; }
+  .score.quota .meter i { background: var(--warn); }
+  .score.quota .meter b { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--ink); border-radius: 1px; }
+  .past { grid-column: 1 / -1; border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+  .past dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 4px 0 8px; }
+  .past dt { font-size: 12.5px; color: var(--muted); }
+  .past dd { margin: 2px 0 0; font-size: 19px; font-weight: 800; }
+  .past dd small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); }
+  .past p { margin: 0; font-size: 13px; color: var(--muted); max-width: 75ch; }
+  .past p b { color: var(--ink); }
+  .truth { border-color: var(--warn); }
+  .truth p { margin: 8px 0 0; font-size: 14px; }
+  .truth .howto a { color: var(--buy); font-weight: 600; }
+  @media (max-width: 720px) { .past dl { grid-template-columns: 1fr 1fr; } }
   .chev { grid-area: chev; width: 14px; height: 14px; color: var(--muted); transition: transform .15s; }
   .sig[open] .chev { transform: rotate(180deg); }
 
@@ -335,12 +350,14 @@ function renderTop(d) {
     verdict = `Heute nichts zu tun.`;
   }
   const sub = sells.length || buys.length
-    ? `Sortiert nach Signalstärke. Tippe auf einen Ticker, um zu sehen, wer gekauft hat und warum.`
+    ? (d.modell
+        ? `Die Prozentzahl zeigt, wie oft vergleichbare Signale früher im Plus lagen. Ein Indexfonds schaffte im selben Zeitraum ${d.modell.index ? de(d.modell.index.win, 0) + " %" : "mehr"}.`
+        : `Sortiert nach Signalstärke. Tippe auf einen Ticker, um zu sehen, wer gekauft hat und warum.`)
     : `Kein Signal erfüllt gerade alle Regeln. Abwarten ist auch eine Entscheidung. Unten steht, was knapp dran ist.`;
 
   const tape = [
     ...sells.map(p => `<li class="s"><a href="#d-${esc(p.ticker)}"><span class="tk">${esc(p.ticker)}</span><span class="sc">${esc(p.signale[0].kind === "TEILVERKAUF" ? "Hälfte verkaufen" : "verkaufen?")}</span></a></li>`),
-    ...buys.map(r => `<li><a href="#k-${esc(r.ticker)}"><span class="tk">${esc(r.ticker)}</span><span class="sc">${r.score}</span></a></li>`)
+    ...buys.map(r => `<li><a href="#k-${esc(r.ticker)}"><span class="tk">${esc(r.ticker)}</span><span class="sc">${r.einschaetzung ? de(r.einschaetzung.stufe.win, 0) + " %" : r.score}</span></a></li>`)
   ].join("");
 
   const nPos = d.depot.length;
@@ -359,6 +376,32 @@ function renderTop(d) {
       <div class="gauge"><dt>Einsatz pro Kauf</dt><dd>${d.vorschlag_betrag > 0 ? "bis " + eur(d.vorschlag_betrag) : "Depot voll"}</dd></div>
       <div class="gauge"><dt>Verkaufshinweise</dt><dd style="${sells.length ? "color:#FFB1AB" : ""}">${sells.length || "keine"}</dd></div>
     </dl>`;
+}
+
+/* ---------- Rückblick-Einschätzung ---------- */
+// Wie oft lagen vergleichbare Signale (2025–2026, vom Modell nie gesehen) mit den Verkaufsregeln im Plus?
+function quotaCell(r, d, strong) {
+  const e = r.einschaetzung, idx = d.modell && d.modell.index;
+  if (!e) return `<div class="score ${strong ? "" : "weak"}"><span class="n">${r.score} <small>/ 100</small></span><div class="meter"><i style="width:${Math.min(100, r.score)}%"></i></div></div>`;
+  const w = e.stufe.win;
+  return `<div class="score quota" title="So oft lagen vergleichbare Signale früher im Plus. Strich = Index im selben Zeitraum.">
+    <span class="n">${de(w, 0)} % <small>früher im Plus</small></span>
+    <div class="meter"><i style="width:${w}%"></i>${idx ? `<b style="left:${idx.win}%"></b>` : ""}</div></div>`;
+}
+function pastBox(r, d) {
+  const e = r.einschaetzung, m = d.modell;
+  if (!e || !m) return "";
+  const s = e.stufe, idx = m.index;
+  return `<div class="past">
+    <h3>So liefen vergleichbare Signale früher</h3>
+    <dl>
+      <div><dt>im Plus ausgestiegen</dt><dd>${de(s.win, 0)} %<small>von ${s.n} Fällen</small></dd></div>
+      <div><dt>im Schnitt</dt><dd class="${cls(s.avg)}">${pct(s.avg)}</dd></div>
+      <div><dt>schlechteste 10 %</dt><dd class="down">${pct(s.p10)}<small>oder schlechter</small></dd></div>
+      <div><dt>beste 10 %</dt><dd class="up">${pct(s.p90)}<small>oder besser</small></dd></div>
+    </dl>
+    <p>Mit deinen Verkaufsregeln, nach Kosten, Fälle aus 2025–2026, die das Modell beim Lernen nicht gesehen hat.${idx ? ` Zum Vergleich: Ein Indexfonds auf den S&amp;P 500 lag im selben Zeitraum nach 8 Wochen in <b>${de(idx.win, 0)} %</b> der Fälle im Plus (Ø ${pct(idx.avg)}).` : ""} Vergangene Quoten sind keine Garantie.</p>
+  </div>`;
 }
 
 /* ---------- Kaufsignale ---------- */
@@ -390,10 +433,11 @@ function sigRow(r, d, radarSet) {
       ${spark(v, color)}
       <div class="price"><b>${usd(r.price)}</b><span class="${cls(r.change_since)}">${pct(r.change_since)}</span></div>
       <div class="who"><b>${r.n_insiders} Insider</b><br>${big(r.total_value)}</div>
-      <div class="score ${strong ? "" : "weak"}"><span class="n">${r.score} <small>/ 100</small></span><div class="meter"><i style="width:${Math.min(100, r.score)}%"></i></div></div>
+      ${quotaCell(r, d, strong)}
       ${chev}
     </summary>
     <div class="more">
+      ${pastBox(r, d)}
       ${plan}
       <div><h3>Warum ein Signal</h3><ul>${(r.reasons || []).map(x => `<li>${esc(x)}</li>`).join("")}${r.news_grund ? `<li>Nachrichten: ${esc(r.news_grund)}</li>` : ""}</ul></div>
       <div><h3>Wer hat gekauft (zuletzt am ${dateDE(r.last_trade_date)})</h3><ul>${(r.insiders || []).map(i => `<li>${esc(i.name)} <span style="color:var(--muted)">${esc(i.title)}</span></li>`).join("")}</ul></div>
@@ -439,10 +483,10 @@ function render(d) {
   <div class="layout">
     <section aria-labelledby="h-kauf">
       <div class="shead">
-        <div><h2 id="h-kauf">Kaufsignale</h2><p class="lead">Mehrere Insider kaufen eigene Aktien, und der Kurs ist noch nicht davongelaufen. Ab Stärke ${PUSH} kommt eine Push-Nachricht.</p></div>
+        <div><h2 id="h-kauf">Kaufsignale</h2><p class="lead">Mehrere Insider kaufen eigene Aktien, und der Kurs ist noch nicht davongelaufen.${d.modell ? " Sortiert danach, wie oft vergleichbare Signale früher im Plus lagen." : ""} Push-Nachrichten kommen ab Signalstärke ${PUSH}.</p></div>
         ${d.kauf.length ? `<div class="filters" role="group" aria-label="Kaufsignale filtern">
           <button type="button" data-f="all" aria-pressed="false">Alle ${d.kauf.length}</button>
-          <button type="button" data-f="push" aria-pressed="true">Ab ${PUSH}: ${nPush}</button>
+          <button type="button" data-f="push" aria-pressed="true">Mit Push ${nPush}</button>
           <button type="button" data-f="radar" aria-pressed="false">Radar ${d.radar.length}</button>
         </div>` : ""}
       </div>
@@ -452,6 +496,11 @@ function render(d) {
     </section>
 
     <aside class="side">
+      ${d.modell && d.modell.basis ? `<section class="panel truth" aria-labelledby="h-truth"><div class="pad">
+        <h2 id="h-truth">Ehrlich gesagt</h2>
+        <p>Im Rückblick lagen diese Insider-Signale mit deinen Regeln in <b>${de(d.modell.basis.win, 0)} %</b> der Fälle im Plus, im Schnitt ${pct(d.modell.basis.avg)} pro Trade.${d.modell.index ? ` Ein Indexfonds auf den S&amp;P 500 im selben Zeitraum: <b>${de(d.modell.index.win, 0)} %</b>, Ø ${pct(d.modell.index.avg)} nach 8 Wochen.` : ""}</p>
+        <p class="howto">Grundlage: ${d.modell.n} Signale aus 2025–2026, die das Modell beim Lernen nicht kannte. ${d.modell.fehlend ? `${d.modell.fehlend} Signale fehlen, weil es die Firmen nicht mehr gibt, die Werte sind also eher zu gut. ` : ""}<a href="https://github.com/johannesrechberger07-web/cockpit/blob/main/docs/backtest.md" target="_blank" rel="noopener">Ganzer Bericht</a></p>
+      </div></section>` : ""}
       <section class="panel" aria-labelledby="h-depot">
         <div class="pad"><h2 id="h-depot">Mein Depot</h2>
         ${d.depot.length ? "" : `<p class="howto" style="margin:6px 0 0">Noch keine Positionen. Nach einem Kauf trägst du ihn auf GitHub in <code>positions.json</code> ein, dann bekommst du hier Verkaufshinweise.</p>`}</div>
