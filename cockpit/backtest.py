@@ -21,6 +21,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.error import HTTPError
 
+from cockpit import events
 from cockpit.http import get_json, get_text
 from cockpit.insiders import EXEC_RE, delta_own, parse_table
 from cockpit.signals import MAX_DROP, MAX_RISE, MIN_PRICE, MIN_VALUE, PARTIAL, STOP, TIME_DAYS, TIME_MIN_GAIN, TRAIL
@@ -149,8 +150,41 @@ def _idx_on_or_before(hist, d: date) -> int | None:
     return ans
 
 
+# Verkaufsregel-Varianten zum Vergleich: (Stop %, Hälfte ab %, Nachlauf %, Zeit-Stop Tage, max. Tage)
+VARIANTS = {
+    "deine": ("Deine Regeln (Stop −12 %, Zeit-Stop 12 Wochen)", STOP, PARTIAL, TRAIL, TIME_DAYS, MAX_HOLD_DAYS),
+    "stop20": ("Stop −20 %, sonst gleich", -20.0, PARTIAL, TRAIL, TIME_DAYS, MAX_HOLD_DAYS),
+    "lang": ("Stop −25 %, Hälfte ab +25 %, Nachlauf −20 %, kein Zeit-Stop", -25.0, PARTIAL, 20.0, None, MAX_HOLD_DAYS),
+    "halten6": ("6 Monate halten, ohne Stop", None, None, None, None, 182),
+    "halten12": ("1 Jahr halten, ohne Stop", None, None, None, None, 365),
+}
+
+
+def simulate(closes, entry, stop=STOP, partial=PARTIAL, trail=TRAIL, time_days=TIME_DAYS, max_hold=MAX_HOLD_DAYS):
+    """Spielt Verkaufsregeln durch. Rückgabe: (Rendite nach Kosten, Tage, Grund, abgeschlossen)."""
+    d0 = closes[0][0]
+    high, half, r_half = entry, False, 0.0
+    for d, p in closes[1:]:
+        high = max(high, p)
+        g = p / entry - 1
+        days = (d - d0).days
+        if stop is not None and g <= stop / 100:
+            return ((0.5 * r_half + 0.5 * g) if half else g) - COST, days, "Stop", True
+        if partial is not None and not half and g >= partial / 100:
+            half, r_half = True, g
+        if half and trail is not None and p <= high * (1 - trail / 100):
+            return 0.5 * r_half + 0.5 * g - COST, days, "Nachlauf", True
+        if time_days is not None and not half and days >= time_days and g < TIME_MIN_GAIN / 100:
+            return g - COST, days, "Zeit", True
+        if days >= max_hold:
+            return ((0.5 * r_half + 0.5 * g) if half else g) - COST, days, "Ende", True
+    d, p = closes[-1]
+    g = p / entry - 1
+    return ((0.5 * r_half + 0.5 * g) if half else g) - COST, (d - d0).days, "offen", False
+
+
 def simulate_rules(closes: list[tuple[date, float]], entry: float) -> tuple[float, int, str, bool]:
-    """Spielt die Verkaufsregeln durch. Rückgabe: (Rendite nach Kosten, Tage, Grund, abgeschlossen)."""
+    """Die Regeln des Nutzers (wie im Cockpit)."""
     d0 = closes[0][0]
     high, half, r_half = entry, False, 0.0
     for d, p in closes[1:]:
@@ -212,13 +246,22 @@ def features(c: dict, hist, spy) -> dict | None:
     # Ergebnis: Einstieg zum Schluss des nächsten Handelstags
     entry_d, entry = hist[i + 1][0], hist[i + 1][1]
     f["entry_date"], f["entry"] = entry_d, round(entry, 4)
-    for n in (10, 20, 40, 60):
+    for n in (10, 20, 40, 60, 126, 252):
         f[f"r{n}"] = round((closes[i + 1 + n] / entry - 1) * 100, 2) if i + 1 + n < len(closes) else None
     se = _idx_on_or_before(spy, entry_d)
-    if f["r40"] is not None and se is not None and se + 40 < len(spy):
-        f["spy_r40"] = round((spy_c[se + 40] / spy_c[se] - 1) * 100, 2)
-    ret, days, why, done = simulate_rules([(h[0], h[1]) for h in hist[i + 1:]], entry)
+    for n in (40, 126, 252):
+        if f[f"r{n}"] is not None and se is not None and se + n < len(spy):
+            f[f"spy_r{n}"] = round((spy_c[se + n] / spy_c[se] - 1) * 100, 2)
+    # Ungewöhnliches Volumen: stärkster Tag der letzten 5 gegen den Schnitt davor
+    base = [hist[k][2] for k in range(max(0, i - 65), i - 4)]
+    mb = statistics.mean(base) if base else 0
+    f["vol_spike"] = round(max(hist[k][2] for k in range(i - 4, i + 1)) / mb, 2) if mb > 0 else None
+    path = [(h[0], h[1]) for h in hist[i + 1:]]
+    ret, days, why, done = simulate_rules(path, entry)
     f.update(ret_rules=round(ret * 100, 2), days_held=days, exit=why, closed=int(done))
+    for key, (_, *rule) in VARIANTS.items():
+        r2, _, _, d2 = simulate(path, entry, *rule)
+        f[f"ret_{key}"], f[f"closed_{key}"] = round(r2 * 100, 2), int(d2)
     return f
 
 
@@ -258,6 +301,106 @@ def collect():
         w.writeheader()
         w.writerows(rows)
     print(f"fertig: {len(rows)} Zeilen, davon {missing} ohne Kurse (z. B. von der Börse verschwunden)")
+
+
+def collect_earnings():
+    """Quartalszahlen-Termine seit 2020 (Nasdaq-Kalender), gespeichert und nur ergänzt."""
+    OUT.mkdir(parents=True, exist_ok=True)
+    efile = OUT / "earnings.json"
+    days = json.loads(efile.read_text()) if efile.exists() else {}
+    d, end, n = START, date.today(), 0
+    while d < end:
+        if d.weekday() < 5 and d.isoformat() not in days:
+            for attempt in range(3):
+                try:
+                    days[d.isoformat()] = [[r["ticker"], r["surprise"]] for r in events.fetch_earnings_day(d)]
+                    break
+                except Exception as e:  # noqa: BLE001
+                    print(f"  {d} Versuch {attempt + 1}: {e}", flush=True)
+                    time.sleep(10 * (attempt + 1))
+            n += 1
+            time.sleep(0.3)
+            if n % 100 == 0:
+                print(f"  {d}: {n} Tage geholt", flush=True)
+                efile.write_text(json.dumps(days, separators=(",", ":")))
+        d += timedelta(days=1)
+    efile.write_text(json.dumps(days, separators=(",", ":")))
+    print(f"Zahlen-Termine: {len(days)} Tage")
+
+
+def _horizons(hist, spy, i, out):
+    """Renditen ab Schluss am Tag nach i, plus Index im selben Zeitraum."""
+    closes = [h[1] for h in hist]
+    entry_d, entry = hist[i + 1][0], hist[i + 1][1]
+    se = _idx_on_or_before(spy, entry_d)
+    for n in (20, 63, 126, 252):
+        ok = i + 1 + n < len(closes)
+        out[f"r{n}"] = round((closes[i + 1 + n] / entry - 1) * 100 - COST * 100, 2) if ok else None
+        if ok and se is not None and se + n < len(spy):
+            out[f"spy_r{n}"] = round((spy[se + n][1] / spy[se][1] - 1) * 100, 2)
+    path = [(h[0], h[1]) for h in hist[i + 1:]]
+    for key, (_, *rule) in VARIANTS.items():
+        r2, _, _, d2 = simulate(path, entry, *rule)
+        out[f"ret_{key}"], out[f"closed_{key}"] = round(r2 * 100, 2), int(d2)
+    return out
+
+
+def collect_stakes():
+    """Großinvestor-Meldungen (13D) seit 2021 und wie die Aktien danach liefen."""
+    OUT.mkdir(parents=True, exist_ok=True)
+    sfile = OUT / "stakes.json"
+    stakes = json.loads(sfile.read_text()) if sfile.exists() else []
+    have = {s["datum"][:7] for s in stakes}
+    end = date.today()
+    for a, b in month_ranges(SIGNAL_START, end):
+        if a.strftime("%Y-%m") in have and b < end - timedelta(days=40):
+            continue
+        stakes = [s for s in stakes if s["datum"][:7] != a.strftime("%Y-%m")]
+        for attempt in range(3):
+            try:
+                got = []
+                for wa in range(0, (b - a).days + 1, 7):  # wochenweise, die Suche liefert höchstens 10 000 Treffer
+                    got += events.fetch_stakes(a + timedelta(days=wa), min(b, a + timedelta(days=wa + 6)))
+                stakes += got
+                print(f"{a:%Y-%m}: {len(got)} Erstmeldungen", flush=True)
+                break
+            except Exception as e:  # noqa: BLE001
+                print(f"  {a:%Y-%m} Versuch {attempt + 1}: {e}", flush=True)
+                time.sleep(20 * (attempt + 1))
+    sfile.write_text(json.dumps(stakes, separators=(",", ":")))
+    spy = fetch_chart("SPY", START - timedelta(days=400), end)
+    rows, missing = [], 0
+    by_t: dict[str, list] = {}
+    for s in stakes:
+        by_t.setdefault(s["ticker"], []).append(s)
+    for n, (t, items) in enumerate(sorted(by_t.items())):
+        hist = fetch_chart(t, START - timedelta(days=400), end)
+        time.sleep(0.4)
+        if not hist:
+            missing += len(items)
+            continue
+        last = None
+        for s in sorted(items, key=lambda x: x["datum"]):
+            d = date.fromisoformat(s["datum"])
+            if last and (d - last).days < 90:  # mehrere Investoren kurz hintereinander = ein Fall
+                continue
+            last = d
+            i = _idx_on_or_before(hist, d)
+            if i is None or i < 25 or i + 1 >= len(hist):
+                continue
+            row = {**s, "kurs": round(hist[i][1], 4),
+                   "vorher5": round((hist[i][1] / hist[i - 5][1] - 1) * 100, 2),
+                   "vorher20": round((hist[i][1] / hist[i - 20][1] - 1) * 100, 2)}
+            rows.append(_horizons(hist, spy, i, row))
+        if n % 200 == 0:
+            print(f"  {n} Aktien, {len(rows)} Fälle, {missing} ohne Kurse", flush=True)
+    keys = sorted({k for r in rows for k in r})
+    with open(OUT / "stakes.csv", "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=keys)
+        w.writeheader()
+        w.writerows(rows)
+    (OUT / "stakes_missing.txt").write_text(str(missing))
+    print(f"fertig: {len(rows)} Großinvestor-Fälle, {missing} Meldungen ohne Kurse")
 
 
 # ---------------------------------------------------------------- Auswertung
@@ -348,8 +491,8 @@ def _q(vals, q):
     return v[min(len(v) - 1, max(0, int(q * (len(v) - 1))))] if v else None
 
 
-def _stats(rows):
-    r = [float(x["ret_rules"]) for x in rows]
+def _stats(rows, key="ret_rules"):
+    r = [float(x[key]) for x in rows if x.get(key) not in (None, "")]
     if not r:
         return {"n": 0}
     return {"n": len(r), "win": round(100 * sum(v > 0 for v in r) / len(r), 1), "avg": round(statistics.mean(r), 1),
@@ -360,6 +503,108 @@ def _line(label, s):
     if not s.get("n"):
         return f"| {label} | 0 | | | | |"
     return f"| {label} | {s['n']} | {s['win']} % | {s['avg']:+.1f} % | {s['p10']:+.1f} % | {s['p90']:+.1f} % |"
+
+
+def _idx_stats(rows, key):
+    v = [float(r[key]) for r in rows if r.get(key) not in (None, "")]
+    return {"win": round(100 * sum(x > 0 for x in v) / len(v), 1), "avg": round(statistics.mean(v), 1)} if v else None
+
+
+def _cmp_line(label, s, idx):
+    if not s.get("n"):
+        return f"| {label} | 0 | | | | | |"
+    ix = f"{idx['win']:.0f} % / {idx['avg']:+.1f} %" if idx else "–"
+    return f"| {label} | {s['n']} | {s['win']} % | {s['avg']:+.1f} % | {s['median']:+.1f} % | {s['p10']:+.1f} % | {ix} |"
+
+
+CMP_HEAD = ["| Gruppe | Fälle | im Plus | Ø Rendite | typisch (Median) | schlechteste 10 % | Index im Plus / Ø |",
+            "|---|---|---|---|---|---|---|"]
+# Welcher Index-Zeitraum passt zu welcher Regel (Handelstage)
+VAR_IDX = {"deine": "spy_r40", "stop20": "spy_r40", "lang": "spy_r126", "halten6": "spy_r126", "halten12": "spy_r252"}
+
+
+def _earn_index():
+    efile = OUT / "earnings.json"
+    if not efile.exists():
+        return {}
+    by_t: dict[str, list] = {}
+    for d, rows in json.loads(efile.read_text()).items():
+        for t, s in rows:
+            by_t.setdefault(t, []).append((d, s))
+    return {t: sorted(v) for t, v in by_t.items()}
+
+
+def analyze_extra(elig, md) -> dict:
+    """Andere Verkaufsregeln, Quartalszahlen, Volumen, Großinvestoren. Ergebnis geht auch auf die Seite."""
+    out = {}
+    # 1) Verkaufsregeln im Vergleich (nur Fälle, die unter jeder Regel abgeschlossen sind -> gleiche Fälle)
+    if all(f"ret_{k}" in elig[0] for k in VARIANTS) if elig else False:
+        same = [r for r in elig if all(r.get(f"closed_{k}") == "1" for k in VARIANTS)]
+        md += ["", "## Verkaufsregeln im Vergleich", "",
+               f"Dieselben {len(same)} Signale, nur anders verkauft. Index = S&P 500 über die passende Haltedauer.", ""] + CMP_HEAD
+        out["regeln"] = []
+        for k, (label, *_) in VARIANTS.items():
+            s, ix = _stats(same, f"ret_{k}"), _idx_stats(same, VAR_IDX[k])
+            md.append(_cmp_line(label, s, ix))
+            out["regeln"].append({"key": k, "label": label, **s, "index": ix})
+    # 2) Quartalszahlen: Termin kurz nach dem Signal? Letzte Zahlen besser als erwartet?
+    ei = _earn_index()
+    if ei:
+        for r in elig:
+            ds = ei.get(r["ticker"], [])
+            nxt = [d for d, _ in ds if d > r["date"]]
+            prev = [(d, s) for d, s in ds if d <= r["date"]]
+            r["_d_earn"] = (date.fromisoformat(nxt[0]) - date.fromisoformat(r["date"])).days if nxt else None
+            last = prev[-1] if prev else None
+            r["_surprise"] = last[1] if last and (date.fromisoformat(r["date"]) - date.fromisoformat(last[0])).days <= 120 else None
+        groups = [("Zahlen in den nächsten 14 Tagen", lambda r: r["_d_earn"] is not None and r["_d_earn"] <= 14),
+                  ("Zahlen in 15–45 Tagen", lambda r: r["_d_earn"] is not None and 14 < r["_d_earn"] <= 45),
+                  ("Zahlen erst später", lambda r: r["_d_earn"] is not None and r["_d_earn"] > 45),
+                  ("letzte Zahlen besser als erwartet", lambda r: r["_surprise"] is not None and r["_surprise"] > 0),
+                  ("letzte Zahlen schlechter als erwartet", lambda r: r["_surprise"] is not None and r["_surprise"] < 0)]
+        md += ["", "## Quartalszahlen", "", "Mit deinen Regeln; Index nach 8 Wochen.", ""] + CMP_HEAD
+        out["zahlen"] = []
+        for label, f in groups:
+            g = [r for r in elig if f(r)]
+            s = _stats(g)
+            md.append(_cmp_line(label, s, _idx_stats(g, "spy_r40")))
+            out["zahlen"].append({"label": label, **s})
+    # 3) Ungewöhnliches Volumen in den Tagen vor dem Signal
+    vs = [r for r in elig if r.get("vol_spike") not in (None, "")]
+    if len(vs) > 100:
+        md += ["", "## Ungewöhnliches Handelsvolumen vor dem Signal", ""] + CMP_HEAD
+        out["volumen"] = []
+        for label, f in (("normal (unter 2-fach)", lambda v: v < 2), ("2- bis 4-fach", lambda v: 2 <= v < 4),
+                         ("über 4-fach", lambda v: v >= 4)):
+            g = [r for r in vs if f(float(r["vol_spike"]))]
+            s = _stats(g)
+            md.append(_cmp_line(label, s, _idx_stats(g, "spy_r40")))
+            out["volumen"].append({"label": label, **s})
+    # 4) Großinvestoren (13D), unabhängig von Insider-Käufen
+    sf = OUT / "stakes.csv"
+    if sf.exists():
+        with open(sf, encoding="utf-8") as fh:
+            # ohne Mantelgesellschaften (SPACs, Branche 6770): deren Kurs klebt bei 10 $ und verzerrt alles
+            st = [r for r in csv.DictReader(fh) if r.get("kurs") and float(r["kurs"]) >= MIN_PRICE and r.get("sic") != "6770"]
+        miss = (OUT / "stakes_missing.txt").read_text().strip() if (OUT / "stakes_missing.txt").exists() else "?"
+        md += ["", "## Großinvestor steigt ein (SEC-Meldung 13D, über 5 % mit Einflussabsicht)", "",
+               f"{len(st)} Fälle seit 2021 (Kurs ab 1 $), {miss} Meldungen ohne Kurse (meist verschwundene Firmen, "
+               "die Zahlen sind daher eher zu gut). Kauf zum Schluss am Tag nach der Meldung, nach Kosten.", ""] + CMP_HEAD
+        gi = {"n": len(st), "fehlend": miss, "halten": [], "gruppen": []}
+        for n, label in ((20, "1 Monat halten"), (63, "3 Monate halten"), (126, "6 Monate halten"), (252, "1 Jahr halten")):
+            s, ix = _stats(st, f"r{n}"), _idx_stats(st, f"spy_r{n}")
+            md.append(_cmp_line(label, s, ix))
+            gi["halten"].append({"label": label, "tage": n, **s, "index": ix})
+        md += ["", "Nach Lage vor der Meldung (6 Monate halten):", ""] + CMP_HEAD
+        for label, f in (("Kurs vorher schon über 20 % gestiegen (5 Tage)", lambda r: float(r["vorher5"]) > 20),
+                         ("Kurs vorher ruhig (−10 bis +10 %)", lambda r: -10 <= float(r["vorher5"]) <= 10),
+                         ("Kurs vorher gefallen (unter −10 %)", lambda r: float(r["vorher5"]) < -10)):
+            g = [r for r in st if f(r)]
+            s = _stats(g, "r126")
+            md.append(_cmp_line(label, s, _idx_stats(g, "spy_r126")))
+            gi["gruppen"].append({"label": label, **s})
+        out["grossinvestor"] = gi
+    return out
 
 
 def analyze():
@@ -456,7 +701,8 @@ def analyze():
         part = order[i * len(order) // k:(i + 1) * len(order) // k]
         bins.append({"bis": round(part[-1][0], 4) if i < k - 1 else 1.0, **_stats([r for _, (_, r) in part])})
     idx = [float(r["spy_r40"]) for _, r in test if r.get("spy_r40")]
-    model = {"stand": date.today().isoformat(), "features": names, **m, "stufen": bins,
+    extra = analyze_extra(elig, md)
+    model = {**extra,"stand": date.today().isoformat(), "features": names, **m, "stufen": bins,
              "test_auc": round(a_model, 3), "alt_auc": round(a_score, 3), "n": len(test), "n_training": len(train),
              "basis": _stats([r for _, r in test]), "fehlend": len(missing),
              "index": {"win": round(100 * sum(v > 0 for v in idx) / len(idx), 1), "avg": round(statistics.mean(idx), 1)} if idx else None}
@@ -467,4 +713,4 @@ def analyze():
 
 if __name__ == "__main__":
     random.seed(1)
-    {"collect": collect, "analyze": analyze}[sys.argv[1] if len(sys.argv) > 1 else "analyze"]()
+    {"collect": collect, "earnings": collect_earnings, "stakes": collect_stakes, "analyze": analyze}[sys.argv[1] if len(sys.argv) > 1 else "analyze"]()

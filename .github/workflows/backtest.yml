@@ -23,7 +23,7 @@ concurrency:
 jobs:
   backtest:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -35,6 +35,14 @@ jobs:
       - name: Daten holen
         if: ${{ !inputs.nur_auswerten }}
         run: python -m cockpit.backtest collect
+      - name: Quartalszahlen-Termine holen
+        if: ${{ !inputs.nur_auswerten }}
+        continue-on-error: true
+        run: python -m cockpit.backtest earnings
+      - name: Großinvestor-Meldungen (13D) holen
+        if: ${{ !inputs.nur_auswerten }}
+        continue-on-error: true
+        run: python -m cockpit.backtest stakes
       - name: Auswerten
         run: python -m cockpit.backtest analyze
       - name: Ergebnisse speichern
