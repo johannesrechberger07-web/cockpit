@@ -13,7 +13,8 @@
   "BUY:RMIX:2026-11-20": "2026-12-01",
   "BUY:HBCP:2026-11-23": "2026-12-01",
   "BUY:DTI:2026-11-19": "2026-12-01",
-  "BUY:TMS:2026-11-30": "2026-12-01"
+  "BUY:TMS:2026-11-30": "2026-12-01",
+  "BUY:BKD:2026-12-01": "2026-12-02"
  },
  "analyse": {
   "markt": [
@@ -42,6 +43,19 @@
      }
     ],
     "zusammenfassung": "Erkannt: Aktienrückkauf oder höhere Dividende, starker Anstieg."
+   },
+   {
+    "titel": "Nebius Jumps 8% on Multiyear GPU Deal and Expanded Partner Network, IREN Surges 10%; Applied Digital Rallies 9%",
+    "link": "https://247wallst.com/investing/2026/12/01/nebius-jumps-8-on-multiyear-gpu-deal-and-expanded-partner-network-iren-surges-10-applied-digital-rallies-9/?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "APLD",
+      "richtung": "positiv",
+      "staerke": 3,
+      "grund": "starker Anstieg, Anstieg"
+     }
+    ],
+    "zusammenfassung": "Erkannt: starker Anstieg, Anstieg."
    },
    {
     "titel": "Ecovyst stock falls as CEO Kurt Bitting steps down",
@@ -83,6 +97,19 @@
     "zusammenfassung": "Erkannt: Prognose gesenkt."
    },
    {
+    "titel": "Applied Digital Soars 10% as Lake Street Calls Its ChronoScale Spin-Off a “Rapidly Scaling Neocloud”",
+    "link": "https://www.tikr.com/blog/applied-digital-soars-10-as-lake-street-calls-its-chronoscale-spin-off-a-rapidly-scaling-neocloud?ref=yahoofinance&tlnk=yf-261201-q2vwhvw4&.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "APLD",
+      "richtung": "positiv",
+      "staerke": 2,
+      "grund": "starker Anstieg"
+     }
+    ],
+    "zusammenfassung": "Erkannt: starker Anstieg."
+   },
+   {
     "titel": "AVAX One Technology Ltd (AVX) (Q3 2026) Earnings Call Highlights: Revenue Surges Fourfold as ...",
     "link": "https://finance.yahoo.com/markets/stocks/articles/avax-one-technology-ltd-avx-010110975.html?.tsrc=rss",
     "aktien": [
@@ -94,35 +121,13 @@
      }
     ],
     "zusammenfassung": "Erkannt: starker Anstieg."
-   },
-   {
-    "titel": "Braemar Hotels & Resorts Announces 2027 Common Stock Dividend Policy and $20 Million Share Repurchase Program",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/braemar-hotels-resorts-announces-2027-213000134.html?.tsrc=rss",
-    "aktien": [
-     {
-      "ticker": "BHR",
-      "richtung": "positiv",
-      "staerke": 2,
-      "grund": "Aktienrückkauf oder höhere Dividende"
-     }
-    ],
-    "zusammenfassung": "Erkannt: Aktienrückkauf oder höhere Dividende."
-   },
-   {
-    "titel": "CytoSorbents Announces Closing of $6.25 Million Common Stock Financing and Concurrent Restructuring of Avenue Credit Facility",
-    "link": "https://finance.yahoo.com/healthcare/articles/cytosorbents-announces-closing-6-25-120000408.html?.tsrc=rss",
-    "aktien": [
-     {
-      "ticker": "CTSO",
-      "richtung": "negativ",
-      "staerke": 2,
-      "grund": "Neue Aktien (Verwässerung)"
-     }
-    ],
-    "zusammenfassung": "Erkannt: Neue Aktien (Verwässerung)."
    }
   ],
   "ticker": {
+   "APLD": {
+    "stimmung": "positiv",
+    "grund": "starker Anstieg, Anstieg: „Nebius Jumps 8% on Multiyear GPU Deal and Expanded Partner Network, IREN Surges 10%; Applied Digital Rallies 9%“"
+   },
    "AVX": {
     "stimmung": "positiv",
     "grund": "starker Anstieg: „AVAX One Technology Ltd (AVX) (Q3 2026) Earnings Call Highlights: Revenue Surges Fourfold as ...“"
@@ -130,10 +135,6 @@
    "BHR": {
     "stimmung": "positiv",
     "grund": "Aktienrückkauf oder höhere Dividende, starker Anstieg: „Braemar Hotels stock jumps on 2027 dividend plan, $20M buyback“"
-   },
-   "CGON": {
-    "stimmung": "positiv",
-    "grund": "Anstieg: „CGON Stock Rallies 44% in a Month: Here Is What You Need to Know“"
    },
    "CTSO": {
     "stimmung": "neutral",
@@ -143,16 +144,12 @@
     "stimmung": "neutral",
     "grund": "Chef geht, Rückgang: „Ecovyst stock falls as CEO Kurt Bitting steps down“"
    },
-   "EFC": {
-    "stimmung": "neutral",
-    "grund": "Insider kaufen: „Ellington Financial (EFC) Stock May Be 15% Undervalued On Insider Buying“"
-   },
    "OFRM": {
     "stimmung": "negativ",
     "grund": "Prognose gesenkt, Rückruf, Rückgang: „Once Upon A Farm (OFAF) Stock Sees Fair Value Falls After Recall And Guidance Cut“"
    },
    "PICS": {
-    "stimmung": "positiv",
+    "stimmung": "neutral",
     "grund": "Erwartungen übertroffen: „PicS NV (PICS) Q3 2026 Earnings Call Highlights: Beats All Nine Guidance Metrics as Credit ...“"
    },
    "RMIX": {
@@ -167,10 +164,6 @@
     "stimmung": "neutral",
     "grund": "Rückgang: „Down 34.7% in 4 Weeks, Here's Why You Should You Buy the Dip in The Metals Company (TMC)“"
    },
-   "TSM": {
-    "stimmung": "neutral",
-    "grund": "Rückgang: „TSMC Is Over 24% Off Its High. I'd Buy the Dip.“"
-   },
    "UPST": {
     "stimmung": "negativ",
     "grund": "Prognose gesenkt: „Upstart Is the Real Loser in Intuit’s Credit Karma Guidance Cut“"
@@ -178,5 +171,5 @@
   },
   "quelle": "stichwort"
  },
- "analyse_hash": "65722a4c5c7e1ba80da4dac6da6e34f8fdf00fdb"
+ "analyse_hash": "73f6940ff90d840fbe8bf16c1792054a6433577e"
 }
