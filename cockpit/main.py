@@ -5,18 +5,20 @@ import hashlib
 import json
 import os
 import re
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from types import SimpleNamespace
 from zoneinfo import ZoneInfo
 
-from cockpit import insiders, model, news, notify, prices
+from cockpit import events, insiders, model, news, notify, prices
 from cockpit.signals import PUSH_SCORE, buy_signal, position_size, sell_signals
 
 MAX_CANDIDATES = 40
 RADAR_MAX_PRICE = 20.0
 RADAR_MAX_DOLLAR_VOLUME = 3_000_000  # $ Handelsumsatz pro Tag: darunter ist eine Aktie kaum beachtet
 MAX_PUSH = 6
+STAKE_DAYS = 14       # Großinvestor-Meldungen der letzten 14 Tage zeigen
+MAX_STAKES = 25
 # Allerweltswörter am Anfang von Firmennamen ("Global Net Lease") würden fremde Meldungen mitzählen
 COMMON = {"global", "first", "american", "united", "general", "national", "international", "energy",
           "capital", "financial", "group", "holdings", "pacific", "western", "eastern", "southern",
@@ -40,6 +42,8 @@ def default_src():
         analyze=news.analyze,
         dollar_volume=lambda t: prices.DOLLAR_VOLUME.get(t.upper()),
         send=notify.send,
+        earnings=events.upcoming_earnings,
+        stakes=events.fetch_stakes,
     )
 
 
@@ -156,6 +160,52 @@ def run(src=None, today: date | None = None, root: Path | str = ".", env=None):
         buys.sort(key=lambda r: (-((r.get("einschaetzung") or {}).get("stufe") or {}).get("win", 0),
                                 -((r.get("einschaetzung") or {}).get("chance") or 0)))
 
+    # Quartalszahlen-Termine (einmal am Tag für 30 Tage holen)
+    zt = state.get("zahlen") or {}
+    if zt.get("tag") != today.isoformat() and getattr(src, "earnings", None):
+        try:
+            got = src.earnings(today)
+            if got:
+                zt = state["zahlen"] = {"tag": today.isoformat(), "termine": got}
+        except Exception:  # noqa: BLE001
+            pass
+    termine = zt.get("termine") or {}
+    for row in buys + watch[:20]:
+        d = termine.get(row["ticker"])
+        if d and d >= today.isoformat():
+            row["zahlen_termin"] = d
+
+    # Großinvestoren: neue 13D-Meldungen (über 5 % mit Einflussabsicht)
+    stakes = []
+    if getattr(src, "stakes", None):
+        try:
+            raw = src.stakes(today - timedelta(days=STAKE_DAYS), today)
+        except Exception as e:  # noqa: BLE001
+            raw = []
+            warnings.append(f"SEC-Meldungen nicht abrufbar ({e.__class__.__name__}).")
+        seen = set()
+        for s in raw:
+            if s["ticker"] in seen or s.get("sic") == "6770" or len(stakes) >= MAX_STAKES:
+                continue  # 6770 = Mantelgesellschaften (SPACs)
+            seen.add(s["ticker"])
+            try:
+                h = hist.get(s["ticker"]) or src.history(s["ticker"])
+            except Exception:  # noqa: BLE001
+                h = []
+            if not h or h[-1][1] < 1:
+                continue
+            d0 = date.fromisoformat(s["datum"])
+            before = [p for d, p in h if d <= d0]
+            base = before[-1] if before else None
+            stakes.append({**s, "kurs": round(h[-1][1], 2),
+                           "seit_meldung": round((h[-1][1] / base - 1) * 100, 1) if base else None,
+                           "vorher5": round((base / before[-6] - 1) * 100, 1) if len(before) >= 6 else None,
+                           "verlauf": [round(p, 2) for _, p in h[-60:]]})
+    by_stake = {s["ticker"]: s for s in stakes}
+    for row in buys + watch[:20]:
+        if row["ticker"] in by_stake:
+            row["grossinvestor"] = {k: by_stake[row["ticker"]][k] for k in ("investor", "datum")}
+
     # Depot + Verkaufssignale
     depot = []
     for p in positions:
@@ -193,7 +243,9 @@ def run(src=None, today: date | None = None, root: Path | str = ".", env=None):
         "schlagzeilen": market[:15],
         "analyse_aktiv": bool(env.get("ANTHROPIC_API_KEY")),
         "analyse_art": analysis.get("quelle") or ("claude" if analysis else ""),
-        "modell": {k: mdl.get(k) for k in ("stand", "n", "n_training", "test_auc", "alt_auc", "basis", "fehlend", "index")} if mdl else None,
+        "modell": {k: mdl.get(k) for k in ("stand", "n", "n_training", "test_auc", "alt_auc", "basis", "fehlend", "index",
+                                                "regeln", "zahlen", "volumen", "grossinvestor")} if mdl else None,
+        "grossinvestoren": stakes,
     }
     (root / "site").mkdir(parents=True, exist_ok=True)
     (root / "site" / "data.json").write_text(json.dumps(data, default=_iso, ensure_ascii=False, indent=1), encoding="utf-8")

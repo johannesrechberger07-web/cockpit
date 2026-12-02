@@ -106,3 +106,22 @@ def test_model_assessment_is_attached(tmp_path):
 def test_relevant_news_filter():
     items = [{"title": "Alpha Bau wins contract"}, {"title": "Stocks rally on Fed"}, {"title": "ABC beats estimates"}]
     assert [i["title"] for i in main.relevant(items, "ABC", "Alpha Bau Corp")] == ["Alpha Bau wins contract", "ABC beats estimates"]
+
+
+def test_earnings_dates_and_stakes(tmp_path):
+    src = fake_src([])
+    calls = []
+    src.earnings = lambda d: calls.append(d) or {"ABC": "2026-12-10", "OLD": "2026-11-01"}
+    src.stakes = lambda a, b: [
+        {"ticker": "ABC", "firma": "Alpha", "investor": "Fonds A", "datum": "2026-11-28", "form": "SCHEDULE 13D", "sic": "1000"},
+        {"ticker": "ABC", "firma": "Alpha", "investor": "Fonds B", "datum": "2026-11-20", "form": "SCHEDULE 13D", "sic": "1000"},
+        {"ticker": "SPAC", "firma": "Mantel", "investor": "X", "datum": "2026-11-28", "form": "SCHEDULE 13D", "sic": "6770"},
+        {"ticker": "HELD", "firma": "Held", "investor": "Y", "datum": "2026-11-27", "form": "SCHEDULE 13D", "sic": "2000"}]
+    main.run(src=src, today=T, root=tmp_path, env={})
+    data = json.loads((tmp_path / "site" / "data.json").read_text())
+    assert data["kauf"][0]["zahlen_termin"] == "2026-12-10"
+    assert data["kauf"][0]["grossinvestor"]["investor"] == "Fonds A"
+    assert [s["ticker"] for s in data["grossinvestoren"]] == ["ABC", "HELD"]
+    assert data["grossinvestoren"][1]["seit_meldung"] is not None
+    main.run(src=src, today=T, root=tmp_path, env={})
+    assert len(calls) == 1  # Termine nur einmal am Tag holen
