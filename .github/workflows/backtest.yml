@@ -11,8 +11,9 @@ on:
 permissions:
   contents: write
 
+# eigene Warteschlange: die stündlichen Cockpit-Läufe sollen währenddessen weiterlaufen
 concurrency:
-  group: cockpit
+  group: backtest
   cancel-in-progress: false
 
 jobs:
