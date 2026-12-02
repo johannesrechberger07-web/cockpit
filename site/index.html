@@ -132,6 +132,16 @@
   .tag.radar { background: var(--warn-soft); color: var(--warn); }
   .tag.boss { background: var(--buy-soft); color: var(--buy); }
   .tag.low { background: var(--track); color: var(--muted); }
+  .tag.stake { background: var(--sell-soft); color: var(--ink); }
+  .tag.earn { background: var(--warn-soft); color: var(--warn); }
+  .maincol { display: grid; gap: 36px; min-width: 0; }
+  .stakes .panel { padding-bottom: 4px; }
+  .stakepast { margin: 12px 16px 14px; }
+  .stakepast p + p { margin-top: 6px; }
+  .cmp-h { margin: 16px 0 6px; font-size: 14px; }
+  table.cmp { font-size: 12.5px; }
+  table.cmp td, table.cmp th { padding: 4px 4px 4px 0; vertical-align: top; }
+  table.cmp tr.best td { font-weight: 700; }
   .spark { grid-area: spark; display: block; width: 96px; height: 30px; }
   .price { grid-area: price; text-align: right; line-height: 1.25; }
   .price b { display: block; font-size: 16px; }
@@ -404,6 +414,52 @@ function pastBox(r, d) {
   </div>`;
 }
 
+/* ---------- Termine und Großinvestoren ---------- */
+function daysUntil(iso) { return Math.round((new Date(iso + "T12:00:00") - new Date()) / 864e5); }
+function dateShort(iso) { const [, m, t] = String(iso).split("-"); return `${+t}.${+m}.`; }
+function earnSoon(r) { return r.zahlen_termin && daysUntil(r.zahlen_termin) <= 30; }
+function earnHint(r, d) {
+  const z = d.modell && d.modell.zahlen, n = daysUntil(r.zahlen_termin);
+  if (!z || !z.length) return "";
+  const g = z[n <= 14 ? 0 : n <= 45 ? 1 : 2];
+  return g && g.n ? ` Früher lagen Insider-Signale in dieser Lage in ${de(g.win, 0)} % der Fälle im Plus (${g.n} Fälle).` : "";
+}
+function stakesSection(d) {
+  const s = d.grossinvestoren || [], gi = d.modell && d.modell.grossinvestor;
+  const h = gi && gi.halten && gi.halten.filter(x => x.n);
+  const past = h && h.length ? `<div class="past stakepast">
+      <h3>So liefen solche Fälle früher (${gi.n} Meldungen seit 2021)</h3>
+      <dl>${h.map(x => `<div><dt>${esc(x.label)}</dt><dd>${de(x.win, 0)} %<small>im Plus, Ø ${pct(x.avg)}${x.index ? ` · Index ${de(x.index.win, 0)} %` : ""}</small></dd></div>`).join("")}</dl>
+      ${(gi.gruppen || []).filter(x => x.n).length ? `<p>Nach 6 Monaten, je nach Kurs in den 5 Tagen vor der Meldung: ${gi.gruppen.filter(x => x.n).map(x => `${esc(x.label.replace(/^Kurs vorher /, ""))}: <b>${de(x.win, 0)} %</b> im Plus (Ø ${pct(x.avg)})`).join(" · ")}.</p>` : ""}
+      <p>Gekauft am Tag nach der Meldung, nach Kosten. Firmen, die es nicht mehr gibt, fehlen, die Werte sind also eher zu gut.</p>
+    </div>` : "";
+  const row = (x) => `<tr>
+      <td><a href="${yahoo(x.ticker)}" target="_blank" rel="noopener"><span class="tk">${esc(x.ticker)}</span></a></td>
+      <td>${esc(x.firma)}</td><td>${esc(x.investor)}</td><td>${dateShort(x.datum)}</td>
+      <td class="r ${cls(x.vorher5)}">${x.vorher5 == null ? "–" : pct(x.vorher5)}</td>
+      <td class="r ${cls(x.seit_meldung)}"><b>${x.seit_meldung == null ? "–" : pct(x.seit_meldung)}</b></td></tr>`;
+  const head = `<thead><tr><th>Aktie</th><th>Firma</th><th>Investor</th><th>gemeldet</th><th class="r">5 Tage davor</th><th class="r">seit Meldung</th></tr></thead>`;
+  return `<section aria-labelledby="h-stake" class="stakes">
+    <div class="shead"><div><h2 id="h-stake">Großinvestoren steigen ein</h2>
+      <p class="lead">Wer über 5 % einer US-Firma kauft und Einfluss nehmen will, muss das binnen 10 Tagen bei der Börsenaufsicht SEC melden. Hier die neuen Meldungen der letzten 14 Tage. Vorher erfährt es niemand legal, und oft ist der Kurs bei der Meldung schon gestiegen.</p></div></div>
+    <div class="panel">
+      ${s.length ? `<div class="tbl"><table>${head}<tbody>${s.slice(0, 8).map(row).join("")}</tbody></table></div>
+        ${s.length > 8 ? `<details class="rest"><summary>Weitere ${s.length - 8} anzeigen</summary><div class="tbl"><table>${head}<tbody>${s.slice(8).map(row).join("")}</tbody></table></div></details>` : ""}`
+        : `<p class="empty">Gerade keine neuen Meldungen geladen.</p>`}
+      ${past}
+    </div>
+  </section>`;
+}
+function rulesCompare(d) {
+  const r = d.modell && d.modell.regeln;
+  if (!r || !r.length) return "";
+  const best = Math.max(...r.map(x => x.avg));
+  return `<h3 class="cmp-h">Andere Verkaufsregeln im Rückblick</h3>
+    <table class="cmp"><thead><tr><th>Regel</th><th class="r">im Plus</th><th class="r">Ø</th><th class="r">Index</th></tr></thead><tbody>
+    ${r.map(x => `<tr${x.avg === best ? ` class="best"` : ""}><td>${esc(x.label)}</td><td class="r">${de(x.win, 0)} %</td><td class="r ${cls(x.avg)}">${pct(x.avg)}</td><td class="r">${x.index ? de(x.index.win, 0) + " %" : "–"}</td></tr>`).join("")}
+    </tbody></table><p class="howto">Dieselben Signale, nur anders verkauft. „Index“: wie oft ein S&amp;P-500-Fonds über die gleiche Dauer im Plus war.</p>`;
+}
+
 /* ---------- Kaufsignale ---------- */
 function sigRow(r, d, radarSet) {
   const strong = r.score >= PUSH;
@@ -411,7 +467,13 @@ function sigRow(r, d, radarSet) {
   const tags = [
     r.has_exec ? `<span class="tag boss">Chef kauft</span>` : "",
     radarSet.has(r.ticker) ? `<span class="tag radar">Radar</span>` : "",
+    r.grossinvestor ? `<span class="tag stake">Großinvestor</span>` : "",
+    earnSoon(r) ? `<span class="tag earn">Zahlen ${dateShort(r.zahlen_termin)}</span>` : "",
     strong ? "" : `<span class="tag low">ohne Push</span>`,
+  ].join("");
+  const extra = [
+    r.grossinvestor ? `<li><b>Großinvestor:</b> ${esc(r.grossinvestor.investor)} hat am ${dateDE(r.grossinvestor.datum)} gemeldet, über 5 % zu besitzen und Einfluss nehmen zu wollen.</li>` : "",
+    r.zahlen_termin ? `<li><b>Quartalszahlen am ${dateDE(r.zahlen_termin)}</b> (in ${daysUntil(r.zahlen_termin)} Tagen). Rund um diesen Tag springt der Kurs oft stark, in beide Richtungen.${earnHint(r, d)}</li>` : "",
   ].join("");
   const v = r.verlauf || [];
   const max = Math.floor(d.vorschlag_betrag || 0);
@@ -439,7 +501,7 @@ function sigRow(r, d, radarSet) {
     <div class="more">
       ${pastBox(r, d)}
       ${plan}
-      <div><h3>Warum ein Signal</h3><ul>${(r.reasons || []).map(x => `<li>${esc(x)}</li>`).join("")}${r.news_grund ? `<li>Nachrichten: ${esc(r.news_grund)}</li>` : ""}</ul></div>
+      <div><h3>Warum ein Signal</h3><ul>${(r.reasons || []).map(x => `<li>${esc(x)}</li>`).join("")}${extra}${r.news_grund ? `<li>Nachrichten: ${esc(r.news_grund)}</li>` : ""}</ul></div>
       <div><h3>Wer hat gekauft (zuletzt am ${dateDE(r.last_trade_date)})</h3><ul>${(r.insiders || []).map(i => `<li>${esc(i.name)} <span style="color:var(--muted)">${esc(i.title)}</span></li>`).join("")}</ul></div>
       ${v.length > 1 ? `<div class="bigspark"><h3>Kurs der letzten ${v.length} Handelstage</h3>${spark(v, color, "", 70)}<div class="axis"><span>Tief ${usd(Math.min(...v))}</span><span>Insider zahlten ${usd(r.last_trade_price)}</span><span>Hoch ${usd(Math.max(...v))}</span></div></div>` : ""}
       ${(r.news || []).length ? `<div class="newsmini"><h3>Meldungen zur Firma</h3>${r.news.slice(0, 4).map(n => `<a href="${safe(n.link)}" target="_blank" rel="noopener">${esc(n.title)}</a>`).join("")}</div>` : ""}
@@ -481,6 +543,7 @@ function render(d) {
 
   document.getElementById("app").innerHTML = `
   <div class="layout">
+    <div class="maincol">
     <section aria-labelledby="h-kauf">
       <div class="shead">
         <div><h2 id="h-kauf">Kaufsignale</h2><p class="lead">Mehrere Insider kaufen eigene Aktien, und der Kurs ist noch nicht davongelaufen.${d.modell ? " Sortiert danach, wie oft vergleichbare Signale früher im Plus lagen." : ""} Push-Nachrichten kommen ab Signalstärke ${PUSH}.</p></div>
@@ -494,12 +557,15 @@ function render(d) {
         ${d.kauf.length ? d.kauf.map(r => sigRow(r, d, radarSet)).join("") + `<p class="empty" id="nomatch" hidden>Kein Signal in dieser Auswahl.</p>` : `<p class="empty">Gerade erfüllt keine Aktie alle Kaufregeln. Unter „Beobachten“ steht, was knapp dran ist.</p>`}
       </div>
     </section>
+    ${stakesSection(d)}
+    </div>
 
     <aside class="side">
       ${d.modell && d.modell.basis ? `<section class="panel truth" aria-labelledby="h-truth"><div class="pad">
         <h2 id="h-truth">Ehrlich gesagt</h2>
         <p>Im Rückblick lagen diese Insider-Signale mit deinen Regeln in <b>${de(d.modell.basis.win, 0)} %</b> der Fälle im Plus, im Schnitt ${pct(d.modell.basis.avg)} pro Trade.${d.modell.index ? ` Ein Indexfonds auf den S&amp;P 500 im selben Zeitraum: <b>${de(d.modell.index.win, 0)} %</b>, Ø ${pct(d.modell.index.avg)} nach 8 Wochen.` : ""}</p>
         <p class="howto">Grundlage: ${d.modell.n} Signale aus 2025–2026, die das Modell beim Lernen nicht kannte. ${d.modell.fehlend ? `${d.modell.fehlend} Signale fehlen, weil es die Firmen nicht mehr gibt, die Werte sind also eher zu gut. ` : ""}<a href="https://github.com/johannesrechberger07-web/cockpit/blob/main/docs/backtest.md" target="_blank" rel="noopener">Ganzer Bericht</a></p>
+        ${rulesCompare(d)}
       </div></section>` : ""}
       <section class="panel" aria-labelledby="h-depot">
         <div class="pad"><h2 id="h-depot">Mein Depot</h2>
