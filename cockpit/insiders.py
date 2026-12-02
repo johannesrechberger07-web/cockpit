@@ -114,6 +114,17 @@ def parse_table(html: str) -> list[dict]:
     return out
 
 
+def delta_own(s) -> float | None:
+    """Bestandszuwachs in % aus OpenInsider ("+15%", "New" = neue Position -> 100)."""
+    s = str(s or "").strip()
+    if s.lower().startswith("new"):
+        return 100.0
+    try:
+        return max(0.0, min(100.0, float(s.replace("%", "").replace("+", "").replace(",", ""))))
+    except ValueError:
+        return None
+
+
 def build_clusters(trades: list[dict], days: int = 14, today: date | None = None) -> list[dict]:
     today = today or date.today()
     since = today - timedelta(days=days)
@@ -129,6 +140,8 @@ def build_clusters(trades: list[dict], days: int = 14, today: date | None = None
         ts.sort(key=lambda t: (t["trade_date"], t.get("filing_date") or t["trade_date"]))
         last = ts[-1]
         insiders = sorted({t["insider"] for t in ts})
+        titles = " ".join(t.get("title") or "" for t in ts)
+        down = [x for x in (delta_own(t.get("delta_own")) for t in ts) if x is not None]
         out.append({
             "ticker": ticker,
             "company": last.get("company", ticker),
@@ -139,6 +152,12 @@ def build_clusters(trades: list[dict], days: int = 14, today: date | None = None
             "last_trade_date": last["trade_date"],
             "last_trade_price": last.get("price"),
             "last_filing_date": max((t.get("filing_date") or t["trade_date"]) for t in ts),
+            # zusätzliche Merkmale für das Rückblick-Modell (gleich berechnet wie in backtest.py)
+            "first_trade_date": ts[0]["trade_date"],
+            "ceo": "CEO" in titles.upper(),
+            "ten_pct": "10%" in titles,
+            "delta_own": max(down) if down else None,
+            "days_to_file": round(sum(((t.get("filing_date") or t["trade_date"]) - t["trade_date"]).days for t in ts) / len(ts), 2),
         })
     out.sort(key=lambda c: (-c["n_insiders"], -c["total_value"]))
     return out

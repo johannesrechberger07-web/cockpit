@@ -90,6 +90,19 @@ def test_limit_marks_only_sent():
     assert [x["key"] for x in new_alerts(a, state, T, 6)] == ["6", "7", "8", "9"]
 
 
+def test_model_assessment_is_attached(tmp_path):
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data" / "model.json").write_text(json.dumps({
+        "features": ["n_insiders", "has_exec"], "mu": [2, 0.5], "sd": [1, 0.5], "w": [0.5, 0.2], "b": 0.0, "n": 500,
+        "stufen": [{"bis": 0.5, "n": 100, "win": 45.0, "avg": -1.0, "median": -2.0, "p10": -13.0, "p90": 20.0},
+                   {"bis": 1.0, "n": 100, "win": 60.0, "avg": 4.0, "median": 2.0, "p10": -12.5, "p90": 35.0}]}))
+    main.run(src=fake_src([]), today=T, root=tmp_path, env={})
+    data = json.loads((tmp_path / "site" / "data.json").read_text())
+    e = data["kauf"][0]["einschaetzung"]
+    assert e["stufe"]["win"] == 60.0 and 50 < e["chance"] <= 100
+    assert data["modell"]["n"] == 500
+
+
 def test_relevant_news_filter():
     items = [{"title": "Alpha Bau wins contract"}, {"title": "Stocks rally on Fed"}, {"title": "ABC beats estimates"}]
     assert [i["title"] for i in main.relevant(items, "ABC", "Alpha Bau Corp")] == ["Alpha Bau wins contract", "ABC beats estimates"]

@@ -22,7 +22,7 @@ from pathlib import Path
 from urllib.error import HTTPError
 
 from cockpit.http import get_json, get_text
-from cockpit.insiders import EXEC_RE, parse_table
+from cockpit.insiders import EXEC_RE, delta_own, parse_table
 from cockpit.signals import MAX_DROP, MAX_RISE, MIN_PRICE, MIN_VALUE, PARTIAL, STOP, TIME_DAYS, TIME_MIN_GAIN, TRAIL
 
 START = date(2020, 1, 1)          # Käufe ab hier (2020 nur als Vorgeschichte)
@@ -97,14 +97,7 @@ def fetch_chart(ticker: str, start: date, end: date) -> list[tuple[date, float, 
 
 # ---------------------------------------------------------------- Merkmale
 
-def _delta_own(s) -> float | None:
-    s = str(s or "").strip()
-    if s.lower().startswith("new"):
-        return 100.0
-    try:
-        return max(0.0, min(100.0, float(s.replace("%", "").replace("+", "").replace(",", ""))))
-    except ValueError:
-        return None
+_delta_own = delta_own  # dieselbe Umrechnung wie live
 
 
 def build_candidates(purchases: list[dict]) -> list[dict]:

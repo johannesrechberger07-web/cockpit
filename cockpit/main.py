@@ -10,7 +10,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from zoneinfo import ZoneInfo
 
-from cockpit import insiders, news, notify, prices
+from cockpit import insiders, model, news, notify, prices
 from cockpit.signals import PUSH_SCORE, buy_signal, position_size, sell_signals
 
 MAX_CANDIDATES = 40
@@ -139,6 +139,20 @@ def run(src=None, today: date | None = None, root: Path | str = ".", env=None):
     buys.sort(key=lambda r: -r["score"])
     radar.sort(key=lambda r: -r["score"])
 
+    # Einschätzung aus dem Rückblick (data/model.json): wie liefen vergleichbare Signale seit 2021?
+    mdl = model.load(root)
+    if mdl:
+        try:
+            spy = src.history("SPY")
+        except Exception:
+            spy = []
+        for row in buys + watch[:20]:
+            n_prior = None
+            if model.needs_prior(mdl):
+                n_prior = getattr(src, "prior_buys", model.prior_buys)(row["ticker"], row["first_trade_date"])
+            lr = model.live_row(row, hist.get(row["ticker"], []), spy, row.get("umsatz_tag"), n_prior)
+            row["einschaetzung"] = model.assess(mdl, lr)
+
     # Depot + Verkaufssignale
     depot = []
     for p in positions:
@@ -176,6 +190,7 @@ def run(src=None, today: date | None = None, root: Path | str = ".", env=None):
         "schlagzeilen": market[:15],
         "analyse_aktiv": bool(env.get("ANTHROPIC_API_KEY")),
         "analyse_art": analysis.get("quelle") or ("claude" if analysis else ""),
+        "modell": {k: mdl.get(k) for k in ("stand", "n", "test_auc", "alt_auc", "basis", "fehlend")} if mdl else None,
     }
     (root / "site").mkdir(parents=True, exist_ok=True)
     (root / "site" / "data.json").write_text(json.dumps(data, default=_iso, ensure_ascii=False, indent=1), encoding="utf-8")
