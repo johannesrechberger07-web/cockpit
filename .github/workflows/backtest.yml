@@ -1,0 +1,41 @@
+name: Rückblick (Backtest)
+
+on:
+  workflow_dispatch:
+    inputs:
+      neu_laden:
+        description: "Insider-Käufe neu von OpenInsider laden (sonst gespeicherte verwenden)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cockpit
+  cancel-in-progress: false
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Gespeicherte Käufe verwerfen
+        if: ${{ inputs.neu_laden }}
+        run: rm -f data/backtest/purchases.json
+      - name: Daten holen
+        run: python -m cockpit.backtest collect
+      - name: Auswerten
+        run: python -m cockpit.backtest analyze
+      - name: Ergebnisse speichern
+        run: |
+          git config user.name "cockpit-bot"
+          git config user.email "cockpit-bot@users.noreply.github.com"
+          git add data/backtest data/model.json docs/backtest.md
+          git commit -m "Rückblick aktualisiert" || exit 0
+          git pull --rebase
+          git push

@@ -27,6 +27,7 @@ COLUMNS = {
     "price": "price",
     "qty": "qty",
     "value": "value",
+    "δown": "delta_own",   # Zuwachs des Bestands in % ("New" = neue Position)
 }
 EXEC_RE = re.compile(r"\b(CEO|CFO|COO|Pres|President|Chairman|COB|Chief)\b", re.I)
 
