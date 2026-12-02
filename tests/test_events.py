@@ -54,3 +54,43 @@ def test_simulate_without_stop_holds_through_dip():
 def test_simulate_rules_unchanged():
     path = _path([10, 10.5, 12.6, 12.0, 10.6])
     assert backtest.simulate_rules(path, 10) == backtest.simulate(path, 10)
+
+
+def test_analyze_extra_with_all_sources(tmp_path, monkeypatch):
+    import csv
+    import json
+    import random
+    monkeypatch.setattr(backtest, "OUT", tmp_path)
+    rnd = random.Random(3)
+    elig = []
+    for i in range(300):
+        r = {"ticker": f"T{i % 50}", "date": (D + timedelta(days=i)).isoformat(), "ret_rules": str(rnd.uniform(-15, 20)),
+             "spy_r40": "1.0", "spy_r126": "2.0", "spy_r252": "-1.0", "vol_spike": str(rnd.uniform(0.5, 6))}
+        for k in backtest.VARIANTS:
+            r[f"ret_{k}"], r[f"closed_{k}"] = str(rnd.uniform(-30, 40)), "1"
+        elig.append(r)
+    (tmp_path / "earnings.json").write_text(json.dumps(
+        {(D + timedelta(days=d)).isoformat(): [[f"T{t}", 3.0 if t % 2 else -2.0] for t in range(50)] for d in range(0, 330, 30)}))
+    keys = ["ticker", "datum", "kurs", "sic", "vorher5", "r20", "spy_r20", "r63", "spy_r63", "r126", "spy_r126", "r252", "spy_r252"]
+    with open(tmp_path / "stakes.csv", "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=keys)
+        w.writeheader()
+        for i in range(80):
+            w.writerow({"ticker": "S", "datum": "2024-01-01", "kurs": "5", "sic": "6770" if i < 10 else "2836",
+                        "vorher5": str(rnd.uniform(-30, 40)), "r20": "1", "spy_r20": "1", "r63": "-2", "spy_r63": "",
+                        "r126": str(rnd.uniform(-50, 80)), "spy_r126": "3", "r252": "", "spy_r252": ""})
+    md = []
+    out = backtest.analyze_extra(elig, md)
+    assert [v["key"] for v in out["regeln"]] == list(backtest.VARIANTS)
+    assert out["regeln"][0]["n"] == 300 and out["regeln"][0]["index"]["win"] == 100.0
+    assert len(out["zahlen"]) == 5 and sum(z["n"] for z in out["zahlen"][:3]) > 0
+    assert len(out["volumen"]) == 3
+    gi = out["grossinvestor"]
+    assert gi["n"] == 70  # SPACs (6770) raus
+    assert gi["halten"][3]["n"] == 0 and gi["halten"][1]["index"] is None
+    assert any("Großinvestor" in line for line in md)
+
+
+def test_analyze_extra_without_new_columns(tmp_path, monkeypatch):
+    monkeypatch.setattr(backtest, "OUT", tmp_path)
+    assert backtest.analyze_extra([{"ticker": "A", "date": "2024-01-01", "ret_rules": "1"}], []) == {}
