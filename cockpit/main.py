@@ -152,6 +152,8 @@ def run(src=None, today: date | None = None, root: Path | str = ".", env=None):
                 n_prior = getattr(src, "prior_buys", model.prior_buys)(row["ticker"], row["first_trade_date"])
             lr = model.live_row(row, hist.get(row["ticker"], []), spy, row.get("umsatz_tag"), n_prior)
             row["einschaetzung"] = model.assess(mdl, lr)
+        # nach historischer Trefferquote sortieren (die alten Punkte sagen laut Rückblick nichts voraus)
+        buys.sort(key=lambda r: -((r.get("einschaetzung") or {}).get("chance") or 0))
 
     # Depot + Verkaufssignale
     depot = []
@@ -190,7 +192,7 @@ def run(src=None, today: date | None = None, root: Path | str = ".", env=None):
         "schlagzeilen": market[:15],
         "analyse_aktiv": bool(env.get("ANTHROPIC_API_KEY")),
         "analyse_art": analysis.get("quelle") or ("claude" if analysis else ""),
-        "modell": {k: mdl.get(k) for k in ("stand", "n", "test_auc", "alt_auc", "basis", "fehlend")} if mdl else None,
+        "modell": {k: mdl.get(k) for k in ("stand", "n", "n_training", "test_auc", "alt_auc", "basis", "fehlend", "index")} if mdl else None,
     }
     (root / "site").mkdir(parents=True, exist_ok=True)
     (root / "site" / "data.json").write_text(json.dumps(data, default=_iso, ensure_ascii=False, indent=1), encoding="utf-8")
