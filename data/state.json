@@ -17,11 +17,161 @@
   "BUY:BKD:2026-12-01": "2026-12-02"
  },
  "analyse": {
-  "markt": [],
-  "ticker": {},
+  "markt": [
+   {
+    "titel": "Once Upon A Farm (OFAF) Stock Sees Fair Value Falls After Recall And Guidance Cut",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/once-upon-farm-ofaf-stock-100829384.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "OFRM",
+      "richtung": "negativ",
+      "staerke": 3,
+      "grund": "Prognose gesenkt, Rückruf, Rückgang"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Prognose gesenkt, Rückruf, Rückgang."
+   },
+   {
+    "titel": "Braemar Hotels stock jumps on 2027 dividend plan, $20M buyback",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/braemar-hotels-stock-jumps-2027-222719026.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "BHR",
+      "richtung": "positiv",
+      "staerke": 3,
+      "grund": "Aktienrückkauf oder höhere Dividende, starker Anstieg"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Aktienrückkauf oder höhere Dividende, starker Anstieg."
+   },
+   {
+    "titel": "SNEX Q4 Earnings Miss Estimates Despite Revenue Growth, Stock Dips",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/snex-q4-earnings-miss-estimates-140800573.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "SNEX",
+      "richtung": "negativ",
+      "staerke": 2,
+      "grund": "Erwartungen verfehlt, Rückgang"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Erwartungen verfehlt, Rückgang."
+   },
+   {
+    "titel": "Upstart Is the Real Loser in Intuit’s Credit Karma Guidance Cut",
+    "link": "https://www.tikr.com/blog/upstart-is-the-real-loser-in-intuits-credit-karma-guidance-cut?ref=yahoofinance&tlnk=yf-261123-v6cccm77&.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "UPST",
+      "richtung": "negativ",
+      "staerke": 3,
+      "grund": "Prognose gesenkt"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Prognose gesenkt."
+   },
+   {
+    "titel": "Applied Digital Soars 10% as Lake Street Calls Its ChronoScale Spin-Off a “Rapidly Scaling Neocloud”",
+    "link": "https://www.tikr.com/blog/applied-digital-soars-10-as-lake-street-calls-its-chronoscale-spin-off-a-rapidly-scaling-neocloud?ref=yahoofinance&tlnk=yf-261201-q2vwhvw4&.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "APLD",
+      "richtung": "positiv",
+      "staerke": 2,
+      "grund": "starker Anstieg"
+     }
+    ],
+    "zusammenfassung": "Erkannt: starker Anstieg."
+   },
+   {
+    "titel": "AVAX One Technology Ltd (AVX) (Q3 2026) Earnings Call Highlights: Revenue Surges Fourfold as ...",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/avax-one-technology-ltd-avx-010110975.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "AVX",
+      "richtung": "positiv",
+      "staerke": 2,
+      "grund": "starker Anstieg"
+     }
+    ],
+    "zusammenfassung": "Erkannt: starker Anstieg."
+   },
+   {
+    "titel": "Braemar Hotels & Resorts Announces 2027 Common Stock Dividend Policy and $20 Million Share Repurchase Program",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/braemar-hotels-resorts-announces-2027-213000134.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "BHR",
+      "richtung": "positiv",
+      "staerke": 2,
+      "grund": "Aktienrückkauf oder höhere Dividende"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Aktienrückkauf oder höhere Dividende."
+   },
+   {
+    "titel": "CytoSorbents Announces Closing of $6.25 Million Common Stock Financing and Concurrent Restructuring of Avenue Credit Facility",
+    "link": "https://finance.yahoo.com/healthcare/articles/cytosorbents-announces-closing-6-25-120000408.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "CTSO",
+      "richtung": "negativ",
+      "staerke": 2,
+      "grund": "Neue Aktien (Verwässerung)"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Neue Aktien (Verwässerung)."
+   }
+  ],
+  "ticker": {
+   "APLD": {
+    "stimmung": "positiv",
+    "grund": "starker Anstieg: „Applied Digital Soars 10% as Lake Street Calls Its ChronoScale Spin-Off a “Rapidly Scaling Neocloud”“"
+   },
+   "AVX": {
+    "stimmung": "positiv",
+    "grund": "starker Anstieg: „AVAX One Technology Ltd (AVX) (Q3 2026) Earnings Call Highlights: Revenue Surges Fourfold as ...“"
+   },
+   "BHR": {
+    "stimmung": "positiv",
+    "grund": "Aktienrückkauf oder höhere Dividende, starker Anstieg: „Braemar Hotels stock jumps on 2027 dividend plan, $20M buyback“"
+   },
+   "CTSO": {
+    "stimmung": "neutral",
+    "grund": "Neue Aktien (Verwässerung): „CytoSorbents Announces Closing of $6.25 Million Common Stock Financing and Concurrent Restructuring of Avenue Credit Facility“"
+   },
+   "OFRM": {
+    "stimmung": "negativ",
+    "grund": "Prognose gesenkt, Rückruf, Rückgang: „Once Upon A Farm (OFAF) Stock Sees Fair Value Falls After Recall And Guidance Cut“"
+   },
+   "PICS": {
+    "stimmung": "neutral",
+    "grund": "Erwartungen übertroffen: „PicS NV (PICS) Q3 2026 Earnings Call Highlights: Beats All Nine Guidance Metrics as Credit ...“"
+   },
+   "RMIX": {
+    "stimmung": "positiv",
+    "grund": "starker Anstieg: „Suncrete Stock Jumps 13.8% With No Company News on Nov. 23“"
+   },
+   "SEI": {
+    "stimmung": "neutral",
+    "grund": "Anstieg: „Wall Street Analysts Believe Solaris Energy Infrastructure, Inc. (SEI) Could Rally 43.04%: Here's is How to Trade“"
+   },
+   "SNEX": {
+    "stimmung": "neutral",
+    "grund": "Erwartungen verfehlt, Rückgang: „SNEX Q4 Earnings Miss Estimates Despite Revenue Growth, Stock Dips“"
+   },
+   "TMC": {
+    "stimmung": "neutral",
+    "grund": "Rückgang: „Down 34.7% in 4 Weeks, Here's Why You Should You Buy the Dip in The Metals Company (TMC)“"
+   },
+   "UPST": {
+    "stimmung": "negativ",
+    "grund": "Prognose gesenkt: „Upstart Is the Real Loser in Intuit’s Credit Karma Guidance Cut“"
+   }
+  },
   "quelle": "stichwort"
  },
- "analyse_hash": "e7037b7d43a200e40be899ddd008c5733250183e",
+ "analyse_hash": "cfba7dbcbf7869cf921e8bdf25848f15d3d10b08",
  "zahlen": {
   "tag": "2026-12-02",
   "termine": {
