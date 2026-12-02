@@ -152,8 +152,9 @@ def run(src=None, today: date | None = None, root: Path | str = ".", env=None):
                 n_prior = getattr(src, "prior_buys", model.prior_buys)(row["ticker"], row["first_trade_date"])
             lr = model.live_row(row, hist.get(row["ticker"], []), spy, row.get("umsatz_tag"), n_prior)
             row["einschaetzung"] = model.assess(mdl, lr)
-        # nach historischer Trefferquote sortieren (die alten Punkte sagen laut Rückblick nichts voraus)
-        buys.sort(key=lambda r: -((r.get("einschaetzung") or {}).get("chance") or 0))
+        # nach angezeigter historischer Trefferquote sortieren (bei Gleichstand Modell-Wert) (die alten Punkte sagen laut Rückblick nichts voraus)
+        buys.sort(key=lambda r: (-((r.get("einschaetzung") or {}).get("stufe") or {}).get("win", 0),
+                                -((r.get("einschaetzung") or {}).get("chance") or 0)))
 
     # Depot + Verkaufssignale
     depot = []
