@@ -75,34 +75,33 @@ Zum Vergleich: S&P 500 im selben Zeitraum nach 8 Wochen Ø +2.0 %, im Plus in 71
 
 ## Modell
 
-Merkmale: n_insiders, log_value, has_exec, ceo, ten_pct, change_since, pos52, trend20, trend60, vol20, log_dollar_vol, log_price, delta_own, prior_buys, days_to_file, spy_above_200, spy_ret20. Training: 1275 Fälle bis Ende 2024, Prüfung: 737 Fälle ab 2025 (vom Modell nie gesehen).
+Merkmale: n_insiders, log_value, has_exec, ceo, ten_pct, change_since, pos52, trend20, trend60, vol20, log_dollar_vol, log_price, delta_own, days_to_file, spy_above_200, spy_ret20. Training: 1275 Fälle bis Ende 2024, Prüfung: 737 Fälle ab 2025 (vom Modell nie gesehen).
 
-Trennschärfe auf den Prüffällen (AUC, 0,5 = Münzwurf, 1 = perfekt): Modell 0.556, alte Punkte 0.449.
+Trennschärfe auf den Prüffällen (AUC, 0,5 = Münzwurf, 1 = perfekt): Modell 0.557, alte Punkte 0.449.
 
 | Merkmal | Gewicht (standardisiert) |
 |---|---|
-| trend60 | -0.423 |
+| trend60 | -0.426 |
 | trend20 | +0.256 |
-| spy_above_200 | +0.188 |
-| ten_pct | -0.181 |
-| pos52 | +0.173 |
-| log_price | +0.154 |
-| vol20 | -0.138 |
+| spy_above_200 | +0.189 |
+| ten_pct | -0.185 |
+| pos52 | +0.172 |
+| log_price | +0.157 |
+| vol20 | -0.133 |
 | days_to_file | -0.101 |
 | log_dollar_vol | -0.091 |
-| log_value | +0.080 |
-| change_since | -0.067 |
-| ceo | -0.067 |
-| delta_own | -0.060 |
-| spy_ret20 | -0.039 |
-| has_exec | +0.037 |
-| prior_buys | -0.032 |
-| n_insiders | +0.021 |
+| log_value | +0.082 |
+| change_since | -0.068 |
+| ceo | -0.065 |
+| delta_own | -0.058 |
+| spy_ret20 | -0.038 |
+| has_exec | +0.038 |
+| n_insiders | +0.022 |
 
 | Vorhersage (Prüffälle) | Fälle | tatsächliche Gewinnquote | Ø Rendite | schlechteste 10 % | beste 10 % |
 |---|---|---|---|---|---|
-| 9–36 % | 147 | 34.0 % | +0.4 % | -17.5 % | +31.1 % |
-| 36–42 % | 147 | 42.9 % | +2.2 % | -15.9 % | +27.9 % |
-| 42–48 % | 148 | 39.2 % | -1.3 % | -15.8 % | +23.0 % |
-| 48–53 % | 147 | 46.9 % | +1.2 % | -15.1 % | +23.3 % |
-| 53–87 % | 148 | 49.3 % | +0.6 % | -15.4 % | +19.7 % |
+| 8–36 % | 147 | 34.0 % | +0.6 % | -17.8 % | +36.7 % |
+| 36–42 % | 147 | 42.9 % | +2.2 % | -15.7 % | +27.9 % |
+| 42–48 % | 148 | 37.8 % | -1.6 % | -16.1 % | +23.7 % |
+| 48–53 % | 147 | 48.3 % | +1.4 % | -14.8 % | +23.3 % |
+| 53–87 % | 148 | 49.3 % | +0.6 % | -15.4 % | +19.9 % |
