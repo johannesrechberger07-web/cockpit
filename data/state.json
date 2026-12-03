@@ -36,6 +36,19 @@
     "zusammenfassung": "Erkannt: Aktienrückkauf oder höhere Dividende, starker Anstieg."
    },
    {
+    "titel": "Adeia Announces $150 Million Increase to Share Repurchase Authorization",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/adeia-announces-150-million-increase-130500212.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "ADEA",
+      "richtung": "positiv",
+      "staerke": 2,
+      "grund": "Aktienrückkauf oder höhere Dividende"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Aktienrückkauf oder höhere Dividende."
+   },
+   {
     "titel": "Applied Digital Soars 10% as Lake Street Calls Its ChronoScale Spin-Off a “Rapidly Scaling Neocloud”",
     "link": "https://www.tikr.com/blog/applied-digital-soars-10-as-lake-street-calls-its-chronoscale-spin-off-a-rapidly-scaling-neocloud?ref=yahoofinance&tlnk=yf-261201-q2vwhvw4&.tsrc=rss",
     "aktien": [
@@ -112,22 +125,13 @@
      }
     ],
     "zusammenfassung": "Erkannt: Neue Aktien (Verwässerung)."
-   },
-   {
-    "titel": "Suncrete Stock Jumps 13.8% With No Company News on Nov. 23",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/suncrete-stock-jumps-13-8-170354869.html?.tsrc=rss",
-    "aktien": [
-     {
-      "ticker": "RMIX",
-      "richtung": "positiv",
-      "staerke": 2,
-      "grund": "starker Anstieg"
-     }
-    ],
-    "zusammenfassung": "Erkannt: starker Anstieg."
    }
   ],
   "ticker": {
+   "ADEA": {
+    "stimmung": "positiv",
+    "grund": "Aktienrückkauf oder höhere Dividende: „Adeia Announces $150 Million Increase to Share Repurchase Authorization“"
+   },
    "APLD": {
     "stimmung": "positiv",
     "grund": "starker Anstieg: „Applied Digital Soars 10% as Lake Street Calls Its ChronoScale Spin-Off a “Rapidly Scaling Neocloud”“"
@@ -159,7 +163,7 @@
   },
   "quelle": "stichwort"
  },
- "analyse_hash": "522b7ca86c7e59ddfabc21d4dadc218b2fcbef6d",
+ "analyse_hash": "2e6e52edca15467292eb0a06332ff9d0efc23266",
  "zahlen": {
   "tag": "2026-12-03",
   "termine": {
