@@ -21,7 +21,8 @@
   "BUY:UPST:2026-11-20": "2026-12-03",
   "BUY:BHR:2026-12-02": "2026-12-04",
   "BUY:FIVN:2026-12-02": "2026-12-04",
-  "BUY:APLD:2026-11-30": "2026-12-04"
+  "BUY:APLD:2026-11-30": "2026-12-04",
+  "BUY:XRN:2026-12-04": "2026-12-04"
  },
  "analyse": {
   "markt": [
@@ -162,7 +163,7 @@
   },
   "quelle": "stichwort"
  },
- "analyse_hash": "05da71b5c832a3934749e746bd08d0ccc44f5774",
+ "analyse_hash": "a2f6c8a72a22c153c4b9a44c7e3254a4f06aa53f",
  "zahlen": {
   "tag": "2026-12-04",
   "termine": {
