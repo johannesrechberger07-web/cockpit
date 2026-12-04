@@ -154,11 +154,15 @@
    "FIVN": {
     "stimmung": "neutral",
     "grund": "starker Anstieg: „Five9 AI Revenue Jumps 91% as Level AI Deal Expands Its Reach“"
+   },
+   "GNL": {
+    "stimmung": "neutral",
+    "grund": "Rückgang: „Why Global Net Lease Bears Were Right Before The Drop“"
    }
   },
   "quelle": "stichwort"
  },
- "analyse_hash": "2d6d7f9811cce086fddc28ab4b4e510150a2ddc5",
+ "analyse_hash": "05da71b5c832a3934749e746bd08d0ccc44f5774",
  "zahlen": {
   "tag": "2026-12-04",
   "termine": {
