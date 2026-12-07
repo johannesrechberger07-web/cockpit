@@ -145,6 +145,10 @@
     "stimmung": "positiv",
     "grund": "Aktienrückkauf oder höhere Dividende, starker Anstieg: „Braemar Hotels stock jumps on 2027 dividend plan, $20M buyback“"
    },
+   "BMNR": {
+    "stimmung": "neutral",
+    "grund": "Rückgang: „Bitmine Adds 8,623 ETH as Tom Lee Ties Crypto’s Drop to Big Tech’s Joint Post-Quantum Statement“"
+   },
    "FIVN": {
     "stimmung": "neutral",
     "grund": "starker Anstieg: „Five9 AI Revenue Jumps 91% as Level AI Deal Expands Its Reach“"
@@ -160,7 +164,7 @@
   },
   "quelle": "stichwort"
  },
- "analyse_hash": "5f7811a81a21fce057c8c45bf69b477c90a64e77",
+ "analyse_hash": "a427fc3583c92a22003422b7f577993b952227ba",
  "zahlen": {
   "tag": "2026-12-07",
   "termine": {
