@@ -22,14 +22,145 @@
   "BUY:BHR:2026-12-02": "2026-12-04",
   "BUY:FIVN:2026-12-02": "2026-12-04",
   "BUY:APLD:2026-11-30": "2026-12-04",
-  "BUY:XRN:2026-12-04": "2026-12-04"
+  "BUY:XRN:2026-12-04": "2026-12-04",
+  "BUY:TMS:2026-12-03": "2026-12-07"
  },
  "analyse": {
-  "markt": [],
-  "ticker": {},
+  "markt": [
+   {
+    "titel": "Braemar Hotels stock jumps on 2027 dividend plan, $20M buyback",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/braemar-hotels-stock-jumps-2027-222719026.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "BHR",
+      "richtung": "positiv",
+      "staerke": 3,
+      "grund": "Aktienrückkauf oder höhere Dividende, starker Anstieg"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Aktienrückkauf oder höhere Dividende, starker Anstieg."
+   },
+   {
+    "titel": "Adeia Announces $150 Million Increase to Share Repurchase Authorization",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/adeia-announces-150-million-increase-130500212.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "ADEA",
+      "richtung": "positiv",
+      "staerke": 2,
+      "grund": "Aktienrückkauf oder höhere Dividende"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Aktienrückkauf oder höhere Dividende."
+   },
+   {
+    "titel": "Braemar Hotels & Resorts Announces 2027 Common Stock Dividend Policy and $20 Million Share Repurchase Program",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/braemar-hotels-resorts-announces-2027-213000134.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "BHR",
+      "richtung": "positiv",
+      "staerke": 2,
+      "grund": "Aktienrückkauf oder höhere Dividende"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Aktienrückkauf oder höhere Dividende."
+   },
+   {
+    "titel": "Five9 AI Revenue Jumps 91% as Level AI Deal Expands Its Reach",
+    "link": "https://www.marketbeat.com/instant-alerts/event-five9-ai-revenue-jumps-91-as-level-ai-deal-expands-its-reach-2026-11-23/?utm_source=yahoofinance&utm_medium=yahoofinance&.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "FIVN",
+      "richtung": "positiv",
+      "staerke": 2,
+      "grund": "starker Anstieg"
+     }
+    ],
+    "zusammenfassung": "Erkannt: starker Anstieg."
+   },
+   {
+    "titel": "Galaxy Digital (GLXY) Suffers Another Blow as Stock Crashes to All-Time Low. Here’s Why",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/galaxy-digital-glxy-suffers-another-013916916.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "GLXY",
+      "richtung": "negativ",
+      "staerke": 2,
+      "grund": "starker Rückgang"
+     }
+    ],
+    "zusammenfassung": "Erkannt: starker Rückgang."
+   },
+   {
+    "titel": "Can Remitly (RELY) Profit Surge Outrun Slowing Growth?",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/remitly-rely-profit-surge-outrun-010321150.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "RELY",
+      "richtung": "positiv",
+      "staerke": 2,
+      "grund": "starker Anstieg"
+     }
+    ],
+    "zusammenfassung": "Erkannt: starker Anstieg."
+   },
+   {
+    "titel": "What Remitly Global (RELY)'s 2026 Earnings Upgrade Means For Shareholders",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/remitly-global-rely-2026-earnings-041008573.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "RELY",
+      "richtung": "positiv",
+      "staerke": 2,
+      "grund": "Hochstufung"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Hochstufung."
+   },
+   {
+    "titel": "Adeia shares climb as board adds $150 million to stock repurchase program",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/adeia-shares-climb-board-adds-135711577.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "ADEA",
+      "richtung": "positiv",
+      "staerke": 1,
+      "grund": "Anstieg"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Anstieg."
+   }
+  ],
+  "ticker": {
+   "ADEA": {
+    "stimmung": "positiv",
+    "grund": "Aktienrückkauf oder höhere Dividende: „Adeia Announces $150 Million Increase to Share Repurchase Authorization“"
+   },
+   "APLD": {
+    "stimmung": "neutral",
+    "grund": "Warnung oder Verzögerung: „Applied Digital Is “Existentially Tied” to CoreWeave, Warns Ed Zitron. It Needs $10 Billion for the Meta Build“"
+   },
+   "BHR": {
+    "stimmung": "positiv",
+    "grund": "Aktienrückkauf oder höhere Dividende, starker Anstieg: „Braemar Hotels stock jumps on 2027 dividend plan, $20M buyback“"
+   },
+   "FIVN": {
+    "stimmung": "neutral",
+    "grund": "starker Anstieg: „Five9 AI Revenue Jumps 91% as Level AI Deal Expands Its Reach“"
+   },
+   "GLXY": {
+    "stimmung": "neutral",
+    "grund": "starker Rückgang: „Galaxy Digital (GLXY) Suffers Another Blow as Stock Crashes to All-Time Low. Here’s Why“"
+   },
+   "RELY": {
+    "stimmung": "positiv",
+    "grund": "starker Anstieg: „Can Remitly (RELY) Profit Surge Outrun Slowing Growth?“"
+   }
+  },
   "quelle": "stichwort"
  },
- "analyse_hash": "729f80ea1a9f660cbeb2861eb546fd5f76250396",
+ "analyse_hash": "5f7811a81a21fce057c8c45bf69b477c90a64e77",
  "zahlen": {
   "tag": "2026-12-07",
   "termine": {
