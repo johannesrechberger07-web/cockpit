@@ -25,7 +25,8 @@
   "BUY:XRN:2026-12-04": "2026-12-04",
   "BUY:TMS:2026-12-03": "2026-12-07",
   "BUY:TMC:2026-12-04": "2026-12-07",
-  "BUY:GLXY:2026-12-07": "2026-12-08"
+  "BUY:GLXY:2026-12-07": "2026-12-08",
+  "BUY:GLXY:2026-12-08": "2026-12-08"
  },
  "analyse": {
   "markt": [
@@ -48,19 +49,6 @@
     "aktien": [
      {
       "ticker": "ADEA",
-      "richtung": "positiv",
-      "staerke": 2,
-      "grund": "Aktienrückkauf oder höhere Dividende"
-     }
-    ],
-    "zusammenfassung": "Erkannt: Aktienrückkauf oder höhere Dividende."
-   },
-   {
-    "titel": "Braemar Hotels & Resorts Announces 2027 Common Stock Dividend Policy and $20 Million Share Repurchase Program",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/braemar-hotels-resorts-announces-2027-213000134.html?.tsrc=rss",
-    "aktien": [
-     {
-      "ticker": "BHR",
       "richtung": "positiv",
       "staerke": 2,
       "grund": "Aktienrückkauf oder höhere Dividende"
@@ -132,6 +120,19 @@
      }
     ],
     "zusammenfassung": "Erkannt: Rückgang."
+   },
+   {
+    "titel": "Remitly Stock Rises After CEO Buys Over $1 Million in Shares",
+    "link": "https://finance.yahoo.com/m/d175b001-dd66-3aa5-b2bc-d304cec6a801/remitly-stock-rises-after-ceo.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "RELY",
+      "richtung": "positiv",
+      "staerke": 1,
+      "grund": "Anstieg"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Anstieg."
    }
   ],
   "ticker": {
@@ -162,7 +163,7 @@
   },
   "quelle": "stichwort"
  },
- "analyse_hash": "4a32e764453ed55d0375aaacc9b54356074266b7",
+ "analyse_hash": "0834e8a522542a167cc7ced1a879ca67047614f8",
  "zahlen": {
   "tag": "2026-12-08",
   "termine": {
