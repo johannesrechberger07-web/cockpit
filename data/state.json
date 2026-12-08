@@ -108,6 +108,19 @@
     "zusammenfassung": "Erkannt: Anstieg."
    },
    {
+    "titel": "Applied Digital Halved in 3 Months: This Pro’s Recently Revised Target Predicts 400%+ Gains",
+    "link": "https://247wallst.com/investing/2026/12/08/applied-digital-halved-in-3-months-this-pros-recently-revised-target-predicts-400-gains/?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "APLD",
+      "richtung": "positiv",
+      "staerke": 1,
+      "grund": "Anstieg"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Anstieg."
+   },
+   {
     "titel": "Bitmine Adds 8,623 ETH as Tom Lee Ties Crypto’s Drop to Big Tech’s Joint Post-Quantum Statement",
     "link": "https://unchainedcrypto.com/bitmine-adds-8623-eth-as-tom-lee-ties-cryptos-drop-to-big-techs-joint-post-quantum-statement/?.tsrc=rss",
     "aktien": [
@@ -119,25 +132,16 @@
      }
     ],
     "zusammenfassung": "Erkannt: Rückgang."
-   },
-   {
-    "titel": "Remitly Stock Rises After CEO Buys Over $1 Million in Shares",
-    "link": "https://finance.yahoo.com/m/d175b001-dd66-3aa5-b2bc-d304cec6a801/remitly-stock-rises-after-ceo.html?.tsrc=rss",
-    "aktien": [
-     {
-      "ticker": "RELY",
-      "richtung": "positiv",
-      "staerke": 1,
-      "grund": "Anstieg"
-     }
-    ],
-    "zusammenfassung": "Erkannt: Anstieg."
    }
   ],
   "ticker": {
    "ADEA": {
     "stimmung": "positiv",
     "grund": "Aktienrückkauf oder höhere Dividende: „Adeia Announces $150 Million Increase to Share Repurchase Authorization“"
+   },
+   "APLD": {
+    "stimmung": "neutral",
+    "grund": "Anstieg: „Applied Digital Halved in 3 Months: This Pro’s Recently Revised Target Predicts 400%+ Gains“"
    },
    "BHR": {
     "stimmung": "positiv",
@@ -158,7 +162,7 @@
   },
   "quelle": "stichwort"
  },
- "analyse_hash": "e3c8e1761390846b8ae446fc51eec6f50120b0d9",
+ "analyse_hash": "c9a1daaf347529084679404c09b37ec45321d1cf",
  "zahlen": {
   "tag": "2026-12-08",
   "termine": {
