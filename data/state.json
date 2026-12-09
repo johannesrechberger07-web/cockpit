@@ -84,19 +84,6 @@
     "zusammenfassung": "Erkannt: Rückgang."
    },
    {
-    "titel": "Applied Digital Halved in 3 Months: This Pro’s Recently Revised Target Predicts 400%+ Gains",
-    "link": "https://247wallst.com/investing/2026/12/08/applied-digital-halved-in-3-months-this-pros-recently-revised-target-predicts-400-gains/?.tsrc=rss",
-    "aktien": [
-     {
-      "ticker": "APLD",
-      "richtung": "positiv",
-      "staerke": 1,
-      "grund": "Anstieg"
-     }
-    ],
-    "zusammenfassung": "Erkannt: Anstieg."
-   },
-   {
     "titel": "Brookdale Senior Living stock falls after November occupancy disappoints",
     "link": "https://finance.yahoo.com/markets/stocks/articles/brookdale-senior-living-stock-falls-230029855.html?.tsrc=rss",
     "aktien": [
@@ -160,7 +147,7 @@
   },
   "quelle": "stichwort"
  },
- "analyse_hash": "4c9f29895dcd65439da5af9d5e38312729b27972",
+ "analyse_hash": "190c541ae588933451f32094ebb89f0f54cab9ed",
  "zahlen": {
   "tag": "2026-12-09",
   "termine": {
