@@ -27,7 +27,8 @@
   "BUY:TMC:2026-12-04": "2026-12-07",
   "BUY:GLXY:2026-12-07": "2026-12-08",
   "BUY:GLXY:2026-12-08": "2026-12-08",
-  "BUY:TMS:2026-12-04": "2026-12-09"
+  "BUY:TMS:2026-12-04": "2026-12-09",
+  "BUY:DEI:2026-12-08": "2026-12-09"
  },
  "analyse": {
   "markt": [
@@ -147,7 +148,7 @@
   },
   "quelle": "stichwort"
  },
- "analyse_hash": "e1c1f23eef66c82f1b05ea6d9b0e8addabeafbcf",
+ "analyse_hash": "3b9d111d6bab1e3970cc5fddb372bf6cab64bc6d",
  "zahlen": {
   "tag": "2026-12-09",
   "termine": {
