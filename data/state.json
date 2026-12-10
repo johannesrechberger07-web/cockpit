@@ -30,7 +30,8 @@
   "BUY:TMS:2026-12-04": "2026-12-09",
   "BUY:DEI:2026-12-08": "2026-12-09",
   "BUY:REI:2026-12-09": "2026-12-10",
-  "BUY:CTRN:2026-12-07": "2026-12-10"
+  "BUY:CTRN:2026-12-07": "2026-12-10",
+  "BUY:CLF:2026-12-10": "2026-12-10"
  },
  "analyse": {
   "markt": [
@@ -74,6 +75,19 @@
     "zusammenfassung": "Erkannt: Anstieg."
    },
    {
+    "titel": "Brookdale Senior's November 2026 Occupancy Rises 80 Bps to 83.3%",
+    "link": "https://finance.yahoo.com/healthcare/articles/brookdale-seniors-november-2026-occupancy-144500435.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "BKD",
+      "richtung": "positiv",
+      "staerke": 1,
+      "grund": "Anstieg"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Anstieg."
+   },
+   {
     "titel": "Brookdale Senior Living stock falls after November occupancy disappoints",
     "link": "https://finance.yahoo.com/markets/stocks/articles/brookdale-senior-living-stock-falls-230029855.html?.tsrc=rss",
     "aktien": [
@@ -107,7 +121,7 @@
    },
    "BKD": {
     "stimmung": "neutral",
-    "grund": "Rückgang: „Brookdale Senior Living stock falls after November occupancy disappoints“"
+    "grund": "Anstieg: „Brookdale Senior's November 2026 Occupancy Rises 80 Bps to 83.3%“"
    },
    "BMNR": {
     "stimmung": "neutral",
@@ -120,7 +134,7 @@
   },
   "quelle": "stichwort"
  },
- "analyse_hash": "25b9669cb26076176b6a82732ef34140ffe22e41",
+ "analyse_hash": "a9f7c49a6ef7c08e08904bcb32fc996b56083074",
  "zahlen": {
   "tag": "2026-12-10",
   "termine": {
