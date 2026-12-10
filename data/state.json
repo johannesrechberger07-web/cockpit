@@ -34,107 +34,11 @@
   "BUY:CLF:2026-12-10": "2026-12-10"
  },
  "analyse": {
-  "markt": [
-   {
-    "titel": "Adeia Announces $150 Million Increase to Share Repurchase Authorization",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/adeia-announces-150-million-increase-130500212.html?.tsrc=rss",
-    "aktien": [
-     {
-      "ticker": "ADEA",
-      "richtung": "positiv",
-      "staerke": 2,
-      "grund": "Aktienrückkauf oder höhere Dividende"
-     }
-    ],
-    "zusammenfassung": "Erkannt: Aktienrückkauf oder höhere Dividende."
-   },
-   {
-    "titel": "Can Remitly (RELY) Profit Surge Outrun Slowing Growth?",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/remitly-rely-profit-surge-outrun-010321150.html?.tsrc=rss",
-    "aktien": [
-     {
-      "ticker": "RELY",
-      "richtung": "positiv",
-      "staerke": 2,
-      "grund": "starker Anstieg"
-     }
-    ],
-    "zusammenfassung": "Erkannt: starker Anstieg."
-   },
-   {
-    "titel": "Adeia shares climb as board adds $150 million to stock repurchase program",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/adeia-shares-climb-board-adds-135711577.html?.tsrc=rss",
-    "aktien": [
-     {
-      "ticker": "ADEA",
-      "richtung": "positiv",
-      "staerke": 1,
-      "grund": "Anstieg"
-     }
-    ],
-    "zusammenfassung": "Erkannt: Anstieg."
-   },
-   {
-    "titel": "Brookdale Senior's November 2026 Occupancy Rises 80 Bps to 83.3%",
-    "link": "https://finance.yahoo.com/healthcare/articles/brookdale-seniors-november-2026-occupancy-144500435.html?.tsrc=rss",
-    "aktien": [
-     {
-      "ticker": "BKD",
-      "richtung": "positiv",
-      "staerke": 1,
-      "grund": "Anstieg"
-     }
-    ],
-    "zusammenfassung": "Erkannt: Anstieg."
-   },
-   {
-    "titel": "Brookdale Senior Living stock falls after November occupancy disappoints",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/brookdale-senior-living-stock-falls-230029855.html?.tsrc=rss",
-    "aktien": [
-     {
-      "ticker": "BKD",
-      "richtung": "negativ",
-      "staerke": 1,
-      "grund": "Rückgang"
-     }
-    ],
-    "zusammenfassung": "Erkannt: Rückgang."
-   },
-   {
-    "titel": "Bitmine Adds 8,623 ETH as Tom Lee Ties Crypto’s Drop to Big Tech’s Joint Post-Quantum Statement",
-    "link": "https://unchainedcrypto.com/bitmine-adds-8623-eth-as-tom-lee-ties-cryptos-drop-to-big-techs-joint-post-quantum-statement/?.tsrc=rss",
-    "aktien": [
-     {
-      "ticker": "BMNR",
-      "richtung": "negativ",
-      "staerke": 1,
-      "grund": "Rückgang"
-     }
-    ],
-    "zusammenfassung": "Erkannt: Rückgang."
-   }
-  ],
-  "ticker": {
-   "ADEA": {
-    "stimmung": "positiv",
-    "grund": "Aktienrückkauf oder höhere Dividende: „Adeia Announces $150 Million Increase to Share Repurchase Authorization“"
-   },
-   "BKD": {
-    "stimmung": "neutral",
-    "grund": "Anstieg: „Brookdale Senior's November 2026 Occupancy Rises 80 Bps to 83.3%“"
-   },
-   "BMNR": {
-    "stimmung": "neutral",
-    "grund": "Rückgang: „Bitmine Adds 8,623 ETH as Tom Lee Ties Crypto’s Drop to Big Tech’s Joint Post-Quantum Statement“"
-   },
-   "RELY": {
-    "stimmung": "positiv",
-    "grund": "starker Anstieg: „Can Remitly (RELY) Profit Surge Outrun Slowing Growth?“"
-   }
-  },
+  "markt": [],
+  "ticker": {},
   "quelle": "stichwort"
  },
- "analyse_hash": "a9f7c49a6ef7c08e08904bcb32fc996b56083074",
+ "analyse_hash": "3ab41b972cc33285a11e2b637a17c060b120d104",
  "zahlen": {
   "tag": "2026-12-10",
   "termine": {
