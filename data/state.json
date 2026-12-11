@@ -31,14 +31,158 @@
   "BUY:DEI:2026-12-08": "2026-12-09",
   "BUY:REI:2026-12-09": "2026-12-10",
   "BUY:CTRN:2026-12-07": "2026-12-10",
-  "BUY:CLF:2026-12-10": "2026-12-10"
+  "BUY:CLF:2026-12-10": "2026-12-10",
+  "BUY:BKV:2026-12-09": "2026-12-11",
+  "BUY:MTDR:2026-12-09": "2026-12-11"
  },
  "analyse": {
-  "markt": [],
-  "ticker": {},
+  "markt": [
+   {
+    "titel": "Adeia Announces $150 Million Increase to Share Repurchase Authorization",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/adeia-announces-150-million-increase-130500212.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "ADEA",
+      "richtung": "positiv",
+      "staerke": 2,
+      "grund": "Aktienrückkauf oder höhere Dividende"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Aktienrückkauf oder höhere Dividende."
+   },
+   {
+    "titel": "BKV Corp. (BKV) Shares Sink to an All-Time Low. What’s Going On?",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/bkv-corp-bkv-shares-sink-021439153.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "BKV",
+      "richtung": "negativ",
+      "staerke": 2,
+      "grund": "starker Rückgang"
+     }
+    ],
+    "zusammenfassung": "Erkannt: starker Rückgang."
+   },
+   {
+    "titel": "How Share Buyback Plan At Byline Bancorp (BY) Has Changed Its Investment Story",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/share-buyback-plan-byline-bancorp-071259093.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "BY",
+      "richtung": "positiv",
+      "staerke": 2,
+      "grund": "Aktienrückkauf oder höhere Dividende"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Aktienrückkauf oder höhere Dividende."
+   },
+   {
+    "titel": "Can Remitly (RELY) Profit Surge Outrun Slowing Growth?",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/remitly-rely-profit-surge-outrun-010321150.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "RELY",
+      "richtung": "positiv",
+      "staerke": 2,
+      "grund": "starker Anstieg"
+     }
+    ],
+    "zusammenfassung": "Erkannt: starker Anstieg."
+   },
+   {
+    "titel": "Uranium Energy (UEC) Plunges 16%. These Figures Spooked Investors",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/uranium-energy-uec-plunges-16-025153840.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "UEC",
+      "richtung": "negativ",
+      "staerke": 2,
+      "grund": "starker Rückgang"
+     }
+    ],
+    "zusammenfassung": "Erkannt: starker Rückgang."
+   },
+   {
+    "titel": "Adeia shares climb as board adds $150 million to stock repurchase program",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/adeia-shares-climb-board-adds-135711577.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "ADEA",
+      "richtung": "positiv",
+      "staerke": 1,
+      "grund": "Anstieg"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Anstieg."
+   },
+   {
+    "titel": "Applied Digital Slides 6% and Is Down 32% in a Week Despite a New $1 Billion AI Data Center Lease as Debt Worries Weigh on the Stock",
+    "link": "https://247wallst.com/investing/2026/12/11/applied-digital-slides-6-and-is-down-32-in-a-week-despite-a-new-1-billion-ai-data-center-lease-as-debt-worries-weigh-on-the-stock/?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "APLD",
+      "richtung": "negativ",
+      "staerke": 1,
+      "grund": "Rückgang"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Rückgang."
+   },
+   {
+    "titel": "Brookdale Senior's November 2026 Occupancy Rises 80 Bps to 83.3%",
+    "link": "https://finance.yahoo.com/healthcare/articles/brookdale-seniors-november-2026-occupancy-144500435.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "BKD",
+      "richtung": "positiv",
+      "staerke": 1,
+      "grund": "Anstieg"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Anstieg."
+   }
+  ],
+  "ticker": {
+   "ADEA": {
+    "stimmung": "positiv",
+    "grund": "Aktienrückkauf oder höhere Dividende: „Adeia Announces $150 Million Increase to Share Repurchase Authorization“"
+   },
+   "APLD": {
+    "stimmung": "neutral",
+    "grund": "Rückgang: „Applied Digital Slides 6% and Is Down 32% in a Week Despite a New $1 Billion AI Data Center Lease as Debt Worries Weigh on the Stock“"
+   },
+   "BKD": {
+    "stimmung": "neutral",
+    "grund": "Anstieg: „Brookdale Senior's November 2026 Occupancy Rises 80 Bps to 83.3%“"
+   },
+   "BKV": {
+    "stimmung": "neutral",
+    "grund": "starker Rückgang: „BKV Corp. (BKV) Shares Sink to an All-Time Low. What’s Going On?“"
+   },
+   "BMNR": {
+    "stimmung": "neutral",
+    "grund": "Rückgang: „Bitmine Adds 8,623 ETH as Tom Lee Ties Crypto’s Drop to Big Tech’s Joint Post-Quantum Statement“"
+   },
+   "BY": {
+    "stimmung": "positiv",
+    "grund": "Aktienrückkauf oder höhere Dividende: „How Share Buyback Plan At Byline Bancorp (BY) Has Changed Its Investment Story“"
+   },
+   "CLF": {
+    "stimmung": "neutral",
+    "grund": "Rückgang: „Cleveland-Cliffs’ CEO and His Son Both Bought the Dip“"
+   },
+   "RELY": {
+    "stimmung": "positiv",
+    "grund": "starker Anstieg: „Can Remitly (RELY) Profit Surge Outrun Slowing Growth?“"
+   },
+   "UEC": {
+    "stimmung": "neutral",
+    "grund": "starker Rückgang: „Uranium Energy (UEC) Plunges 16%. These Figures Spooked Investors“"
+   }
+  },
   "quelle": "stichwort"
  },
- "analyse_hash": "2cf11e45335eb48c62d4e7d7b3eed4b3fc84550f",
+ "analyse_hash": "595aa9f2feb6e26628c1ca519e931451a47430ff",
  "zahlen": {
   "tag": "2026-12-11",
   "termine": {
