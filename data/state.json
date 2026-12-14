@@ -131,11 +131,11 @@
     "zusammenfassung": "Erkannt: Rückgang."
    },
    {
-    "titel": "Bitmine Adds 8,623 ETH as Tom Lee Ties Crypto’s Drop to Big Tech’s Joint Post-Quantum Statement",
-    "link": "https://unchainedcrypto.com/bitmine-adds-8623-eth-as-tom-lee-ties-cryptos-drop-to-big-techs-joint-post-quantum-statement/?.tsrc=rss",
+    "titel": "Cleveland-Cliffs’ CEO and His Son Both Bought the Dip",
+    "link": "https://247wallst.com/investing/2026/12/11/cleveland-cliffs-ceo-and-his-son-both-bought-the-dip/?.tsrc=rss",
     "aktien": [
      {
-      "ticker": "BMNR",
+      "ticker": "CLF",
       "richtung": "negativ",
       "staerke": 1,
       "grund": "Rückgang"
@@ -157,10 +157,6 @@
     "stimmung": "neutral",
     "grund": "starker Rückgang: „BKV Corp. (BKV) Shares Sink to an All-Time Low. What’s Going On?“"
    },
-   "BMNR": {
-    "stimmung": "neutral",
-    "grund": "Rückgang: „Bitmine Adds 8,623 ETH as Tom Lee Ties Crypto’s Drop to Big Tech’s Joint Post-Quantum Statement“"
-   },
    "BY": {
     "stimmung": "positiv",
     "grund": "Aktienrückkauf oder höhere Dividende: „How Share Buyback Plan At Byline Bancorp (BY) Has Changed Its Investment Story“"
@@ -176,7 +172,7 @@
   },
   "quelle": "stichwort"
  },
- "analyse_hash": "10880b0c9a79d4648439fcf079c015c171591767",
+ "analyse_hash": "429a4d8da590635aa675e44f40a7da30c8eba366",
  "zahlen": {
   "tag": "2026-12-14",
   "termine": {
