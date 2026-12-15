@@ -40,81 +40,11 @@
   "BUY:FRME:2026-12-11": "2026-12-15"
  },
  "analyse": {
-  "markt": [
-   {
-    "titel": "BKV Corp. (BKV) Shares Sink to an All-Time Low. What’s Going On?",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/bkv-corp-bkv-shares-sink-021439153.html?.tsrc=rss",
-    "aktien": [
-     {
-      "ticker": "BKV",
-      "richtung": "negativ",
-      "staerke": 2,
-      "grund": "starker Rückgang"
-     }
-    ],
-    "zusammenfassung": "Erkannt: starker Rückgang."
-   },
-   {
-    "titel": "How Share Buyback Plan At Byline Bancorp (BY) Has Changed Its Investment Story",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/share-buyback-plan-byline-bancorp-071259093.html?.tsrc=rss",
-    "aktien": [
-     {
-      "ticker": "BY",
-      "richtung": "positiv",
-      "staerke": 2,
-      "grund": "Aktienrückkauf oder höhere Dividende"
-     }
-    ],
-    "zusammenfassung": "Erkannt: Aktienrückkauf oder höhere Dividende."
-   },
-   {
-    "titel": "Uranium Energy (UEC) Plunges 16%. These Figures Spooked Investors",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/uranium-energy-uec-plunges-16-025153840.html?.tsrc=rss",
-    "aktien": [
-     {
-      "ticker": "UEC",
-      "richtung": "negativ",
-      "staerke": 2,
-      "grund": "starker Rückgang"
-     }
-    ],
-    "zusammenfassung": "Erkannt: starker Rückgang."
-   },
-   {
-    "titel": "Cleveland-Cliffs’ CEO and His Son Both Bought the Dip",
-    "link": "https://247wallst.com/investing/2026/12/11/cleveland-cliffs-ceo-and-his-son-both-bought-the-dip/?.tsrc=rss",
-    "aktien": [
-     {
-      "ticker": "CLF",
-      "richtung": "negativ",
-      "staerke": 1,
-      "grund": "Rückgang"
-     }
-    ],
-    "zusammenfassung": "Erkannt: Rückgang."
-   }
-  ],
-  "ticker": {
-   "BKV": {
-    "stimmung": "neutral",
-    "grund": "starker Rückgang: „BKV Corp. (BKV) Shares Sink to an All-Time Low. What’s Going On?“"
-   },
-   "BY": {
-    "stimmung": "positiv",
-    "grund": "Aktienrückkauf oder höhere Dividende: „How Share Buyback Plan At Byline Bancorp (BY) Has Changed Its Investment Story“"
-   },
-   "CLF": {
-    "stimmung": "neutral",
-    "grund": "Rückgang: „Cleveland-Cliffs’ CEO and His Son Both Bought the Dip“"
-   },
-   "UEC": {
-    "stimmung": "neutral",
-    "grund": "starker Rückgang: „Uranium Energy (UEC) Plunges 16%. These Figures Spooked Investors“"
-   }
-  },
+  "markt": [],
+  "ticker": {},
   "quelle": "stichwort"
  },
- "analyse_hash": "12fda125a2aa4eb1c412a9fce95c74967fa4a7ca",
+ "analyse_hash": "742d2a5fcb719bf56549ddd4c9a1ca30399ff6fa",
  "zahlen": {
   "tag": "2026-12-15",
   "termine": {
