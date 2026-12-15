@@ -37,14 +37,102 @@
   "BUY:UEC:2026-12-11": "2026-12-11",
   "BUY:MTDR:2026-12-10": "2026-12-14",
   "BUY:MTDR:2026-12-11": "2026-12-15",
-  "BUY:FRME:2026-12-11": "2026-12-15"
+  "BUY:FRME:2026-12-11": "2026-12-15",
+  "BUY:MTDR:2026-12-14": "2026-12-15"
  },
  "analyse": {
-  "markt": [],
-  "ticker": {},
+  "markt": [
+   {
+    "titel": "BKV Corp. (BKV) Shares Sink to an All-Time Low. What’s Going On?",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/bkv-corp-bkv-shares-sink-021439153.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "BKV",
+      "richtung": "negativ",
+      "staerke": 2,
+      "grund": "starker Rückgang"
+     }
+    ],
+    "zusammenfassung": "Erkannt: starker Rückgang."
+   },
+   {
+    "titel": "How Share Buyback Plan At Byline Bancorp (BY) Has Changed Its Investment Story",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/share-buyback-plan-byline-bancorp-071259093.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "BY",
+      "richtung": "positiv",
+      "staerke": 2,
+      "grund": "Aktienrückkauf oder höhere Dividende"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Aktienrückkauf oder höhere Dividende."
+   },
+   {
+    "titel": "Uranium Energy (UEC) Plunges 16%. These Figures Spooked Investors",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/uranium-energy-uec-plunges-16-025153840.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "UEC",
+      "richtung": "negativ",
+      "staerke": 2,
+      "grund": "starker Rückgang"
+     }
+    ],
+    "zusammenfassung": "Erkannt: starker Rückgang."
+   },
+   {
+    "titel": "CrossAmerica Partners stock falls after 24% distribution cut",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/crossamerica-partners-stock-falls-24-224536310.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "CAPL",
+      "richtung": "negativ",
+      "staerke": 1,
+      "grund": "Rückgang"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Rückgang."
+   },
+   {
+    "titel": "Cleveland-Cliffs’ CEO and His Son Both Bought the Dip",
+    "link": "https://247wallst.com/investing/2026/12/11/cleveland-cliffs-ceo-and-his-son-both-bought-the-dip/?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "CLF",
+      "richtung": "negativ",
+      "staerke": 1,
+      "grund": "Rückgang"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Rückgang."
+   }
+  ],
+  "ticker": {
+   "BKV": {
+    "stimmung": "neutral",
+    "grund": "starker Rückgang: „BKV Corp. (BKV) Shares Sink to an All-Time Low. What’s Going On?“"
+   },
+   "BY": {
+    "stimmung": "positiv",
+    "grund": "Aktienrückkauf oder höhere Dividende: „How Share Buyback Plan At Byline Bancorp (BY) Has Changed Its Investment Story“"
+   },
+   "CAPL": {
+    "stimmung": "neutral",
+    "grund": "Rückgang: „CrossAmerica Partners stock falls after 24% distribution cut“"
+   },
+   "CLF": {
+    "stimmung": "neutral",
+    "grund": "Rückgang: „Cleveland-Cliffs’ CEO and His Son Both Bought the Dip“"
+   },
+   "UEC": {
+    "stimmung": "neutral",
+    "grund": "starker Rückgang: „Uranium Energy (UEC) Plunges 16%. These Figures Spooked Investors“"
+   }
+  },
   "quelle": "stichwort"
  },
- "analyse_hash": "742d2a5fcb719bf56549ddd4c9a1ca30399ff6fa",
+ "analyse_hash": "b68644b08224ca6511cb06c77cc2d52b563d9096",
  "zahlen": {
   "tag": "2026-12-15",
   "termine": {
