@@ -40,7 +40,8 @@
   "BUY:FRME:2026-12-11": "2026-12-15",
   "BUY:MTDR:2026-12-14": "2026-12-15",
   "BUY:CLF:2026-12-15": "2026-12-16",
-  "BUY:LFMD:2026-12-15": "2026-12-16"
+  "BUY:LFMD:2026-12-15": "2026-12-16",
+  "BUY:FISI:2026-12-16": "2026-12-16"
  },
  "analyse": {
   "markt": [
@@ -177,7 +178,7 @@
   },
   "quelle": "stichwort"
  },
- "analyse_hash": "ff091b906fd9fc19cd8afd6bf828d31d6db63c3a",
+ "analyse_hash": "a88ebdea71991fd7d58a977011cc33afd5802c49",
  "zahlen": {
   "tag": "2026-12-16",
   "termine": {
