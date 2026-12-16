@@ -58,6 +58,19 @@
     "zusammenfassung": "Erkannt: Neue Aktien (Verwässerung), Rückgang."
    },
    {
+    "titel": "Eric Trump Loses Nearly 80% Of His Net Worth In 15 Months As American Bitcoin Plummets",
+    "link": "https://247wallst.com/investing/2026/12/15/eric-trump-loses-nearly-80-of-his-net-worth-in-15-months-as-american-bitcoin-plummets/?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "ABTC",
+      "richtung": "negativ",
+      "staerke": 2,
+      "grund": "starker Rückgang"
+     }
+    ],
+    "zusammenfassung": "Erkannt: starker Rückgang."
+   },
+   {
     "titel": "How Share Buyback Plan At Byline Bancorp (BY) Has Changed Its Investment Story",
     "link": "https://finance.yahoo.com/markets/stocks/articles/share-buyback-plan-byline-bancorp-071259093.html?.tsrc=rss",
     "aktien": [
@@ -134,22 +147,13 @@
      }
     ],
     "zusammenfassung": "Erkannt: starker Rückgang."
-   },
-   {
-    "titel": "CrossAmerica Partners stock falls after 24% distribution cut",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/crossamerica-partners-stock-falls-24-224536310.html?.tsrc=rss",
-    "aktien": [
-     {
-      "ticker": "CAPL",
-      "richtung": "negativ",
-      "staerke": 1,
-      "grund": "Rückgang"
-     }
-    ],
-    "zusammenfassung": "Erkannt: Rückgang."
    }
   ],
   "ticker": {
+   "ABTC": {
+    "stimmung": "neutral",
+    "grund": "starker Rückgang: „Eric Trump Loses Nearly 80% Of His Net Worth In 15 Months As American Bitcoin Plummets“"
+   },
    "BY": {
     "stimmung": "positiv",
     "grund": "Aktienrückkauf oder höhere Dividende: „How Share Buyback Plan At Byline Bancorp (BY) Has Changed Its Investment Story“"
@@ -173,7 +177,7 @@
   },
   "quelle": "stichwort"
  },
- "analyse_hash": "31ed33498fda90610dec843f533e83cb87099e1d",
+ "analyse_hash": "ff091b906fd9fc19cd8afd6bf828d31d6db63c3a",
  "zahlen": {
   "tag": "2026-12-16",
   "termine": {
