@@ -38,14 +38,141 @@
   "BUY:MTDR:2026-12-10": "2026-12-14",
   "BUY:MTDR:2026-12-11": "2026-12-15",
   "BUY:FRME:2026-12-11": "2026-12-15",
-  "BUY:MTDR:2026-12-14": "2026-12-15"
+  "BUY:MTDR:2026-12-14": "2026-12-15",
+  "BUY:CLF:2026-12-15": "2026-12-16"
  },
  "analyse": {
-  "markt": [],
-  "ticker": {},
+  "markt": [
+   {
+    "titel": "ProKidney stock falls after dual share offering announcement",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/prokidney-stock-falls-dual-share-223111910.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "PROK",
+      "richtung": "negativ",
+      "staerke": 2,
+      "grund": "Neue Aktien (Verwässerung), Rückgang"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Neue Aktien (Verwässerung), Rückgang."
+   },
+   {
+    "titel": "How Share Buyback Plan At Byline Bancorp (BY) Has Changed Its Investment Story",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/share-buyback-plan-byline-bancorp-071259093.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "BY",
+      "richtung": "positiv",
+      "staerke": 2,
+      "grund": "Aktienrückkauf oder höhere Dividende"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Aktienrückkauf oder höhere Dividende."
+   },
+   {
+    "titel": "ProKidney Announces the Closing of $105 Million Underwritten Public Offering of Class A Common Stock and Concurrent Registered Direct Offering",
+    "link": "https://finance.yahoo.com/healthcare/articles/prokidney-announces-closing-105-million-210500804.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "PROK",
+      "richtung": "negativ",
+      "staerke": 2,
+      "grund": "Neue Aktien (Verwässerung)"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Neue Aktien (Verwässerung)."
+   },
+   {
+    "titel": "ProKidney Announces Pricing of $105 Million Underwritten Public Offering of Class A Common Stock and Concurrent Registered Direct Offering",
+    "link": "https://finance.yahoo.com/healthcare/articles/prokidney-announces-pricing-105-million-031000355.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "PROK",
+      "richtung": "negativ",
+      "staerke": 2,
+      "grund": "Neue Aktien (Verwässerung)"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Neue Aktien (Verwässerung)."
+   },
+   {
+    "titel": "ProKidney Announces Proposed Public Offering of Class A Common Stock and Concurrent Registered Direct Offering",
+    "link": "https://finance.yahoo.com/healthcare/articles/prokidney-announces-proposed-public-offering-210100298.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "PROK",
+      "richtung": "negativ",
+      "staerke": 2,
+      "grund": "Neue Aktien (Verwässerung)"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Neue Aktien (Verwässerung)."
+   },
+   {
+    "titel": "Uranium Energy (UEC) Plunges 16%. These Figures Spooked Investors",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/uranium-energy-uec-plunges-16-025153840.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "UEC",
+      "richtung": "negativ",
+      "staerke": 2,
+      "grund": "starker Rückgang"
+     }
+    ],
+    "zusammenfassung": "Erkannt: starker Rückgang."
+   },
+   {
+    "titel": "CrossAmerica Partners stock falls after 24% distribution cut",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/crossamerica-partners-stock-falls-24-224536310.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "CAPL",
+      "richtung": "negativ",
+      "staerke": 1,
+      "grund": "Rückgang"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Rückgang."
+   },
+   {
+    "titel": "Cleveland-Cliffs’ CEO and His Son Both Bought the Dip",
+    "link": "https://247wallst.com/investing/2026/12/11/cleveland-cliffs-ceo-and-his-son-both-bought-the-dip/?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "CLF",
+      "richtung": "negativ",
+      "staerke": 1,
+      "grund": "Rückgang"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Rückgang."
+   }
+  ],
+  "ticker": {
+   "BY": {
+    "stimmung": "positiv",
+    "grund": "Aktienrückkauf oder höhere Dividende: „How Share Buyback Plan At Byline Bancorp (BY) Has Changed Its Investment Story“"
+   },
+   "CAPL": {
+    "stimmung": "neutral",
+    "grund": "Rückgang: „CrossAmerica Partners stock falls after 24% distribution cut“"
+   },
+   "CLF": {
+    "stimmung": "neutral",
+    "grund": "Rückgang: „Cleveland-Cliffs’ CEO and His Son Both Bought the Dip“"
+   },
+   "PROK": {
+    "stimmung": "neutral",
+    "grund": "Neue Aktien (Verwässerung), Rückgang: „ProKidney stock falls after dual share offering announcement“"
+   },
+   "UEC": {
+    "stimmung": "neutral",
+    "grund": "starker Rückgang: „Uranium Energy (UEC) Plunges 16%. These Figures Spooked Investors“"
+   }
+  },
   "quelle": "stichwort"
  },
- "analyse_hash": "cbe820c8150e74dae63041474eacaf943ede86ff",
+ "analyse_hash": "45cf5614ef961b9f6a3e98e61b3a775663a4b78a",
  "zahlen": {
   "tag": "2026-12-16",
   "termine": {
