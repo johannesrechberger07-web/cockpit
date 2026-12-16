@@ -70,6 +70,19 @@
     "zusammenfassung": "Erkannt: Aktienrückkauf oder höhere Dividende."
    },
    {
+    "titel": "Goldman upgrades Cleveland-Cliffs, says steel pricing cycle has further to run",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/goldman-upgrades-cleveland-cliffs-says-155013594.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "CLF",
+      "richtung": "positiv",
+      "staerke": 2,
+      "grund": "Hochstufung"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Hochstufung."
+   },
+   {
     "titel": "ProKidney Announces the Closing of $105 Million Underwritten Public Offering of Class A Common Stock and Concurrent Registered Direct Offering",
     "link": "https://finance.yahoo.com/healthcare/articles/prokidney-announces-closing-105-million-210500804.html?.tsrc=rss",
     "aktien": [
@@ -133,19 +146,6 @@
      }
     ],
     "zusammenfassung": "Erkannt: Rückgang."
-   },
-   {
-    "titel": "Cleveland-Cliffs’ CEO and His Son Both Bought the Dip",
-    "link": "https://247wallst.com/investing/2026/12/11/cleveland-cliffs-ceo-and-his-son-both-bought-the-dip/?.tsrc=rss",
-    "aktien": [
-     {
-      "ticker": "CLF",
-      "richtung": "negativ",
-      "staerke": 1,
-      "grund": "Rückgang"
-     }
-    ],
-    "zusammenfassung": "Erkannt: Rückgang."
    }
   ],
   "ticker": {
@@ -159,7 +159,7 @@
    },
    "CLF": {
     "stimmung": "neutral",
-    "grund": "Rückgang: „Cleveland-Cliffs’ CEO and His Son Both Bought the Dip“"
+    "grund": "Hochstufung: „Goldman upgrades Cleveland-Cliffs, says steel pricing cycle has further to run“"
    },
    "PROK": {
     "stimmung": "neutral",
@@ -172,7 +172,7 @@
   },
   "quelle": "stichwort"
  },
- "analyse_hash": "6d8e01cb7bc6c8efbf69e3e90cdc3032d5bfdc56",
+ "analyse_hash": "a7a3197f8a4061470f6c8bff3381e1a0fba00da2",
  "zahlen": {
   "tag": "2026-12-16",
   "termine": {
