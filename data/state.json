@@ -175,6 +175,10 @@
     "stimmung": "neutral",
     "grund": "Anstieg: „SIFCO Stock Rises Post Q4 Earnings, Revenues & Adjusted EBITDA Up“"
    },
+   "TFIN": {
+    "stimmung": "positiv",
+    "grund": "starker Anstieg: „Strength Seen in Triumph Financial (TFIN): Can Its 5.3% Jump Turn into More Strength?“"
+   },
    "TMC": {
     "stimmung": "positiv",
     "grund": "starker Anstieg: „TMC shares jump 13% after NOAA certifies deep-sea mining application“"
@@ -186,7 +190,7 @@
   },
   "quelle": "stichwort"
  },
- "analyse_hash": "c4e69d6e74376fd57a44025a8642b5cd6ec82f27",
+ "analyse_hash": "10c28b151b79a112ada38bdb3db2bd18308ffebe",
  "zahlen": {
   "tag": "2026-12-17",
   "termine": {
