@@ -44,11 +44,149 @@
   "BUY:FISI:2026-12-16": "2026-12-16"
  },
  "analyse": {
-  "markt": [],
-  "ticker": {},
+  "markt": [
+   {
+    "titel": "Oxford Industries shares reverse early slide after sharp guidance cut",
+    "link": "https://www.proactiveinvestors.com/companies/news/1103340/oxford-industries-shares-reverse-early-slide-after-sharp-guidance-cut-1103340.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "OXM",
+      "richtung": "negativ",
+      "staerke": 3,
+      "grund": "Prognose gesenkt, Rückgang"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Prognose gesenkt, Rückgang."
+   },
+   {
+    "titel": "Premarket movers: Birkenstock, Oxford Industries sink; Neocloud stocks slide",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/premarket-movers-birkenstock-oxford-industries-130453191.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "OXM",
+      "richtung": "negativ",
+      "staerke": 2,
+      "grund": "starker Rückgang, Rückgang"
+     }
+    ],
+    "zusammenfassung": "Erkannt: starker Rückgang, Rückgang."
+   },
+   {
+    "titel": "ProKidney stock falls after dual share offering announcement",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/prokidney-stock-falls-dual-share-223111910.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "PROK",
+      "richtung": "negativ",
+      "staerke": 2,
+      "grund": "Neue Aktien (Verwässerung), Rückgang"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Neue Aktien (Verwässerung), Rückgang."
+   },
+   {
+    "titel": "Goldman upgrades Cleveland-Cliffs, says steel pricing cycle has further to run",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/goldman-upgrades-cleveland-cliffs-says-155013594.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "CLF",
+      "richtung": "positiv",
+      "staerke": 2,
+      "grund": "Hochstufung"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Hochstufung."
+   },
+   {
+    "titel": "Oxford Industries Stock Sinks 19% After Hours on a Surprise Holiday-Quarter Loss Forecast",
+    "link": "https://247wallst.com/investing/2026/12/10/oxford-industries-stock-sinks-19-after-hours-on-a-surprise-holiday-quarter-loss-forecast/?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "OXM",
+      "richtung": "negativ",
+      "staerke": 2,
+      "grund": "starker Rückgang"
+     }
+    ],
+    "zusammenfassung": "Erkannt: starker Rückgang."
+   },
+   {
+    "titel": "ProKidney Announces the Closing of $105 Million Underwritten Public Offering of Class A Common Stock and Concurrent Registered Direct Offering",
+    "link": "https://finance.yahoo.com/healthcare/articles/prokidney-announces-closing-105-million-210500804.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "PROK",
+      "richtung": "negativ",
+      "staerke": 2,
+      "grund": "Neue Aktien (Verwässerung)"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Neue Aktien (Verwässerung)."
+   },
+   {
+    "titel": "ProKidney Announces Pricing of $105 Million Underwritten Public Offering of Class A Common Stock and Concurrent Registered Direct Offering",
+    "link": "https://finance.yahoo.com/healthcare/articles/prokidney-announces-pricing-105-million-031000355.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "PROK",
+      "richtung": "negativ",
+      "staerke": 2,
+      "grund": "Neue Aktien (Verwässerung)"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Neue Aktien (Verwässerung)."
+   },
+   {
+    "titel": "ProKidney Announces Proposed Public Offering of Class A Common Stock and Concurrent Registered Direct Offering",
+    "link": "https://finance.yahoo.com/healthcare/articles/prokidney-announces-proposed-public-offering-210100298.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "PROK",
+      "richtung": "negativ",
+      "staerke": 2,
+      "grund": "Neue Aktien (Verwässerung)"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Neue Aktien (Verwässerung)."
+   }
+  ],
+  "ticker": {
+   "CAPL": {
+    "stimmung": "neutral",
+    "grund": "Rückgang: „CrossAmerica Partners stock falls after 24% distribution cut“"
+   },
+   "CLF": {
+    "stimmung": "neutral",
+    "grund": "Hochstufung: „Goldman upgrades Cleveland-Cliffs, says steel pricing cycle has further to run“"
+   },
+   "CMCL": {
+    "stimmung": "neutral",
+    "grund": "Rückgang: „Why Caledonia Mining Bears Were Right Before The Drop“"
+   },
+   "OXM": {
+    "stimmung": "negativ",
+    "grund": "Prognose gesenkt, Rückgang: „Oxford Industries shares reverse early slide after sharp guidance cut“"
+   },
+   "PROK": {
+    "stimmung": "neutral",
+    "grund": "Neue Aktien (Verwässerung), Rückgang: „ProKidney stock falls after dual share offering announcement“"
+   },
+   "SIF": {
+    "stimmung": "neutral",
+    "grund": "Anstieg: „SIFCO Stock Rises Post Q4 Earnings, Revenues & Adjusted EBITDA Up“"
+   },
+   "TMC": {
+    "stimmung": "positiv",
+    "grund": "starker Anstieg: „TMC shares jump 13% after NOAA certifies deep-sea mining application“"
+   },
+   "UEC": {
+    "stimmung": "neutral",
+    "grund": "starker Rückgang: „Uranium Energy (UEC) Plunges 16%. These Figures Spooked Investors“"
+   }
+  },
   "quelle": "stichwort"
  },
- "analyse_hash": "24bb09b28da9bca262d7405a7fa3bba492e099d9",
+ "analyse_hash": "d8efb589df997c1434a7f95bd59e686c77191a80",
  "zahlen": {
   "tag": "2026-12-17",
   "termine": {
