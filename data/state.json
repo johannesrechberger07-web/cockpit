@@ -44,14 +44,170 @@
   "BUY:FISI:2026-12-16": "2026-12-16",
   "BUY:FISI:2026-12-17": "2026-12-17",
   "BUY:EQBK:2026-12-16": "2026-12-17",
-  "BUY:XPRO:2026-12-17": "2026-12-18"
+  "BUY:XPRO:2026-12-17": "2026-12-18",
+  "BUY:UEC:2026-12-17": "2026-12-21",
+  "BUY:DLHC:2026-12-17": "2026-12-21"
  },
  "analyse": {
-  "markt": [],
-  "ticker": {},
+  "markt": [
+   {
+    "titel": "Oxford Industries shares reverse early slide after sharp guidance cut",
+    "link": "https://www.proactiveinvestors.com/companies/news/1103340/oxford-industries-shares-reverse-early-slide-after-sharp-guidance-cut-1103340.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "OXM",
+      "richtung": "negativ",
+      "staerke": 3,
+      "grund": "Prognose gesenkt, Rückgang"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Prognose gesenkt, Rückgang."
+   },
+   {
+    "titel": "Elutia Receives FDA Clearance for Unity™ (NXT-41) on Schedule; NXT-41x Antibiotic-Eluting Matrix FDA Submission on Track for December 2026",
+    "link": "https://finance.yahoo.com/healthcare/articles/elutia-receives-fda-clearance-unity-130000166.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "ELUT",
+      "richtung": "positiv",
+      "staerke": 3,
+      "grund": "Zulassung"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Zulassung."
+   },
+   {
+    "titel": "Premarket movers: Birkenstock, Oxford Industries sink; Neocloud stocks slide",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/premarket-movers-birkenstock-oxford-industries-130453191.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "OXM",
+      "richtung": "negativ",
+      "staerke": 2,
+      "grund": "starker Rückgang, Rückgang"
+     }
+    ],
+    "zusammenfassung": "Erkannt: starker Rückgang, Rückgang."
+   },
+   {
+    "titel": "ProKidney stock falls after dual share offering announcement",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/prokidney-stock-falls-dual-share-223111910.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "PROK",
+      "richtung": "negativ",
+      "staerke": 2,
+      "grund": "Neue Aktien (Verwässerung), Rückgang"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Neue Aktien (Verwässerung), Rückgang."
+   },
+   {
+    "titel": "Goldman upgrades Cleveland-Cliffs, says steel pricing cycle has further to run",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/goldman-upgrades-cleveland-cliffs-says-155013594.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "CLF",
+      "richtung": "positiv",
+      "staerke": 2,
+      "grund": "Hochstufung"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Hochstufung."
+   },
+   {
+    "titel": "LIS Technologies Announces Closing of its Initial Public Offering",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/lis-technologies-announces-closing-initial-210000124.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "LIS",
+      "richtung": "negativ",
+      "staerke": 2,
+      "grund": "Neue Aktien (Verwässerung)"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Neue Aktien (Verwässerung)."
+   },
+   {
+    "titel": "LIS Technologies Announces Pricing of its Initial Public Offering",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/lis-technologies-announces-pricing-initial-002000618.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "LIS",
+      "richtung": "negativ",
+      "staerke": 2,
+      "grund": "Neue Aktien (Verwässerung)"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Neue Aktien (Verwässerung)."
+   },
+   {
+    "titel": "Oxford Industries Stock Sinks 19% After Hours on a Surprise Holiday-Quarter Loss Forecast",
+    "link": "https://247wallst.com/investing/2026/12/10/oxford-industries-stock-sinks-19-after-hours-on-a-surprise-holiday-quarter-loss-forecast/?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "OXM",
+      "richtung": "negativ",
+      "staerke": 2,
+      "grund": "starker Rückgang"
+     }
+    ],
+    "zusammenfassung": "Erkannt: starker Rückgang."
+   }
+  ],
+  "ticker": {
+   "CAPL": {
+    "stimmung": "neutral",
+    "grund": "Rückgang: „CrossAmerica Partners stock falls after 24% distribution cut“"
+   },
+   "CLF": {
+    "stimmung": "positiv",
+    "grund": "Hochstufung: „Goldman upgrades Cleveland-Cliffs, says steel pricing cycle has further to run“"
+   },
+   "CMCL": {
+    "stimmung": "neutral",
+    "grund": "Rückgang: „Why Caledonia Mining Bears Were Right Before The Drop“"
+   },
+   "ELUT": {
+    "stimmung": "positiv",
+    "grund": "Zulassung: „Elutia Receives FDA Clearance for Unity™ (NXT-41) on Schedule; NXT-41x Antibiotic-Eluting Matrix FDA Submission on Track for December 2026“"
+   },
+   "LFMD": {
+    "stimmung": "neutral",
+    "grund": "Anstieg: „LifeMD stock rises after adding Novo’s Glemway to its platform“"
+   },
+   "LIS": {
+    "stimmung": "neutral",
+    "grund": "Neue Aktien (Verwässerung): „LIS Technologies Announces Closing of its Initial Public Offering“"
+   },
+   "OXM": {
+    "stimmung": "negativ",
+    "grund": "Prognose gesenkt, Rückgang: „Oxford Industries shares reverse early slide after sharp guidance cut“"
+   },
+   "PROK": {
+    "stimmung": "neutral",
+    "grund": "Neue Aktien (Verwässerung), Rückgang: „ProKidney stock falls after dual share offering announcement“"
+   },
+   "SIF": {
+    "stimmung": "neutral",
+    "grund": "Anstieg: „SIFCO Stock Rises Post Q4 Earnings, Revenues & Adjusted EBITDA Up“"
+   },
+   "TFIN": {
+    "stimmung": "positiv",
+    "grund": "starker Anstieg: „Strength Seen in Triumph Financial (TFIN): Can Its 5.3% Jump Turn into More Strength?“"
+   },
+   "UEC": {
+    "stimmung": "neutral",
+    "grund": "starker Rückgang: „Uranium Energy (UEC) Plunges 16%. These Figures Spooked Investors“"
+   },
+   "XPRO": {
+    "stimmung": "neutral",
+    "grund": "Rückgang: „Expro (XPRO) Falls After Baker Hughes Deal As Fair Value Questions Return“"
+   }
+  },
   "quelle": "stichwort"
  },
- "analyse_hash": "ddf9f03f7b7d8ed9ae7cfe7e719a5868d7b513ae",
+ "analyse_hash": "0ec570bf586331103b8c9554a5739e68841bf71d",
  "zahlen": {
   "tag": "2026-12-21",
   "termine": {
