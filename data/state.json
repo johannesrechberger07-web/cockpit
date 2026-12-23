@@ -47,7 +47,9 @@
   "BUY:XPRO:2026-12-17": "2026-12-18",
   "BUY:UEC:2026-12-17": "2026-12-21",
   "BUY:DLHC:2026-12-17": "2026-12-21",
-  "BUY:BORR:2026-12-21": "2026-12-22"
+  "BUY:BORR:2026-12-21": "2026-12-22",
+  "BUY:MTDR:2026-12-18": "2026-12-23",
+  "BUY:XZO:2026-12-18": "2026-12-23"
  },
  "analyse": {
   "markt": [
@@ -117,6 +119,19 @@
     "zusammenfassung": "Erkannt: Neue Aktien (Verwässerung), Rückgang."
    },
    {
+    "titel": "L.L. Bean exits Japan and Vera Bradley raises outlook",
+    "link": "https://www.retaildive.com/news/ll-bean-exits-japan-and-vera-bradley-raises-outlook/877020/?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "VRA",
+      "richtung": "positiv",
+      "staerke": 3,
+      "grund": "Prognose erhöht"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Prognose erhöht."
+   },
+   {
     "titel": "Goldman upgrades Cleveland-Cliffs, says steel pricing cycle has further to run",
     "link": "https://finance.yahoo.com/markets/stocks/articles/goldman-upgrades-cleveland-cliffs-says-155013594.html?.tsrc=rss",
     "aktien": [
@@ -130,30 +145,17 @@
     "zusammenfassung": "Erkannt: Hochstufung."
    },
    {
-    "titel": "LIS Technologies Announces Closing of its Initial Public Offering",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/lis-technologies-announces-closing-initial-210000124.html?.tsrc=rss",
+    "titel": "Financial Institutions, Inc. Announces New Share Repurchase Program",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/financial-institutions-inc-announces-share-210500370.html?.tsrc=rss",
     "aktien": [
      {
-      "ticker": "LIS",
-      "richtung": "negativ",
+      "ticker": "FISI",
+      "richtung": "positiv",
       "staerke": 2,
-      "grund": "Neue Aktien (Verwässerung)"
+      "grund": "Aktienrückkauf oder höhere Dividende"
      }
     ],
-    "zusammenfassung": "Erkannt: Neue Aktien (Verwässerung)."
-   },
-   {
-    "titel": "LIS Technologies Announces Pricing of its Initial Public Offering",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/lis-technologies-announces-pricing-initial-002000618.html?.tsrc=rss",
-    "aktien": [
-     {
-      "ticker": "LIS",
-      "richtung": "negativ",
-      "staerke": 2,
-      "grund": "Neue Aktien (Verwässerung)"
-     }
-    ],
-    "zusammenfassung": "Erkannt: Neue Aktien (Verwässerung)."
+    "zusammenfassung": "Erkannt: Aktienrückkauf oder höhere Dividende."
    }
   ],
   "ticker": {
@@ -172,6 +174,10 @@
    "ELUT": {
     "stimmung": "positiv",
     "grund": "Zulassung: „Elutia Receives FDA Clearance for Unity™ (NXT-41) on Schedule; NXT-41x Antibiotic-Eluting Matrix FDA Submission on Track for December 2026“"
+   },
+   "FISI": {
+    "stimmung": "positiv",
+    "grund": "Aktienrückkauf oder höhere Dividende: „Financial Institutions, Inc. Announces New Share Repurchase Program“"
    },
    "LFMD": {
     "stimmung": "neutral",
@@ -201,6 +207,10 @@
     "stimmung": "neutral",
     "grund": "starker Rückgang: „Uranium Energy (UEC) Plunges 16%. These Figures Spooked Investors“"
    },
+   "VRA": {
+    "stimmung": "positiv",
+    "grund": "Prognose erhöht: „L.L. Bean exits Japan and Vera Bradley raises outlook“"
+   },
    "XPRO": {
     "stimmung": "neutral",
     "grund": "Rückgang: „Expro (XPRO) Falls After Baker Hughes Deal As Fair Value Questions Return“"
@@ -208,24 +218,10 @@
   },
   "quelle": "stichwort"
  },
- "analyse_hash": "f18962ded8b4e450d6c1d74b528ada2c187481b0",
+ "analyse_hash": "b95ed8762c0f4ee247cdee807ef0d71e906aaaf9",
  "zahlen": {
-  "tag": "2026-12-22",
+  "tag": "2026-12-23",
   "termine": {
-   "BHP": "2026-12-22",
-   "PAYX": "2026-12-22",
-   "KBH": "2026-12-22",
-   "DRVN": "2026-12-22",
-   "DRUG": "2026-12-22",
-   "LMNR": "2026-12-22",
-   "ZENA": "2026-12-22",
-   "DAVA": "2026-12-22",
-   "CTOR": "2026-12-22",
-   "AVXL": "2026-12-22",
-   "EVTL": "2026-12-22",
-   "YRD": "2026-12-22",
-   "CTXR": "2026-12-22",
-   "SRXH": "2026-12-22",
    "UCFI": "2026-12-23",
    "CAAS": "2026-12-23",
    "SJ": "2026-12-23",
