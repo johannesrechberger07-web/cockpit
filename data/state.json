@@ -49,7 +49,8 @@
   "BUY:DLHC:2026-12-17": "2026-12-21",
   "BUY:BORR:2026-12-21": "2026-12-22",
   "BUY:MTDR:2026-12-18": "2026-12-23",
-  "BUY:XZO:2026-12-18": "2026-12-23"
+  "BUY:XZO:2026-12-18": "2026-12-23",
+  "BUY:ESOA:2026-12-21": "2026-12-23"
  },
  "analyse": {
   "markt": [
@@ -132,19 +133,6 @@
     "zusammenfassung": "Erkannt: Prognose erhöht."
    },
    {
-    "titel": "Goldman upgrades Cleveland-Cliffs, says steel pricing cycle has further to run",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/goldman-upgrades-cleveland-cliffs-says-155013594.html?.tsrc=rss",
-    "aktien": [
-     {
-      "ticker": "CLF",
-      "richtung": "positiv",
-      "staerke": 2,
-      "grund": "Hochstufung"
-     }
-    ],
-    "zusammenfassung": "Erkannt: Hochstufung."
-   },
-   {
     "titel": "Financial Institutions, Inc. Announces New Share Repurchase Program",
     "link": "https://finance.yahoo.com/markets/stocks/articles/financial-institutions-inc-announces-share-210500370.html?.tsrc=rss",
     "aktien": [
@@ -156,16 +144,25 @@
      }
     ],
     "zusammenfassung": "Erkannt: Aktienrückkauf oder höhere Dividende."
+   },
+   {
+    "titel": "LIS Technologies Announces Closing of its Initial Public Offering",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/lis-technologies-announces-closing-initial-210000124.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "LIS",
+      "richtung": "negativ",
+      "staerke": 2,
+      "grund": "Neue Aktien (Verwässerung)"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Neue Aktien (Verwässerung)."
    }
   ],
   "ticker": {
    "CAPL": {
     "stimmung": "neutral",
     "grund": "Rückgang: „CrossAmerica Partners stock falls after 24% distribution cut“"
-   },
-   "CLF": {
-    "stimmung": "positiv",
-    "grund": "Hochstufung: „Goldman upgrades Cleveland-Cliffs, says steel pricing cycle has further to run“"
    },
    "CMCL": {
     "stimmung": "neutral",
@@ -195,6 +192,10 @@
     "stimmung": "neutral",
     "grund": "Neue Aktien (Verwässerung), Rückgang: „ProKidney stock falls after dual share offering announcement“"
    },
+   "RCT": {
+    "stimmung": "neutral",
+    "grund": "Neue Aktien (Verwässerung): „RedCloud Announces Issuance of Shares to Insiders in Private Placement at Price per Share of $3.50 for Aggregate Subscription Price of $7.7 million“"
+   },
    "SIF": {
     "stimmung": "positiv",
     "grund": "Übernahme, starker Anstieg: „SIFCO Industries stock jumps 47% on $230M Arcline buyout deal“"
@@ -202,6 +203,10 @@
    "TFIN": {
     "stimmung": "positiv",
     "grund": "starker Anstieg: „Strength Seen in Triumph Financial (TFIN): Can Its 5.3% Jump Turn into More Strength?“"
+   },
+   "TSM": {
+    "stimmung": "neutral",
+    "grund": "Anstieg: „Taiwan Semiconductor is Down 25% Over 3 Months: Here’s Why This Wall Street Team Predicts 190% Gains From Here“"
    },
    "UEC": {
     "stimmung": "neutral",
@@ -218,7 +223,7 @@
   },
   "quelle": "stichwort"
  },
- "analyse_hash": "b95ed8762c0f4ee247cdee807ef0d71e906aaaf9",
+ "analyse_hash": "dc5d21d273d617656ab0f9fba63ff3b8ef52aefb",
  "zahlen": {
   "tag": "2026-12-23",
   "termine": {
