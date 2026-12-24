@@ -50,14 +50,174 @@
   "BUY:BORR:2026-12-21": "2026-12-22",
   "BUY:MTDR:2026-12-18": "2026-12-23",
   "BUY:XZO:2026-12-18": "2026-12-23",
-  "BUY:ESOA:2026-12-21": "2026-12-23"
+  "BUY:ESOA:2026-12-21": "2026-12-23",
+  "BUY:GLNG:2026-12-22": "2026-12-24",
+  "BUY:OXM:2026-12-15": "2026-12-24"
  },
  "analyse": {
-  "markt": [],
-  "ticker": {},
+  "markt": [
+   {
+    "titel": "SIFCO Industries stock jumps 47% on $230M Arcline buyout deal",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/sifco-industries-stock-jumps-47-152213423.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "SIF",
+      "richtung": "positiv",
+      "staerke": 3,
+      "grund": "Übernahme, starker Anstieg"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Übernahme, starker Anstieg."
+   },
+   {
+    "titel": "Elutia Receives FDA Clearance for Unity™ (NXT-41) on Schedule; NXT-41x Antibiotic-Eluting Matrix FDA Submission on Track for December 2026",
+    "link": "https://finance.yahoo.com/healthcare/articles/elutia-receives-fda-clearance-unity-130000166.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "ELUT",
+      "richtung": "positiv",
+      "staerke": 3,
+      "grund": "Zulassung"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Zulassung."
+   },
+   {
+    "titel": "Prelude Therapeutics stock falls on proposed $35M share offering",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/prelude-therapeutics-stock-falls-proposed-221130747.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "PRLD",
+      "richtung": "negativ",
+      "staerke": 2,
+      "grund": "Neue Aktien (Verwässerung), Rückgang"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Neue Aktien (Verwässerung), Rückgang."
+   },
+   {
+    "titel": "L.L. Bean exits Japan and Vera Bradley raises outlook",
+    "link": "https://www.retaildive.com/news/ll-bean-exits-japan-and-vera-bradley-raises-outlook/877020/?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "VRA",
+      "richtung": "positiv",
+      "staerke": 3,
+      "grund": "Prognose erhöht"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Prognose erhöht."
+   },
+   {
+    "titel": "Absci Corp. (ABSI) Rockets 143% YTD on Optimism for Experimental Drug",
+    "link": "https://finance.yahoo.com/healthcare/articles/absci-corp-absi-rockets-143-210550046.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "ABSI",
+      "richtung": "positiv",
+      "staerke": 2,
+      "grund": "starker Anstieg"
+     }
+    ],
+    "zusammenfassung": "Erkannt: starker Anstieg."
+   },
+   {
+    "titel": "Financial Institutions, Inc. Announces New Share Repurchase Program",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/financial-institutions-inc-announces-share-210500370.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "FISI",
+      "richtung": "positiv",
+      "staerke": 2,
+      "grund": "Aktienrückkauf oder höhere Dividende"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Aktienrückkauf oder höhere Dividende."
+   },
+   {
+    "titel": "LIS Technologies Announces Closing of its Initial Public Offering",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/lis-technologies-announces-closing-initial-210000124.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "LIS",
+      "richtung": "negativ",
+      "staerke": 2,
+      "grund": "Neue Aktien (Verwässerung)"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Neue Aktien (Verwässerung)."
+   },
+   {
+    "titel": "Prelude Therapeutics Announces Pricing of $35.0 Million Public Offering",
+    "link": "https://finance.yahoo.com/healthcare/articles/prelude-therapeutics-announces-pricing-35-035100311.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "PRLD",
+      "richtung": "negativ",
+      "staerke": 2,
+      "grund": "Neue Aktien (Verwässerung)"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Neue Aktien (Verwässerung)."
+   }
+  ],
+  "ticker": {
+   "ABSI": {
+    "stimmung": "positiv",
+    "grund": "starker Anstieg: „Absci Corp. (ABSI) Rockets 143% YTD on Optimism for Experimental Drug“"
+   },
+   "CMCL": {
+    "stimmung": "neutral",
+    "grund": "Rückgang: „Why Caledonia Mining Bears Were Right Before The Drop“"
+   },
+   "ELUT": {
+    "stimmung": "positiv",
+    "grund": "Zulassung: „Elutia Receives FDA Clearance for Unity™ (NXT-41) on Schedule; NXT-41x Antibiotic-Eluting Matrix FDA Submission on Track for December 2026“"
+   },
+   "FISI": {
+    "stimmung": "positiv",
+    "grund": "Aktienrückkauf oder höhere Dividende: „Financial Institutions, Inc. Announces New Share Repurchase Program“"
+   },
+   "LFMD": {
+    "stimmung": "neutral",
+    "grund": "Anstieg: „LifeMD stock rises after adding Novo’s Glemway to its platform“"
+   },
+   "LIS": {
+    "stimmung": "neutral",
+    "grund": "Neue Aktien (Verwässerung): „LIS Technologies Announces Closing of its Initial Public Offering“"
+   },
+   "PRLD": {
+    "stimmung": "neutral",
+    "grund": "Neue Aktien (Verwässerung), Rückgang: „Prelude Therapeutics stock falls on proposed $35M share offering“"
+   },
+   "PROK": {
+    "stimmung": "neutral",
+    "grund": "Neue Aktien (Verwässerung): „ProKidney Announces the Closing of $105 Million Underwritten Public Offering of Class A Common Stock and Concurrent Registered Direct Offering“"
+   },
+   "SIF": {
+    "stimmung": "positiv",
+    "grund": "Übernahme, starker Anstieg: „SIFCO Industries stock jumps 47% on $230M Arcline buyout deal“"
+   },
+   "TFIN": {
+    "stimmung": "positiv",
+    "grund": "starker Anstieg: „Strength Seen in Triumph Financial (TFIN): Can Its 5.3% Jump Turn into More Strength?“"
+   },
+   "UEC": {
+    "stimmung": "neutral",
+    "grund": "starker Rückgang: „Uranium Energy (UEC) Plunges 16%. These Figures Spooked Investors“"
+   },
+   "VRA": {
+    "stimmung": "positiv",
+    "grund": "Prognose erhöht: „L.L. Bean exits Japan and Vera Bradley raises outlook“"
+   },
+   "XPRO": {
+    "stimmung": "neutral",
+    "grund": "Rückgang: „Expro (XPRO) Falls After Baker Hughes Deal As Fair Value Questions Return“"
+   }
+  },
   "quelle": "stichwort"
  },
- "analyse_hash": "1636bfaaa03a81fff69fa26e59e05a4148613fdb",
+ "analyse_hash": "4db97f8028879e956c3aa3ab308ecb230c87adbf",
  "zahlen": {
   "tag": "2026-12-24",
   "termine": {
