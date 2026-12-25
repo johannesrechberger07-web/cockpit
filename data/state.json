@@ -96,19 +96,6 @@
     "zusammenfassung": "Erkannt: Neue Aktien (Verwässerung), Rückgang."
    },
    {
-    "titel": "L.L. Bean exits Japan and Vera Bradley raises outlook",
-    "link": "https://www.retaildive.com/news/ll-bean-exits-japan-and-vera-bradley-raises-outlook/877020/?.tsrc=rss",
-    "aktien": [
-     {
-      "ticker": "VRA",
-      "richtung": "positiv",
-      "staerke": 3,
-      "grund": "Prognose erhöht"
-     }
-    ],
-    "zusammenfassung": "Erkannt: Prognose erhöht."
-   },
-   {
     "titel": "Absci Corp. (ABSI) Rockets 143% YTD on Optimism for Experimental Drug",
     "link": "https://finance.yahoo.com/healthcare/articles/absci-corp-absi-rockets-143-210550046.html?.tsrc=rss",
     "aktien": [
@@ -150,6 +137,19 @@
    {
     "titel": "Prelude Therapeutics Announces Pricing of $35.0 Million Public Offering",
     "link": "https://finance.yahoo.com/healthcare/articles/prelude-therapeutics-announces-pricing-35-035100311.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "PRLD",
+      "richtung": "negativ",
+      "staerke": 2,
+      "grund": "Neue Aktien (Verwässerung)"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Neue Aktien (Verwässerung)."
+   },
+   {
+    "titel": "Prelude Therapeutics Announces Proposed Public Offering",
+    "link": "https://finance.yahoo.com/healthcare/articles/prelude-therapeutics-announces-proposed-public-211600514.html?.tsrc=rss",
     "aktien": [
      {
       "ticker": "PRLD",
@@ -202,14 +202,6 @@
     "stimmung": "positiv",
     "grund": "starker Anstieg: „Strength Seen in Triumph Financial (TFIN): Can Its 5.3% Jump Turn into More Strength?“"
    },
-   "UEC": {
-    "stimmung": "neutral",
-    "grund": "starker Rückgang: „Uranium Energy (UEC) Plunges 16%. These Figures Spooked Investors“"
-   },
-   "VRA": {
-    "stimmung": "positiv",
-    "grund": "Prognose erhöht: „L.L. Bean exits Japan and Vera Bradley raises outlook“"
-   },
    "XPRO": {
     "stimmung": "neutral",
     "grund": "Rückgang: „Expro (XPRO) Falls After Baker Hughes Deal As Fair Value Questions Return“"
@@ -217,7 +209,7 @@
   },
   "quelle": "stichwort"
  },
- "analyse_hash": "9ff3f42fd746ffa15609924d746a6bb6a87c70a1",
+ "analyse_hash": "6b801418f6e88480a822cfed06948b050103c058",
  "zahlen": {
   "tag": "2026-12-25",
   "termine": {
