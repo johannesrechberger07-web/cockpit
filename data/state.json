@@ -96,6 +96,32 @@
     "zusammenfassung": "Erkannt: starker Anstieg."
    },
    {
+    "titel": "Calidi Biotherapeutics Announces Closing of $20 Million Private Placement",
+    "link": "https://finance.yahoo.com/healthcare/articles/calidi-biotherapeutics-announces-closing-20-215000556.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "CLDI",
+      "richtung": "negativ",
+      "staerke": 2,
+      "grund": "Neue Aktien (Verwässerung)"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Neue Aktien (Verwässerung)."
+   },
+   {
+    "titel": "Calidi Biotherapeutics Announces Pricing of $20 Million Private Placement and Signing of a Concurrent Licensing Agreement for Phase III Ready BGC101 in Chronic Limb-Threatening Ischemia (CLTI)",
+    "link": "https://finance.yahoo.com/healthcare/articles/calidi-biotherapeutics-announces-pricing-20-130000975.html?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "CLDI",
+      "richtung": "negativ",
+      "staerke": 2,
+      "grund": "Neue Aktien (Verwässerung)"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Neue Aktien (Verwässerung)."
+   },
+   {
     "titel": "Financial Institutions, Inc. Announces New Share Repurchase Program",
     "link": "https://finance.yahoo.com/markets/stocks/articles/financial-institutions-inc-announces-share-210500370.html?.tsrc=rss",
     "aktien": [
@@ -133,38 +159,20 @@
      }
     ],
     "zusammenfassung": "Erkannt: Neue Aktien (Verwässerung)."
-   },
-   {
-    "titel": "Prelude Therapeutics Announces Proposed Public Offering",
-    "link": "https://finance.yahoo.com/healthcare/articles/prelude-therapeutics-announces-proposed-public-211600514.html?.tsrc=rss",
-    "aktien": [
-     {
-      "ticker": "PRLD",
-      "richtung": "negativ",
-      "staerke": 2,
-      "grund": "Neue Aktien (Verwässerung)"
-     }
-    ],
-    "zusammenfassung": "Erkannt: Neue Aktien (Verwässerung)."
-   },
-   {
-    "titel": "Expro (XPRO) Falls After Baker Hughes Deal As Fair Value Questions Return",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/expro-xpro-falls-baker-hughes-070722549.html?.tsrc=rss",
-    "aktien": [
-     {
-      "ticker": "XPRO",
-      "richtung": "negativ",
-      "staerke": 1,
-      "grund": "Rückgang"
-     }
-    ],
-    "zusammenfassung": "Erkannt: Rückgang."
    }
   ],
   "ticker": {
    "ABSI": {
     "stimmung": "positiv",
     "grund": "starker Anstieg: „Absci Corp. (ABSI) Rockets 143% YTD on Optimism for Experimental Drug“"
+   },
+   "CLDI": {
+    "stimmung": "neutral",
+    "grund": "Neue Aktien (Verwässerung): „Calidi Biotherapeutics Announces Closing of $20 Million Private Placement“"
+   },
+   "CMCL": {
+    "stimmung": "neutral",
+    "grund": "Rückgang: „Did Caledonia Mining (CMCL)'s Fall Catch You Out? What Investors Missed“"
    },
    "FISI": {
     "stimmung": "positiv",
@@ -181,15 +189,11 @@
    "SIF": {
     "stimmung": "positiv",
     "grund": "Übernahme, starker Anstieg: „SIFCO Industries stock jumps 47% on $230M Arcline buyout deal“"
-   },
-   "XPRO": {
-    "stimmung": "neutral",
-    "grund": "Rückgang: „Expro (XPRO) Falls After Baker Hughes Deal As Fair Value Questions Return“"
    }
   },
   "quelle": "stichwort"
  },
- "analyse_hash": "05bb22f1310f1321f2d1fe51557a65ae3aa950cb",
+ "analyse_hash": "1b7ab0c5380bea7731a19ec8694627c6aaa71be2",
  "zahlen": {
   "tag": "2026-12-29",
   "termine": {
