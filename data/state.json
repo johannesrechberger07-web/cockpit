@@ -87,17 +87,43 @@
     "zusammenfassung": "Erkannt: Neue Aktien (Verwässerung)."
    },
    {
-    "titel": "Prelude Therapeutics Announces Pricing of $35.0 Million Public Offering",
-    "link": "https://finance.yahoo.com/healthcare/articles/prelude-therapeutics-announces-pricing-35-035100311.html?.tsrc=rss",
+    "titel": "TSMC’s Taiwan Shares Beat Its U.S. Shares 39% to 12% in 2026",
+    "link": "https://247wallst.com/investing/2027/01/01/tsmcs-taiwan-shares-beat-its-u-s-shares-39-to-12-in-2026/?.tsrc=rss",
     "aktien": [
      {
-      "ticker": "PRLD",
-      "richtung": "negativ",
+      "ticker": "TSM",
+      "richtung": "positiv",
       "staerke": 2,
-      "grund": "Neue Aktien (Verwässerung)"
+      "grund": "Erwartungen übertroffen"
      }
     ],
-    "zusammenfassung": "Erkannt: Neue Aktien (Verwässerung)."
+    "zusammenfassung": "Erkannt: Erwartungen übertroffen."
+   },
+   {
+    "titel": "Cathie Wood’s ARK Kept Adding Taiwan Semiconductor Shares in Late 2026. TSM Stock Jumped 13% for the Year, Then Slid 7% in December",
+    "link": "https://247wallst.com/investing/2027/01/01/cathie-woods-ark-kept-adding-taiwan-semiconductor-shares-in-late-2026-tsm-stock-jumped-13-for-the-year-then-slid-7-in-december/?.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "TSM",
+      "richtung": "positiv",
+      "staerke": 2,
+      "grund": "starker Anstieg"
+     }
+    ],
+    "zusammenfassung": "Erkannt: starker Anstieg."
+   },
+   {
+    "titel": "Trump Warns the Chip Law Could Make a Chinese Invasion of Taiwan “Inevitable.” TSMC Holders Can’t Shrug That Off",
+    "link": "https://www.tikr.com/blog/trump-warns-the-chip-law-could-make-a-chinese-invasion-of-taiwan-inevitable-tsmc-holders-cant-shrug-that-off?ref=yahoofinance&tlnk=yf-270101-g6xf3wm6&.tsrc=rss",
+    "aktien": [
+     {
+      "ticker": "TSM",
+      "richtung": "negativ",
+      "staerke": 1,
+      "grund": "Warnung oder Verzögerung"
+     }
+    ],
+    "zusammenfassung": "Erkannt: Warnung oder Verzögerung."
    },
    {
     "titel": "Montaka Exited Taiwan Semiconductor Manufacturing Company Limited (TSM) Following Strong Gain",
@@ -118,18 +144,14 @@
     "stimmung": "neutral",
     "grund": "Neue Aktien (Verwässerung): „Calidi Biotherapeutics Announces Closing of $20 Million Private Placement“"
    },
-   "PRLD": {
-    "stimmung": "neutral",
-    "grund": "Neue Aktien (Verwässerung): „Prelude Therapeutics Announces Pricing of $35.0 Million Public Offering“"
-   },
    "TSM": {
-    "stimmung": "neutral",
-    "grund": "Anstieg: „Montaka Exited Taiwan Semiconductor Manufacturing Company Limited (TSM) Following Strong Gain“"
+    "stimmung": "positiv",
+    "grund": "Erwartungen übertroffen: „TSMC’s Taiwan Shares Beat Its U.S. Shares 39% to 12% in 2026“"
    }
   },
   "quelle": "stichwort"
  },
- "analyse_hash": "0c48b9791644ca0bfcb8badf42670b219465ce48",
+ "analyse_hash": "13cafec2f6a22e7338bcdb7a969802b2cbb76119",
  "zahlen": {
   "tag": "2027-01-01",
   "termine": {
